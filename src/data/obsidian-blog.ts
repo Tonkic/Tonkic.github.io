@@ -67,6 +67,22 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/00_%E7%B4%A2%E5%BC%95%E4%B8%8E%E5%8F%82%E8%80%83/%E6%9C%9F%E5%88%8A%E5%90%AB%E9%87%91%E9%87%8F.md"
   },
   {
+    "slug": "80abaa552e-readme",
+    "title": "索引与参考",
+    "date": "",
+    "type": "Blog",
+    "summary": "索引与参考 期刊含金量期刊含金量 CCF 评级刊物会议CCF评级 待整理清单待整理 维护原则 期刊分区、排名和价格资料必须注明适用年份或复核日期。 外部资料保留来源链接，不把临时复制内容伪装成长期结论。 待整理事项集中记录在 待整理清单待整理，完成后及时勾选或删除。",
+    "href": "/blog/80abaa552e-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "00_索引与参考"
+    ],
+    "content": "# 索引与参考\n\n- 期刊含金量\n- CCF 评级\n- 待整理清单\n\n## 维护原则\n\n- 期刊分区、排名和价格资料必须注明适用年份或复核日期。\n- 外部资料保留来源链接，不把临时复制内容伪装成长期结论。\n- 待整理事项集中记录在 待整理清单，完成后及时勾选或删除。",
+    "sourcePath": "计算机/人工智能/00_索引与参考/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/00_%E7%B4%A2%E5%BC%95%E4%B8%8E%E5%8F%82%E8%80%83/README.md"
+  },
+  {
     "slug": "10ce7af36f",
     "title": "核方法",
     "date": "",
@@ -79,7 +95,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "01_数学基础"
     ],
-    "content": "### 目的\n将线性不可分的东西映射到高维，使得其可分\n### 例子\n以著名的非线性可分异或问题为例：\n![Pasted image 20250910221744](../../../../../pic/Pasted%20image%2020250910221744.png)\n原空间 $x=(x_1,x_2)$，映射到新的空间$z=(x_1,x_2,(x_1-x_2)^2)$\n高维空间中，很容易可以使用红色平面将其正确分类。\n![Pasted image 20250910221907](../../../../../pic/Pasted%20image%2020250910221907.png)",
+    "content": "### 目的\n将线性不可分的东西映射到高维，使得其可分\n### 例子\n以著名的非线性可分异或问题为例：\n![核方法-异或映射前](../../../../pic/核方法-异或映射前.png)\n原空间 $x=(x_1,x_2)$，映射到新的空间$z=(x_1,x_2,(x_1-x_2)^2)$\n高维空间中，很容易可以使用红色平面将其正确分类。\n![核方法-高维映射后](../../../../pic/核方法-高维映射后.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/01_数学基础/核方法.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/01_%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/%E6%A0%B8%E6%96%B9%E6%B3%95.md"
   },
@@ -113,7 +129,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "01_数学基础"
     ],
-    "content": "---\naliases:\n  - 马尔可夫链\n  - 马尔可夫过程\n---\n前提：未来的状态只取决于当前的状态\n今天状态向量\\*图的邻接矩阵表示A=明天的状态向量，存在一个平衡态 \n$$\\pi A = \\pi 此时\\pi是A的一个特征向量，联立\\pi的所有元素和为1(概率)，解得\\pi$$\n\n![Pasted image 20250924001010](../../../../pic/Pasted%20image%2020250924001010.png)\n\n任何具备马尔可夫性质的**连续**随机过程称为**马尔可夫过程**",
+    "content": "---\naliases:\n  - 马尔可夫链\n  - 马尔可夫过程\n---\n前提：未来的状态只取决于当前的状态\n今天状态向量\\*图的邻接矩阵表示A=明天的状态向量，存在一个平衡态 \n$$\\pi A = \\pi 此时\\pi是A的一个特征向量，联立\\pi的所有元素和为1(概率)，解得\\pi$$\n\n![Markov-Chains-图01](../../../../pic/Markov-Chains-图01.png)\n\n任何具备马尔可夫性质的**连续**随机过程称为**马尔可夫过程**",
     "sourcePath": "计算机/人工智能/01_基础理论/01_数学基础/Markov Chains.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/01_%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/Markov%20Chains.md"
   },
@@ -133,40 +149,6 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "content": "### 概念\nneural tangent kernel (NTK) 是描述无限宽深度神经网络在梯度下降训练过程中演化的核",
     "sourcePath": "计算机/人工智能/01_基础理论/01_数学基础/neural tangent kernel.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/01_%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/neural%20tangent%20kernel.md"
-  },
-  {
-    "slug": "903fa6ca7a-p",
-    "title": "P问题",
-    "date": "",
-    "type": "Blog",
-    "summary": "P问题 多项式问题，可以在多项式时间内求解 NP问题 可以在多项式时间内检验答案对还是错 NPH问题 NP难问题 将NP问题规约成一个更难得问题解决 旅行商求最短回路 设一个推销员需要从香港出发，经过广州，北京，上海，…，等n个城市，最后返回香港。 任意两个城市之间都有飞机直达，但双向的票价不等。求总路费最少的行程安排。 分析: 想要知道所有方案中花费最少的...",
-    "href": "/blog/903fa6ca7a-p",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "01_基础理论",
-      "01_数学基础"
-    ],
-    "content": "# P问题\n多项式问题，可以在多项式时间内求解\n# NP问题\n可以在多项式时间内检验答案对还是错\n# NPH问题\nNP难问题\n将NP问题规约成一个更难得问题解决\n## 旅行商求最短回路\n- 设一个推销员需要从香港出发，经过广州，北京，上海，…，等n个城市，最后返回香港。 任意两个城市之间都有飞机直达，但双向的票价不等。求总路费最少的行程安排。\n- 分析:\n\t- 想要知道所有方案中花费最少的，必须检查所有可能的旅行安排才能找到，即(n-1)!种方案，很显然这不是P问题。\n\t- 给出任意一个行程安排，你能算出它的总路费，但无法在多项式时间内验证这条路是否是最短路。所以不是NP问题。\n# NPC问题\n既是NP问题也是NP难问题",
-    "sourcePath": "计算机/人工智能/01_基础理论/01_数学基础/P问题.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/01_%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/P%E9%97%AE%E9%A2%98.md"
-  },
-  {
-    "slug": "50957ef390-reduce",
-    "title": "reduce",
-    "date": "",
-    "type": "Blog",
-    "summary": "A reduce成B A可以用B的方法解决 一般B比A复杂",
-    "href": "/blog/50957ef390-reduce",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "01_基础理论",
-      "01_数学基础"
-    ],
-    "content": "## A reduce成B\nA可以用B的方法解决\n一般B比A复杂",
-    "sourcePath": "计算机/人工智能/01_基础理论/01_数学基础/reduce.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/01_%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/reduce.md"
   },
   {
     "slug": "b5ebc65958-sampling",
@@ -198,7 +180,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250924215328](../../../../../pic/Pasted%20image%2020250924215328.png)",
+    "content": "![GeLU-图01](../../../../../pic/GeLU-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/激活函数/GeLU.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0/GeLU.md"
   },
@@ -215,7 +197,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "不仅仅需要学习参数矩阵W，还需要额外学习一个矩阵V\n![Pasted image 20250924220341](../../../../../pic/Pasted%20image%2020250924220341.png)\n![Pasted image 20250924220540](../../../../../pic/Pasted%20image%2020250924220540.png)\n![Pasted image 20250924220548](../../../../../pic/Pasted%20image%2020250924220548.png)\nV的参数量会适当缩小使得参数量(缩小到2/3)与使用非门控机制的模型参数量差不多",
+    "content": "不仅仅需要学习参数矩阵W，还需要额外学习一个矩阵V\n![GLU-图01](../../../../../pic/GLU-图01.png)\n![GLU-图02](../../../../../pic/GLU-图02.png)\n![GLU-图03](../../../../../pic/GLU-图03.png)\nV的参数量会适当缩小使得参数量(缩小到2/3)与使用非门控机制的模型参数量差不多",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/激活函数/GLU.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0/GLU.md"
   },
@@ -232,7 +214,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "- $f(x)=max(0,x)$\n\n![Pasted image 20250924215506](../../../../../pic/Pasted%20image%2020250924215506.png)",
+    "content": "- $f(x)=max(0,x)$\n\n![ReLU-图01](../../../../../pic/ReLU-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/激活函数/ReLU.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0/ReLU.md"
   },
@@ -266,7 +248,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20251011230621](../../../../../pic/Pasted%20image%2020251011230621.png)![Pasted image 20251011230635](../../../../../pic/Pasted%20image%2020251011230635.png)\n其中β是可学习参数（β=1 时退化为 SiLU）",
+    "content": "![SiLU-图01](../../../../../pic/SiLU-图01.png)![SiLU-图02](../../../../../pic/SiLU-图02.png)\n其中β是可学习参数（β=1 时退化为 SiLU）",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/激活函数/SiLU.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0/SiLU.md"
   },
@@ -283,7 +265,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "通过Softmax函数就可以将多分类的输出值转换为范围在【0, 1】和为1的概率分布。\n\n假设有一个数组V，$V_i$表示V中的第i个元素，那么这个元素的softmax值为\n$$\\sigma(i) = \\frac{e^{i}}{\\sum_{j=1}^K e^{j}}$$\n\ntansformer中的QV相乘求相似度的时候，需要做一个缩放防止出现极端情况，如图，分别是hardmax和softmax的结果，\nhardmax就是没有指数e，直接就是$X_i$\n![Pasted image 20250407044224](../../../../../pic/Pasted%20image%2020250407044224.png)\n\n缺点：e指数运算可能导致数值不稳定，除法运算可能导致除0错误",
+    "content": "通过Softmax函数就可以将多分类的输出值转换为范围在【0, 1】和为1的概率分布。\n\n假设有一个数组V，$V_i$表示V中的第i个元素，那么这个元素的softmax值为\n$$\\sigma(i) = \\frac{e^{i}}{\\sum_{j=1}^K e^{j}}$$\n\ntansformer中的QV相乘求相似度的时候，需要做一个缩放防止出现极端情况，如图，分别是hardmax和softmax的结果，\nhardmax就是没有指数e，直接就是$X_i$\n![Softmax-图01](../../../../../pic/Softmax-图01.png)\n\n缺点：e指数运算可能导致数值不稳定，除法运算可能导致除0错误",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/激活函数/Softmax.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0/Softmax.md"
   },
@@ -334,7 +316,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "### 实现\n$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}} + \\text{mask}\\right)V$$\n\n加一个mask矩阵，屏蔽的区域设置为-inf\n[softmax](../激活函数/Softmax.md.md) -inf为0，代表其最终输出的logits为0",
+    "content": "### 实现\n$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}} + \\text{mask}\\right)V$$\n\n加一个mask矩阵，屏蔽的区域设置为-inf\n[softmax](../激活函数/Softmax.md) -inf为0，代表其最终输出的logits为0",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/Attention/attention mask.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/Attention/attention%20mask.md"
   },
@@ -385,7 +367,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250924232120](../../../../../pic/Pasted%20image%2020250924232120.png)",
+    "content": "![Relative-embeddings-图01](../../../../../pic/Relative-embeddings-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/embeddings/Relative embeddings.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/embeddings/Relative%20embeddings.md"
   },
@@ -402,7 +384,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "- Rotary Position Embedding\n- 目前用的最多的方法\n- 相对位置编码\n- 内积运算不受相对旋转影响\n![Pasted image 20250924234253](../../../../../pic/Pasted%20image%2020250924234253.png)\n- 高维向量旋转的实现：\n\t- 切成二维的形状\n\t- 每两个维度都将以某个$\\theta$角进行旋转\n\t- ![Pasted image 20250924234820](../../../../../pic/Pasted%20image%2020250924234820.png)\n- $$\nf_{\\{q,k\\}}(\\mathbf{x}_m, m) = \\mathbf{R}_{\\Theta,m}^d \\mathbf{W}_{\\{q,k\\}} \\mathbf{x}_m\n$$\n\t - $x_m$:第m个位置上的词\n\t - $\\mathbf{W}_{\\{q,k\\}}$:对应q和k的两个权重矩阵\n```python\n# 先给出绝对位置编码(0,max_seq_len-1)\npositions = torch.arange(self.max_seq_len)\n#计算频率θi​\nfreqs = 1.0 / (self.theta **(torch.arange(0, self.d_k, 2).float() / self.d_k))\nsinusoids = torch.outer(positions, freqs) #outer是外积，即每个位置都与每个频率相乘 shape: [max_seq_len, d_k//2]\nself.register_buffer(\"cos_cache\", sinusoids.cos(), persistent=False) #利用register_buffer表示这是固定的，不需要学习\nself.register_buffer(\"sin_cache\", sinusoids.sin(), persistent=False)\n\ndef forward(self, x: torch.Tensor, token_positions: torch.Tensor) -> torch.Tensor:\n        # 这里的x是输入的稠密向量，token_positions是token的位置信息\n        cos = self.cos_cache[token_positions]\n        sin = self.sin_cache[token_positions]\n        cos = cos.unsqueeze(0) # shape: [1, max_seq_len, d_k//2] 对应 [batch, max_seq_len, d_k//2]\n        sin = sin.unsqueeze(0) # shape: [1, max_seq_len, d_k//2] 对应 [batch, max_seq_len, d_k//2]\n        #  这里还是分奇偶数写容易理解\n        x_part1 = x[..., 0::2]\n        x_part2 = x[..., 1::2]\n        output1 = x_part1 * cos - x_part2 * sin # 偶数位置乘以cos，奇数位置乘以sin\n        output2 = x_part1 * sin + x_part2 * cos # 偶数位置乘以sin，奇数位置乘以cos\n        # out = torch.cat([output1, output2], dim=-1) # shape: [batch,  max_seq_len, d_k]\n        out = torch.stack([output1, output2], dim=-1)  # [batch, seq_len, d_k//2, 2] #用stack能巧妙的把奇数和偶数交叉在一起，cat就不行\n        out = out.flatten(-2)  # [batch, seq_len, d_k]\n        return out\n```",
+    "content": "- Rotary Position Embedding\n- 目前用的最多的方法\n- 相对位置编码\n- 内积运算不受相对旋转影响\n![RoPE-图01](../../../../../pic/RoPE-图01.png)\n- 高维向量旋转的实现：\n\t- 切成二维的形状\n\t- 每两个维度都将以某个$\\theta$角进行旋转\n\t- ![RoPE-图02](../../../../../pic/RoPE-图02.png)\n- $$\nf_{\\{q,k\\}}(\\mathbf{x}_m, m) = \\mathbf{R}_{\\Theta,m}^d \\mathbf{W}_{\\{q,k\\}} \\mathbf{x}_m\n$$\n\t - $x_m$:第m个位置上的词\n\t - $\\mathbf{W}_{\\{q,k\\}}$:对应q和k的两个权重矩阵\n```python\n# 先给出绝对位置编码(0,max_seq_len-1)\npositions = torch.arange(self.max_seq_len)\n#计算频率θi​\nfreqs = 1.0 / (self.theta **(torch.arange(0, self.d_k, 2).float() / self.d_k))\nsinusoids = torch.outer(positions, freqs) #outer是外积，即每个位置都与每个频率相乘 shape: [max_seq_len, d_k//2]\nself.register_buffer(\"cos_cache\", sinusoids.cos(), persistent=False) #利用register_buffer表示这是固定的，不需要学习\nself.register_buffer(\"sin_cache\", sinusoids.sin(), persistent=False)\n\ndef forward(self, x: torch.Tensor, token_positions: torch.Tensor) -> torch.Tensor:\n        # 这里的x是输入的稠密向量，token_positions是token的位置信息\n        cos = self.cos_cache[token_positions]\n        sin = self.sin_cache[token_positions]\n        cos = cos.unsqueeze(0) # shape: [1, max_seq_len, d_k//2] 对应 [batch, max_seq_len, d_k//2]\n        sin = sin.unsqueeze(0) # shape: [1, max_seq_len, d_k//2] 对应 [batch, max_seq_len, d_k//2]\n        #  这里还是分奇偶数写容易理解\n        x_part1 = x[..., 0::2]\n        x_part2 = x[..., 1::2]\n        output1 = x_part1 * cos - x_part2 * sin # 偶数位置乘以cos，奇数位置乘以sin\n        output2 = x_part1 * sin + x_part2 * cos # 偶数位置乘以sin，奇数位置乘以cos\n        # out = torch.cat([output1, output2], dim=-1) # shape: [batch,  max_seq_len, d_k]\n        out = torch.stack([output1, output2], dim=-1)  # [batch, seq_len, d_k//2, 2] #用stack能巧妙的把奇数和偶数交叉在一起，cat就不行\n        out = out.flatten(-2)  # [batch, seq_len, d_k]\n        return out\n```",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/embeddings/RoPE.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/embeddings/RoPE.md"
   },
@@ -419,7 +401,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "- 偶数位置用sin，奇数位置用cos\n![Pasted image 20250924231728](../../../../../pic/Pasted%20image%2020250924231728.png)",
+    "content": "- 偶数位置用sin，奇数位置用cos\n![sine-embedding-图01](../../../../../pic/sine-embedding-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/embeddings/sine embedding.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/embeddings/sine%20embedding.md"
   },
@@ -436,7 +418,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "---\naliases:\n  - Mean Square Error\n  - MSE\n  - L2 Loss\n---\n![Pasted image 20250927172205](../../../../../pic/Pasted%20image%2020250927172205.png)\n常数$\\frac{1}{2}$不会带来本质的差别，但这样在形式上稍微简单一些，因为求导后系数为1\n\n\nMSE(mean squared error)，即均方误差，可以看做是一种L2损失，也是一种最常用的回归损失函数。MSE是求预测值与真实值之间距离的平方和。",
+    "content": "---\naliases:\n  - Mean Square Error\n  - MSE\n  - L2 Loss\n---\n![均方误差-图01](../../../../../pic/均方误差-图01.png)\n常数$\\frac{1}{2}$不会带来本质的差别，但这样在形式上稍微简单一些，因为求导后系数为1\n\n\nMSE(mean squared error)，即均方误差，可以看做是一种L2损失，也是一种最常用的回归损失函数。MSE是求预测值与真实值之间距离的平方和。",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/loss/均方误差.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/loss/%E5%9D%87%E6%96%B9%E8%AF%AF%E5%B7%AE.md"
   },
@@ -487,7 +469,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "---\naliases:\n  - 交叉熵损失\n---\n交叉熵（Cross Entropy）用来表达两个概率分布之间的相似性，熵越大则表示差别越大，损失值也就越大。\n相比于[NLL Loss](NLL%20Loss.md.md)而言，就是只是将输入进行了Softmax之后再log\n![Pasted image 20251209155435](../../../../../pic/Pasted%20image%2020251209155435.png)",
+    "content": "---\naliases:\n  - 交叉熵损失\n---\n交叉熵（Cross Entropy）用来表达两个概率分布之间的相似性，熵越大则表示差别越大，损失值也就越大。\n相比于[NLL Loss](NLL%20Loss.md)而言，就是只是将输入进行了Softmax之后再log\n![CrossEntropyLoss-图01](../../../../../pic/CrossEntropyLoss-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/loss/CrossEntropyLoss.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/loss/CrossEntropyLoss.md"
   },
@@ -504,7 +486,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "相比平方误差损失，Huber损失对于数据中异常值的敏感性要差一些。在值为0时，它也是可微分的。它基本上是绝对值，在误差很小时会变为平方值。误差使其平方值的大小如何取决于一个超参数δ，该参数可以调整。**当δ~ 0时，Huber损失会趋向于MAE；当δ~ ∞（很大的数字），Huber损失会趋向于MSE。**\n![Pasted image 20250813162609](../../../../../pic/Pasted%20image%2020250813162609.png)\n```python\n# huber 损失\ndef huber(true, pred, delta):\n    loss = np.where(np.abs(true-pred) < delta , 0.5*((true-pred)**2), delta*np.abs(true - pred) - 0.5*(delta**2))\n    return np.sum(loss)\n\n```",
+    "content": "相比平方误差损失，Huber损失对于数据中异常值的敏感性要差一些。在值为0时，它也是可微分的。它基本上是绝对值，在误差很小时会变为平方值。误差使其平方值的大小如何取决于一个超参数δ，该参数可以调整。**当δ~ 0时，Huber损失会趋向于MAE；当δ~ ∞（很大的数字），Huber损失会趋向于MSE。**\n![Huber-损失-图01](../../../../../pic/Huber-损失-图01.png)\n```python\n# huber 损失\ndef huber(true, pred, delta):\n    loss = np.where(np.abs(true-pred) < delta , 0.5*((true-pred)**2), delta*np.abs(true - pred) - 0.5*(delta**2))\n    return np.sum(loss)\n\n```",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/loss/Huber 损失.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/loss/Huber%20%E6%8D%9F%E5%A4%B1.md"
   },
@@ -538,7 +520,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "---\naliases:\n  - 负对数似然损失\n---\n![Pasted image 20250927214525](../../../../../pic/Pasted%20image%2020250927214525.png)\n- x输入\n- y真实标签\n- p（y|x）看到x输入，输出答案为y的概率，反映了模型的自信程度\n- 负对数 → 把小概率变成大损失，高概率变成小损失",
+    "content": "---\naliases:\n  - 负对数似然损失\n---\n![NLL-Loss-图01](../../../../../pic/NLL-Loss-图01.png)\n- x输入\n- y真实标签\n- p（y|x）看到x输入，输出答案为y的概率，反映了模型的自信程度\n- 负对数 → 把小概率变成大损失，高概率变成小损失",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/loss/NLL Loss.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/loss/NLL%20Loss.md"
   },
@@ -555,7 +537,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250927215902](../../../../../pic/Pasted%20image%2020250927215902.png)",
+    "content": "![z-loss-图01](../../../../../pic/z-loss-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/loss/z loss.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/loss/z%20loss.md"
   },
@@ -572,7 +554,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "- 大批量数据分成一小批一小批数据分别做归一化\n\n![Pasted image 20250924233348](../../../../../pic/Pasted%20image%2020250924233348.png)",
+    "content": "- 大批量数据分成一小批一小批数据分别做归一化\n\n![batchnorm-图01](../../../../../pic/batchnorm-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/norm/batchnorm.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/norm/batchnorm.md"
   },
@@ -589,7 +571,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250924213301](../../../../../pic/Pasted%20image%2020250924213301.png)",
+    "content": "![LayerNorm-图01](../../../../../pic/LayerNorm-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/norm/LayerNorm.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/norm/LayerNorm.md"
   },
@@ -623,7 +605,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250927223307](../../../../../pic/Pasted%20image%2020250927223307.png)\n- 加入了LN操作([LayerNorm](LayerNorm.md.md))",
+    "content": "![QK-norm-图01](../../../../../pic/QK-norm-图01.png)\n- 加入了LN操作([LayerNorm](LayerNorm.md))",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/norm/QK norm.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/norm/QK%20norm.md"
   },
@@ -640,7 +622,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "02_神经网络组件"
     ],
-    "content": "![Pasted image 20250924213316](../../../../../pic/Pasted%20image%2020250924213316.png)\n\n由于norm涉及memory move，所以虽然其占用的floats计算量非常小，但将LayerNorm优化为RMSNorm依然能够缩短用时并且表现差不多",
+    "content": "![RMSNorm-图01](../../../../../pic/RMSNorm-图01.png)\n\n由于norm涉及memory move，所以虽然其占用的floats计算量非常小，但将LayerNorm优化为RMSNorm依然能够缩短用时并且表现差不多",
     "sourcePath": "计算机/人工智能/01_基础理论/02_神经网络组件/norm/RMSNorm.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/02_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%BB%84%E4%BB%B6/norm/RMSNorm.md"
   },
@@ -674,7 +656,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "![详解深度学习中的梯度消失、爆炸原因及其解决方法](https://picx.zhimg.com/70/v2-dffdfc852ee891e6f11ae068efa5737f_1440w.image?source=172ae18b&biz_tag=Post)\n\n# 详解深度学习中的梯度消失、爆炸原因及其解决方法\n## **前言**\n本文主要深入介绍深度学习中的[梯度消失](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmoq_luqbmtojlpLEiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.6EIYrkipw38DCYlQn1kFHNiU3qPZ_cad_tI0AqS0w7g&zhida_source=entity)和[梯度爆炸](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%A2%AF%E5%BA%A6%E7%88%86%E7%82%B8&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmoq_luqbniIbngrgiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.FSuqXxWFs2IqGPpB6QiFz7m4BViIxIGE2UMb4K3ximo&zhida_source=entity)的问题以及解决方案。本文分为三部分，第一部分主要直观的介绍深度学习中为什么使用梯度更新，第二部分主要介绍深度学习中梯度消失及爆炸的原因，第三部分对提出梯度消失及爆炸的解决方案。有基础的同鞋可以跳着阅读。\n\n其中，梯度消失爆炸的解决方案主要包括以下几个部分。\n1. - **预训练加微调**\n2. **- 梯度剪切、权重正则（针对梯度爆炸）**\n3. **- 使用不同的激活函数**\n4. **- 使用[batchnorm](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=batchnorm&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiJiYXRjaG5vcm0iLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.zVhdryg7erYr4KPPYWilRnYJPw86dpI0wy2_RZSDXGA&zhida_source=entity)**\n5. **- 使用[残差结构](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%AE%8B%E5%B7%AE%E7%BB%93%E6%9E%84&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmrovlt67nu5PmnoQiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.DRZbUQn4J5XQSRhyi-755SPbDBJYnLRhEHZFP6XWKLg&zhida_source=entity)**\n6. **- 使用[LSTM网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=LSTM%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiJMU1RN572R57ucIiwiemhpZGFfc291cmNlIjoiZW50aXR5IiwiY29udGVudF9pZCI6NTM5MTk2OCwiY29udGVudF90eXBlIjoiQXJ0aWNsZSIsIm1hdGNoX29yZGVyIjoxLCJ6ZF90b2tlbiI6bnVsbH0.ViyXWOtrF9IPY0A2SSZQPKeDERomXI3ql3OoO7hMmk8&zhida_source=entity)**\n\n## 第一部分：为什么要使用梯度更新规则\n\n---\n\n在介绍梯度消失以及爆炸之前，先简单说一说梯度消失的根源—–[深度神经网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%B7%B1%E5%BA%A6%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmt7HluqbnpZ7nu4_nvZHnu5wiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ._zC7TxlfOHIboejqka0B1rm76ZMXggxRQ8MOqFXsO3g&zhida_source=entity)和[反向传播](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLlj43lkJHkvKDmkq0iLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.Src8iitAsYLQqRTL-RHNQua-uxe0AUNg8eBu8SGGCSg&zhida_source=entity)。目前深度学习方法中，深度神经网络的发展造就了我们可以构建更深层的网络完成更复杂的任务，深层网络比如深度卷积网络，LSTM等等，而且最终结果表明，在处理复杂任务上，深度网络比浅层的网络具有更好的效果。但是，目前优化神经网络的方法都是基于反向传播的思想，即根据损失函数计算的误差通过梯度反向传播的方式，指导深度网络权值的更新优化。这样做是有一定原因的，首先，深层网络由许多非线性层堆叠而来，每一层非线性层都可以视为是一个非线性函数 f(x) (非线性来自于非线性激活函数），因此整个深度网络可以视为是一个复合的非线性多元函数\n\n$$F(x)=fn(...f3(f2(f1(x)∗θ1+b)∗θ2+b)...)$$\n\n我们最终的目的是希望这个多元函数可以很好的完成输入到输出之间的映射，假设不同的输入，输出的最优解是 g(x) ，那么，优化深度网络就是为了寻找到合适的权值，满足 Loss=L(g(x),F(x)) 取得极小值点，比如最简单的损失函数 :\n\n$$\\text{Loss} = \\lVert g(x) - f(x) \\rVert_2^2$$\n\n,假设损失函数的数据空间是下图这样的，我们最优的权值就是为了寻找下图中的最小值点，对于这种数学寻找最小值问题，采用梯度下降的方法再适合不过了。因此，对于神经网络这种参数式的方法，使用梯度更新可以用来寻找最优的参数。\n\n![](https://pica.zhimg.com/v2-d09ff67c849168b4db6db3201e8edef8_1440w.jpg)\n\n  \n\n## 第二部分：梯度消失、爆炸\n\n---\n\n梯度消失与梯度爆炸其实是一种情况，看接下来的文章就知道了。两种情况下梯度消失经常出现，一是在**深层网络**中，二是采用了**不合适的损失函数**，比如[sigmoid](../神经网络组件/激活函数/sigmoid.md)。梯度爆炸一般出现在深层网络和**权值初始化值太大**的情况下，下面分别从这两个角度分析梯度消失和爆炸的原因。\n\n## 2.1.深层网络角度\n\n比较简单的深层网络如下：\n\n![](https://picx.zhimg.com/v2-a49d6d008278e9b45a7c9db4c661319f_1440w.jpg)\n\n图中是一个四层的全连接网络，假设每一层网络激活后的输出为 fi(x) ,其中i为第i层, x代表第i层的输入，也就是第i−1层的输出，f是激活函数，那么，得出 fi+1=f(fi∗wi+1+bi+1) ，简单记为 fi+1=f(fi∗wi+1) 。\n\nBP算法基于梯度下降策略，以目标的负梯度方向对参数进行调整，参数的更新为 w←w+Δw ，给定学习率α，得出 Δw=−α∂Loss∂w 。如果要更新第二隐藏层的权值信息，根据链式求导法则，更新梯度信息： Δw1=∂Loss∂w2=∂Loss∂f4∂f4∂f3∂f3∂f2∂f2∂w2 ，很容易看出来 ∂f2∂w2=f1 ，即第二隐藏层的输入。\n\n所以说， ∂f4∂f3 就是对激活函数进行求导，如果此部分大于1，那么层数增多的时候，最终的求出的梯度更新将以指数形式增加，即发生**梯度爆炸**，如果此部分小于1，那么随着层数增多，求出的梯度更新信息将会以指数形式衰减，即发生了**梯度消失**。如果说从数学上看不够直观的话，下面几个图可以很直观的说明深层网络的梯度问题1（图片内容来自参考文献1）：\n\n_注：下图中的隐层标号和第一张全连接图隐层标号刚好相反。_\n\n图中的曲线表示权值更新的速度，对于下图两个隐层的网络来说，已经可以发现隐藏层2的权值更新速度要比隐藏层1更新的速度慢：\n\n![](https://picx.zhimg.com/v2-f6b9e851de6b876cb6f2cab65bd60b75_1440w.jpg)\n\n那么对于四个隐层的网络来说，就更明显了，第四隐藏层比第一隐藏层的更新速度慢了两个数量级\n\n![](https://pic2.zhimg.com/v2-dffdfc852ee891e6f11ae068efa5737f_1440w.jpg)\n\n  \n\n**总结**：从深层网络角度来讲，不同的层学习的速度差异很大，表现为网络中靠近输出的层学习的情况很好，靠近输入的层学习的很慢，有时甚至训练了很久，前几层的权值和刚开始随机初始化的值差不多。因此，梯度消失、爆炸，其根本原因在于反向传播训练法则，本质在于方法问题，另外多说一句，对于人来说，在大脑的思考机制里是没有反向传播的，Hinton提出capsule的原因就是为了彻底抛弃目前基于反向传播的深度学习算法，如果真能大范围普及，那真是一个革命。\n\n## 2.2.激活函数角度\n\n其实也注意到了，上文中提到计算权值更新信息的时候需要计算前层偏导信息，因此如果激活函数选择不合适，比如使用[sigmoid](../神经网络组件/激活函数/sigmoid.md)，梯度消失就会很明显了，原因看下图，左图是[sigmoid](../神经网络组件/激活函数/sigmoid.md)的损失函数图，右边是其倒数的图像，如果使用[sigmoid](../神经网络组件/激活函数/sigmoid.md)作为损失函数，其梯度是不可能超过0.25的，这样经过链式求导之后，很容易发生梯度消失，sigmoid函数数学表达式为： [sigmoid](../神经网络组件/激活函数/sigmoid.md)\n\n![](https://pic2.zhimg.com/v2-2d93251eb7641494b7268fbd8edd888f_1440w.jpg)\n\n![](https://pica.zhimg.com/v2-995ba930f6f2c5dd1ca4ddeb10661666_1440w.jpg)\n\n同理，tanh作为损失函数，它的导数图如下，可以看出，tanh比[sigmoid](../神经网络组件/激活函数/sigmoid.md)要好一些，但是它的倒数仍然是小于1的。tanh数学表达为：\n\ntanh(x)=ex−e−xex+e−x\n\n![](https://pic2.zhimg.com/v2-db9d7889d408a1a13d49be058c797f33_1440w.jpg)\n\n  \n\n  \n\n## 第三部分：梯度消失、爆炸的解决方案\n\n---\n\n## 3.1 方案1-预训练加微调\n\n此方法来自Hinton在2006年发表的一篇论文，Hinton为了解决梯度的问题，提出采取无监督逐层训练方法，其基本思想是每次训练一层隐节点，训练时将上一层隐节点的输出作为输入，而本层隐节点的输出作为下一层隐节点的输入，此过程就是逐层“预训练”（pre-training）；在预训练完成后，再对整个网络进行“微调”（fine-tunning）。Hinton在训练[深度信念网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%B7%B1%E5%BA%A6%E4%BF%A1%E5%BF%B5%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmt7Hluqbkv6Hlv7XnvZHnu5wiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.48YvExryaTiu2YeXt0tHgvlo0ET-GvDaA-jHmVPrZsI&zhida_source=entity)（Deep Belief Networks中，使用了这个方法，在各层预训练完成后，再利用BP算法对整个网络进行训练。此思想相当于是先寻找局部最优，然后整合起来寻找全局最优，此方法有一定的好处，但是目前应用的不是很多了。\n\n  \n\n## 3.2 方案2-梯度剪切、正则\n\n**梯度剪切**这个方案主要是针对梯度爆炸提出的，其思想是设置一个梯度剪切阈值，然后更新梯度的时候，如果梯度超过这个阈值，那么就将其强制限制在这个范围之内。这可以防止梯度爆炸。\n\n注：在WGAN中也有梯度剪切限制操作，但是和这个是不一样的，WGAN限制梯度更新信息是为了保证lipchitz条件。\n\n另外一种解决梯度爆炸的手段是采用**权重正则化**（weithts regularization）比较常见的是l1正则，和l2正则，在各个深度框架中都有相应的API可以使用正则化，比如在tensorflow中，若搭建网络的时候已经设置了正则化参数，则调用以下代码可以直接计算出正则损失：\n\n```text\nregularization_loss = tf.add_n(tf.losses.get_regularization_losses(scope='my_resnet_50'))\n```\n\n如果没有设置初始化参数，也可以使用以下代码计算$l2$正则损失：\n\n```text\nl2_loss = tf.add_n([tf.nn.l2_loss(var) for var in tf.trainable_variables() if 'weights' in var.name])\n```\n\n正则化是通过对网络权重做正则限制过拟合，仔细看正则项在损失函数的形式：\n\nLoss=(y−WTx)2+α||W||2\n\n其中， α 是指正则项系数，因此，如果发生梯度爆炸，权值的范数就会变的非常大，通过正则化项，可以部分限制梯度爆炸的发生。\n\n注：事实上，在深度神经网络中，往往是梯度消失出现的更多一些\n\n  \n\n## 3.3 方案3-relu、leakrelu、elu等激活函数\n\n**Relu**:思想也很简单，如果激活函数的导数为1，那么就不存在梯度消失爆炸的问题了，每层的网络都可以得到相同的更新速度，relu就这样应运而生。先看一下relu的数学表达式：\n\n![](https://pic1.zhimg.com/v2-f0ecba8a9852eeca49d3acbb9df2000a_1440w.jpg)\n\n![](https://pic2.zhimg.com/v2-f52ca25ffd6829ee2dfd849c256119b3_1440w.jpg)\n\n从上图中，我们可以很容易看出，relu函数的导数在正数部分是恒等于1的，因此在深层网络中使用relu激活函数就不会导致梯度消失和爆炸的问题。\n\n**relu**的主要贡献在于：\n\n- `解决了梯度消失、爆炸的问题`\n- `计算方便，计算速度快`\n- `加速了网络的训练`\n\n同时也存在一些**缺点**：\n\n`由于负数部分恒为0，会导致一些神经元无法激活（可通过设置小学习率部分解决）`\n\n`输出不是以0为中心的`\n\n  \n\n**leakrelu**\n\nleakrelu就是为了解决relu的0区间带来的影响，其数学表达为： leakrelu=f(x)={x,x>0x∗k,x≤0 其中k是leak系数，一般选择0.1或者0.2，或者通过学习而来\n\n![](https://pic2.zhimg.com/v2-cf7fedfa18be02756aea0f57f383d897_1440w.jpg)\n\nleakrelu解决了0区间带来的影响，而且包含了relu的所有优点\n\n  \n\n**elu**\n\nelu激活函数也是为了解决relu的0区间带来的影响，其数学表达为：\n\n![](https://pic4.zhimg.com/v2-40350b22c5af2df46636d4541bd6cabf_1440w.jpg)\n\n其函数及其导数数学形式为：\n\n![](https://pic2.zhimg.com/v2-8c3ec7fba2049e933c9fc3178fd3219d_1440w.jpg)\n\n但是elu相对于leakrelu来说，计算要更耗时间一些\n\n  \n\n## 3.4 解决方案4-batchnorm\n\n**Batchnorm**是深度学习发展以来提出的最重要的成果之一了，目前已经被广泛的应用到了各大网络中，具有加速网络收敛速度，提升训练稳定性的效果，Batchnorm本质上是解决反向传播过程中的梯度问题。batchnorm全名是batch normalization，简称BN，即批规范化，通过规范化操作将输出信号x规范化到均值为0，方差为1保证网络的稳定性。\n\n具体的batchnorm原理非常复杂，在这里不做详细展开，此部分大概讲一下batchnorm解决梯度的问题上。具体来说就是反向传播中，经过每一层的梯度会乘以该层的权重，举个简单例子： 正向传播中 f3=f2(wT∗x+b) ，那么反向传播中， ∂f2∂x=∂f2∂f1w ，反向传播式子中有w的存在，所以 w 的大小影响了梯度的消失和爆炸，batchnorm就是通过对每一层的输出做scale和shift的方法，通过一定的规范化手段，把每层神经网络任意神经元这个输入值的分布强行拉回到接近均值为0方差为1的标准正太分布，即严重偏离的分布强制拉回比较标准的分布，这样使得激活输入值落在非线性函数对输入比较敏感的区域，这样输入的小变化就会导致损失函数较大的变化，使得让梯度变大，避免梯度消失问题产生，而且梯度变大意味着学习收敛速度快，能大大加快训练速度。\n\n  \n\n## 3.5 解决方案5-残差结构\n\n**残差结构**说起残差的话，不得不提这篇论文了：Deep Residual Learning for Image Recognition，关于这篇论文的解读，可以参考机器学习算法全栈工程师知乎专栏文章链接：[https://zhuanlan.zhihu.com/p/31852747](https://zhuanlan.zhihu.com/p/31852747)这里只简单介绍残差如何解决梯度的问题。\n\n事实上，就是残差网络的出现导致了image net比赛的终结，自从残差提出后，几乎所有的深度网络都离不开残差的身影，相比较之前的几层，几十层的深度网络，在残差网络面前都不值一提，残差可以很轻松的构建几百层，一千多层的网络而不用担心梯度消失过快的问题，原因就在于残差的捷径（shortcut）部分，其中残差单元如下图所示：\n\n![](https://pic1.zhimg.com/v2-320f00df0a3e3ae81f54c1fee2fa6188_1440w.jpg)\n\n相比较于以前网络的直来直去结构，残差中有很多这样的跨层连接结构，这样的结构在反向传播中具有很大的好处，见下式：\n\n![](https://pic3.zhimg.com/v2-c36d0a801d329b333e3dd35b20003710_1440w.jpg)\n\n式子的第一个因子 ∂loss∂xL 表示的损失函数到达 L 的梯度，小括号中的1表明短路机制可以无损地传播梯度，而另外一项残差梯度则需要经过带有weights的层，梯度不是直接传递过来的。残差梯度不会那么巧全为-1，而且就算其比较小，有1的存在也不会导致梯度消失。所以残差学习会更容易。\n\n`注：上面的推导并不是严格的证`，只为帮助理解\n\n  \n\n## 3.6 解决方案6-LSTM\n\nLSTM全称是长短期记忆网络（long-short term memory networks），是不那么容易发生梯度消失的，主要原因在于LSTM内部复杂的“门”(gates)，如下图，LSTM通过它内部的“门”可以接下来更新的时候“记住”前几次训练的”残留记忆“，因此，经常用于生成文本中。目前也有基于CNN的LSTM，感兴趣的可以尝试一下。\n\n![](https://picx.zhimg.com/v2-a9504a183f9ec83c9ed8f83e25e050f9_1440w.jpg)",
+    "content": "![详解深度学习中的梯度消失、爆炸原因及其解决方法](https://picx.zhimg.com/70/v2-dffdfc852ee891e6f11ae068efa5737f_1440w.image?source=172ae18b&biz_tag=Post)\n\n# 详解深度学习中的梯度消失、爆炸原因及其解决方法\n## **前言**\n本文主要深入介绍深度学习中的[梯度消失](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmoq_luqbmtojlpLEiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.6EIYrkipw38DCYlQn1kFHNiU3qPZ_cad_tI0AqS0w7g&zhida_source=entity)和[梯度爆炸](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%A2%AF%E5%BA%A6%E7%88%86%E7%82%B8&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmoq_luqbniIbngrgiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.FSuqXxWFs2IqGPpB6QiFz7m4BViIxIGE2UMb4K3ximo&zhida_source=entity)的问题以及解决方案。本文分为三部分，第一部分主要直观的介绍深度学习中为什么使用梯度更新，第二部分主要介绍深度学习中梯度消失及爆炸的原因，第三部分对提出梯度消失及爆炸的解决方案。有基础的同鞋可以跳着阅读。\n\n其中，梯度消失爆炸的解决方案主要包括以下几个部分。\n1. - **预训练加微调**\n2. **- 梯度剪切、权重正则（针对梯度爆炸）**\n3. **- 使用不同的激活函数**\n4. **- 使用[batchnorm](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=batchnorm&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiJiYXRjaG5vcm0iLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.zVhdryg7erYr4KPPYWilRnYJPw86dpI0wy2_RZSDXGA&zhida_source=entity)**\n5. **- 使用[残差结构](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%AE%8B%E5%B7%AE%E7%BB%93%E6%9E%84&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmrovlt67nu5PmnoQiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.DRZbUQn4J5XQSRhyi-755SPbDBJYnLRhEHZFP6XWKLg&zhida_source=entity)**\n6. **- 使用[LSTM网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=LSTM%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiJMU1RN572R57ucIiwiemhpZGFfc291cmNlIjoiZW50aXR5IiwiY29udGVudF9pZCI6NTM5MTk2OCwiY29udGVudF90eXBlIjoiQXJ0aWNsZSIsIm1hdGNoX29yZGVyIjoxLCJ6ZF90b2tlbiI6bnVsbH0.ViyXWOtrF9IPY0A2SSZQPKeDERomXI3ql3OoO7hMmk8&zhida_source=entity)**\n\n## 第一部分：为什么要使用梯度更新规则\n\n---\n\n在介绍梯度消失以及爆炸之前，先简单说一说梯度消失的根源—–[深度神经网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%B7%B1%E5%BA%A6%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmt7HluqbnpZ7nu4_nvZHnu5wiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ._zC7TxlfOHIboejqka0B1rm76ZMXggxRQ8MOqFXsO3g&zhida_source=entity)和[反向传播](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLlj43lkJHkvKDmkq0iLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.Src8iitAsYLQqRTL-RHNQua-uxe0AUNg8eBu8SGGCSg&zhida_source=entity)。目前深度学习方法中，深度神经网络的发展造就了我们可以构建更深层的网络完成更复杂的任务，深层网络比如深度卷积网络，LSTM等等，而且最终结果表明，在处理复杂任务上，深度网络比浅层的网络具有更好的效果。但是，目前优化神经网络的方法都是基于反向传播的思想，即根据损失函数计算的误差通过梯度反向传播的方式，指导深度网络权值的更新优化。这样做是有一定原因的，首先，深层网络由许多非线性层堆叠而来，每一层非线性层都可以视为是一个非线性函数 f(x) (非线性来自于非线性激活函数），因此整个深度网络可以视为是一个复合的非线性多元函数\n\n$$F(x)=fn(...f3(f2(f1(x)∗θ1+b)∗θ2+b)...)$$\n\n我们最终的目的是希望这个多元函数可以很好的完成输入到输出之间的映射，假设不同的输入，输出的最优解是 g(x) ，那么，优化深度网络就是为了寻找到合适的权值，满足 Loss=L(g(x),F(x)) 取得极小值点，比如最简单的损失函数 :\n\n$$\\text{Loss} = \\lVert g(x) - f(x) \\rVert_2^2$$\n\n,假设损失函数的数据空间是下图这样的，我们最优的权值就是为了寻找下图中的最小值点，对于这种数学寻找最小值问题，采用梯度下降的方法再适合不过了。因此，对于神经网络这种参数式的方法，使用梯度更新可以用来寻找最优的参数。\n\n![](https://pica.zhimg.com/v2-d09ff67c849168b4db6db3201e8edef8_1440w.jpg)\n\n  \n\n## 第二部分：梯度消失、爆炸\n\n---\n\n梯度消失与梯度爆炸其实是一种情况，看接下来的文章就知道了。两种情况下梯度消失经常出现，一是在**深层网络**中，二是采用了**不合适的损失函数**，比如[sigmoid](../02_神经网络组件/激活函数/sigmoid.md)。梯度爆炸一般出现在深层网络和**权值初始化值太大**的情况下，下面分别从这两个角度分析梯度消失和爆炸的原因。\n\n## 2.1.深层网络角度\n\n比较简单的深层网络如下：\n\n![](https://picx.zhimg.com/v2-a49d6d008278e9b45a7c9db4c661319f_1440w.jpg)\n\n图中是一个四层的全连接网络，假设每一层网络激活后的输出为 fi(x) ,其中i为第i层, x代表第i层的输入，也就是第i−1层的输出，f是激活函数，那么，得出 fi+1=f(fi∗wi+1+bi+1) ，简单记为 fi+1=f(fi∗wi+1) 。\n\nBP算法基于梯度下降策略，以目标的负梯度方向对参数进行调整，参数的更新为 w←w+Δw ，给定学习率α，得出 Δw=−α∂Loss∂w 。如果要更新第二隐藏层的权值信息，根据链式求导法则，更新梯度信息： Δw1=∂Loss∂w2=∂Loss∂f4∂f4∂f3∂f3∂f2∂f2∂w2 ，很容易看出来 ∂f2∂w2=f1 ，即第二隐藏层的输入。\n\n所以说， ∂f4∂f3 就是对激活函数进行求导，如果此部分大于1，那么层数增多的时候，最终的求出的梯度更新将以指数形式增加，即发生**梯度爆炸**，如果此部分小于1，那么随着层数增多，求出的梯度更新信息将会以指数形式衰减，即发生了**梯度消失**。如果说从数学上看不够直观的话，下面几个图可以很直观的说明深层网络的梯度问题1（图片内容来自参考文献1）：\n\n_注：下图中的隐层标号和第一张全连接图隐层标号刚好相反。_\n\n图中的曲线表示权值更新的速度，对于下图两个隐层的网络来说，已经可以发现隐藏层2的权值更新速度要比隐藏层1更新的速度慢：\n\n![](https://picx.zhimg.com/v2-f6b9e851de6b876cb6f2cab65bd60b75_1440w.jpg)\n\n那么对于四个隐层的网络来说，就更明显了，第四隐藏层比第一隐藏层的更新速度慢了两个数量级\n\n![](https://pic2.zhimg.com/v2-dffdfc852ee891e6f11ae068efa5737f_1440w.jpg)\n\n  \n\n**总结**：从深层网络角度来讲，不同的层学习的速度差异很大，表现为网络中靠近输出的层学习的情况很好，靠近输入的层学习的很慢，有时甚至训练了很久，前几层的权值和刚开始随机初始化的值差不多。因此，梯度消失、爆炸，其根本原因在于反向传播训练法则，本质在于方法问题，另外多说一句，对于人来说，在大脑的思考机制里是没有反向传播的，Hinton提出capsule的原因就是为了彻底抛弃目前基于反向传播的深度学习算法，如果真能大范围普及，那真是一个革命。\n\n## 2.2.激活函数角度\n\n其实也注意到了，上文中提到计算权值更新信息的时候需要计算前层偏导信息，因此如果激活函数选择不合适，比如使用[sigmoid](../02_神经网络组件/激活函数/sigmoid.md)，梯度消失就会很明显了，原因看下图，左图是[sigmoid](../02_神经网络组件/激活函数/sigmoid.md)的损失函数图，右边是其倒数的图像，如果使用[sigmoid](../02_神经网络组件/激活函数/sigmoid.md)作为损失函数，其梯度是不可能超过0.25的，这样经过链式求导之后，很容易发生梯度消失，sigmoid函数数学表达式为： [sigmoid](../02_神经网络组件/激活函数/sigmoid.md)\n\n![](https://pic2.zhimg.com/v2-2d93251eb7641494b7268fbd8edd888f_1440w.jpg)\n\n![](https://pica.zhimg.com/v2-995ba930f6f2c5dd1ca4ddeb10661666_1440w.jpg)\n\n同理，tanh作为损失函数，它的导数图如下，可以看出，tanh比[sigmoid](../02_神经网络组件/激活函数/sigmoid.md)要好一些，但是它的倒数仍然是小于1的。tanh数学表达为：\n\ntanh(x)=ex−e−xex+e−x\n\n![](https://pic2.zhimg.com/v2-db9d7889d408a1a13d49be058c797f33_1440w.jpg)\n\n  \n\n  \n\n## 第三部分：梯度消失、爆炸的解决方案\n\n---\n\n## 3.1 方案1-预训练加微调\n\n此方法来自Hinton在2006年发表的一篇论文，Hinton为了解决梯度的问题，提出采取无监督逐层训练方法，其基本思想是每次训练一层隐节点，训练时将上一层隐节点的输出作为输入，而本层隐节点的输出作为下一层隐节点的输入，此过程就是逐层“预训练”（pre-training）；在预训练完成后，再对整个网络进行“微调”（fine-tunning）。Hinton在训练[深度信念网络](https://zhida.zhihu.com/search?content_id=5391968&content_type=Article&match_order=1&q=%E6%B7%B1%E5%BA%A6%E4%BF%A1%E5%BF%B5%E7%BD%91%E7%BB%9C&zd_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ6aGlkYV9zZXJ2ZXIiLCJleHAiOjE3NDMzNDY4NzAsInEiOiLmt7Hluqbkv6Hlv7XnvZHnu5wiLCJ6aGlkYV9zb3VyY2UiOiJlbnRpdHkiLCJjb250ZW50X2lkIjo1MzkxOTY4LCJjb250ZW50X3R5cGUiOiJBcnRpY2xlIiwibWF0Y2hfb3JkZXIiOjEsInpkX3Rva2VuIjpudWxsfQ.48YvExryaTiu2YeXt0tHgvlo0ET-GvDaA-jHmVPrZsI&zhida_source=entity)（Deep Belief Networks中，使用了这个方法，在各层预训练完成后，再利用BP算法对整个网络进行训练。此思想相当于是先寻找局部最优，然后整合起来寻找全局最优，此方法有一定的好处，但是目前应用的不是很多了。\n\n  \n\n## 3.2 方案2-梯度剪切、正则\n\n**梯度剪切**这个方案主要是针对梯度爆炸提出的，其思想是设置一个梯度剪切阈值，然后更新梯度的时候，如果梯度超过这个阈值，那么就将其强制限制在这个范围之内。这可以防止梯度爆炸。\n\n注：在WGAN中也有梯度剪切限制操作，但是和这个是不一样的，WGAN限制梯度更新信息是为了保证lipchitz条件。\n\n另外一种解决梯度爆炸的手段是采用**权重正则化**（weithts regularization）比较常见的是l1正则，和l2正则，在各个深度框架中都有相应的API可以使用正则化，比如在tensorflow中，若搭建网络的时候已经设置了正则化参数，则调用以下代码可以直接计算出正则损失：\n\n```text\nregularization_loss = tf.add_n(tf.losses.get_regularization_losses(scope='my_resnet_50'))\n```\n\n如果没有设置初始化参数，也可以使用以下代码计算$l2$正则损失：\n\n```text\nl2_loss = tf.add_n([tf.nn.l2_loss(var) for var in tf.trainable_variables() if 'weights' in var.name])\n```\n\n正则化是通过对网络权重做正则限制过拟合，仔细看正则项在损失函数的形式：\n\nLoss=(y−WTx)2+α||W||2\n\n其中， α 是指正则项系数，因此，如果发生梯度爆炸，权值的范数就会变的非常大，通过正则化项，可以部分限制梯度爆炸的发生。\n\n注：事实上，在深度神经网络中，往往是梯度消失出现的更多一些\n\n  \n\n## 3.3 方案3-relu、leakrelu、elu等激活函数\n\n**Relu**:思想也很简单，如果激活函数的导数为1，那么就不存在梯度消失爆炸的问题了，每层的网络都可以得到相同的更新速度，relu就这样应运而生。先看一下relu的数学表达式：\n\n![](https://pic1.zhimg.com/v2-f0ecba8a9852eeca49d3acbb9df2000a_1440w.jpg)\n\n![](https://pic2.zhimg.com/v2-f52ca25ffd6829ee2dfd849c256119b3_1440w.jpg)\n\n从上图中，我们可以很容易看出，relu函数的导数在正数部分是恒等于1的，因此在深层网络中使用relu激活函数就不会导致梯度消失和爆炸的问题。\n\n**relu**的主要贡献在于：\n\n- `解决了梯度消失、爆炸的问题`\n- `计算方便，计算速度快`\n- `加速了网络的训练`\n\n同时也存在一些**缺点**：\n\n`由于负数部分恒为0，会导致一些神经元无法激活（可通过设置小学习率部分解决）`\n\n`输出不是以0为中心的`\n\n  \n\n**leakrelu**\n\nleakrelu就是为了解决relu的0区间带来的影响，其数学表达为： leakrelu=f(x)={x,x>0x∗k,x≤0 其中k是leak系数，一般选择0.1或者0.2，或者通过学习而来\n\n![](https://pic2.zhimg.com/v2-cf7fedfa18be02756aea0f57f383d897_1440w.jpg)\n\nleakrelu解决了0区间带来的影响，而且包含了relu的所有优点\n\n  \n\n**elu**\n\nelu激活函数也是为了解决relu的0区间带来的影响，其数学表达为：\n\n![](https://pic4.zhimg.com/v2-40350b22c5af2df46636d4541bd6cabf_1440w.jpg)\n\n其函数及其导数数学形式为：\n\n![](https://pic2.zhimg.com/v2-8c3ec7fba2049e933c9fc3178fd3219d_1440w.jpg)\n\n但是elu相对于leakrelu来说，计算要更耗时间一些\n\n  \n\n## 3.4 解决方案4-batchnorm\n\n**Batchnorm**是深度学习发展以来提出的最重要的成果之一了，目前已经被广泛的应用到了各大网络中，具有加速网络收敛速度，提升训练稳定性的效果，Batchnorm本质上是解决反向传播过程中的梯度问题。batchnorm全名是batch normalization，简称BN，即批规范化，通过规范化操作将输出信号x规范化到均值为0，方差为1保证网络的稳定性。\n\n具体的batchnorm原理非常复杂，在这里不做详细展开，此部分大概讲一下batchnorm解决梯度的问题上。具体来说就是反向传播中，经过每一层的梯度会乘以该层的权重，举个简单例子： 正向传播中 f3=f2(wT∗x+b) ，那么反向传播中， ∂f2∂x=∂f2∂f1w ，反向传播式子中有w的存在，所以 w 的大小影响了梯度的消失和爆炸，batchnorm就是通过对每一层的输出做scale和shift的方法，通过一定的规范化手段，把每层神经网络任意神经元这个输入值的分布强行拉回到接近均值为0方差为1的标准正太分布，即严重偏离的分布强制拉回比较标准的分布，这样使得激活输入值落在非线性函数对输入比较敏感的区域，这样输入的小变化就会导致损失函数较大的变化，使得让梯度变大，避免梯度消失问题产生，而且梯度变大意味着学习收敛速度快，能大大加快训练速度。\n\n  \n\n## 3.5 解决方案5-残差结构\n\n**残差结构**说起残差的话，不得不提这篇论文了：Deep Residual Learning for Image Recognition，关于这篇论文的解读，可以参考机器学习算法全栈工程师知乎专栏文章链接：[https://zhuanlan.zhihu.com/p/31852747](https://zhuanlan.zhihu.com/p/31852747)这里只简单介绍残差如何解决梯度的问题。\n\n事实上，就是残差网络的出现导致了image net比赛的终结，自从残差提出后，几乎所有的深度网络都离不开残差的身影，相比较之前的几层，几十层的深度网络，在残差网络面前都不值一提，残差可以很轻松的构建几百层，一千多层的网络而不用担心梯度消失过快的问题，原因就在于残差的捷径（shortcut）部分，其中残差单元如下图所示：\n\n![](https://pic1.zhimg.com/v2-320f00df0a3e3ae81f54c1fee2fa6188_1440w.jpg)\n\n相比较于以前网络的直来直去结构，残差中有很多这样的跨层连接结构，这样的结构在反向传播中具有很大的好处，见下式：\n\n![](https://pic3.zhimg.com/v2-c36d0a801d329b333e3dd35b20003710_1440w.jpg)\n\n式子的第一个因子 ∂loss∂xL 表示的损失函数到达 L 的梯度，小括号中的1表明短路机制可以无损地传播梯度，而另外一项残差梯度则需要经过带有weights的层，梯度不是直接传递过来的。残差梯度不会那么巧全为-1，而且就算其比较小，有1的存在也不会导致梯度消失。所以残差学习会更容易。\n\n`注：上面的推导并不是严格的证`，只为帮助理解\n\n  \n\n## 3.6 解决方案6-LSTM\n\nLSTM全称是长短期记忆网络（long-short term memory networks），是不那么容易发生梯度消失的，主要原因在于LSTM内部复杂的“门”(gates)，如下图，LSTM通过它内部的“门”可以接下来更新的时候“记住”前几次训练的”残留记忆“，因此，经常用于生成文本中。目前也有基于CNN的LSTM，感兴趣的可以尝试一下。\n\n![](https://picx.zhimg.com/v2-a9504a183f9ec83c9ed8f83e25e050f9_1440w.jpg)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/梯度爆炸 梯度消失.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/%E6%A2%AF%E5%BA%A6%E7%88%86%E7%82%B8%20%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1.md"
   },
@@ -691,7 +673,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "w# 流程\n把较大的Teacher模型蒸馏成小的Student模型\n![Pasted image 20250223233030](../../../../pic/Pasted%20image%2020250223233030.png)\n## Softmax操作\n下图公式中T=1是就是softmax\n### 作用\n把Hard target变成Soft Target，其中T越大，soft的程度越高\n![Pasted image 20250223231943](../../../../pic/Pasted%20image%2020250223231943.png)\n#### soft和hard\n就是对一个事物的分类不是绝对的，使用类似概率的数来描述分类\n![Pasted image 20250223232216.png](../../../../pic/Pasted%20image%2020250223232216.png)",
+    "content": "w# 流程\n把较大的Teacher模型蒸馏成小的Student模型\n![知识蒸馏-图03](../../../../pic/知识蒸馏-图03.png)\n## Softmax操作\n下图公式中T=1是就是softmax\n### 作用\n把Hard target变成Soft Target，其中T越大，soft的程度越高\n![知识蒸馏-图01](../../../../pic/知识蒸馏-图01.png)\n#### soft和hard\n就是对一个事物的分类不是绝对的，使用类似概率的数来描述分类\n![知识蒸馏-图02](../../../../pic/知识蒸馏-图02.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/知识蒸馏.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F.md"
   },
@@ -725,9 +707,26 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "宽是隐藏层的维度\n长是模型的深度\n一般宽/长=128\n并行计算需要很高的宽带要求，可以根据网络性能决定长宽比\n![Pasted image 20250925001320](../../../../../pic/Pasted%20image%2020250925001320.png)",
+    "content": "宽是隐藏层的维度\n长是模型的深度\n一般宽/长=128\n并行计算需要很高的宽带要求，可以根据网络性能决定长宽比\n![长宽比-图01](../../../../../pic/长宽比-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/Hyperparameters/长宽比.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/Hyperparameters/%E9%95%BF%E5%AE%BD%E6%AF%94.md"
+  },
+  {
+    "slug": "56684a94c7-chinchilla",
+    "title": "Chinchilla",
+    "date": "",
+    "type": "Blog",
+    "summary": "找到模型大小和数据大小之间的平衡点",
+    "href": "/blog/56684a94c7-chinchilla",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论",
+      "03_训练与优化"
+    ],
+    "content": "找到模型大小和数据大小之间的平衡点\n![Chinchilla-图01](../../../../../pic/Chinchilla-图01.png)",
+    "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/Hyperparameters/Chinchilla.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/Hyperparameters/Chinchilla.md"
   },
   {
     "slug": "b6ec97248b-dff",
@@ -793,7 +792,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "---\naliases:\n  - Fréchet Inception Distance\n---\n### Intuitive understanding\n直观感受，FID是反应生成图片和真实图片的距离，数据越小越好\n### 实现\nFID使用Inception Net-V3全连接前的2048维向量作为图片的feature。\n![Pasted image 20251106132051](../../../../../pic/Pasted%20image%2020251106132051.png)\n[协方差](../../../../../数学/概率论/协方差.md.md)",
+    "content": "---\naliases:\n  - Fréchet Inception Distance\n---\n### Intuitive understanding\n直观感受，FID是反应生成图片和真实图片的距离，数据越小越好\n### 实现\nFID使用Inception Net-V3全连接前的2048维向量作为图片的feature。\n![FID-图01](../../../../../pic/FID-图01.png)\n[协方差](../../../../../数学/概率论/协方差.md)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/metric/FID.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/metric/FID.md"
   },
@@ -810,7 +809,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "![Pasted image 20250223222224](../../../../../pic/Pasted%20image%2020250223222224.png)",
+    "content": "![L1距离,L2距离,Linf距离-图01](../../../../../pic/L1距离,L2距离,Linf距离-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/metric/L1距离,L2距离,Linf距离.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/metric/L1%E8%B7%9D%E7%A6%BB%2CL2%E8%B7%9D%E7%A6%BB%2CLinf%E8%B7%9D%E7%A6%BB.md"
   },
@@ -844,26 +843,9 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "![](../../../../../pic/Pasted%20image%2020260506050307.png)",
+    "content": "![AdamW-图01](../../../../../pic/AdamW-图01.png)",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/optimizer/AdamW.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/optimizer/AdamW.md"
-  },
-  {
-    "slug": "71b13d5d26-chinchilla",
-    "title": "Chinchilla",
-    "date": "",
-    "type": "Blog",
-    "summary": "找到模型大小和数据大小之间的平衡点",
-    "href": "/blog/71b13d5d26-chinchilla",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "01_基础理论",
-      "03_训练与优化"
-    ],
-    "content": "找到模型大小和数据大小之间的平衡点\n![Pasted image 20250920211923](../../../../../pic/Pasted%20image%2020250920211923.png)",
-    "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/optimizer/Chinchilla.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/optimizer/Chinchilla.md"
   },
   {
     "slug": "2d5e1ce54b-muon",
@@ -878,7 +860,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "![](../../../../../pic/Pasted%20image%2020260506052414.png)\n\nHybridNewtonSchulz5: [奇异值分解](../../../../../数学/线性代数/奇异值分解.md) 算法的近似",
+    "content": "![Muon-图01](../../../../../pic/Muon-图01.png)\n\nHybridNewtonSchulz5: [奇异值分解](../../../../../数学/线性代数/奇异值分解.md) 算法的近似",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/optimizer/Muon.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/optimizer/Muon.md"
   },
@@ -929,9 +911,60 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "03_训练与优化"
     ],
-    "content": "---\naliases:\n  - L2 正则\n  - L2 regularization\n---\n\n\n\n![Pasted image 20250927005828](../../../../../pic/Pasted%20image%2020250927005828.png)\n一、左图：验证损失 vs 训练损失（不同 weight decay）\n- 每个点是一段训练的结果，不同颜色代表不同的 AdamW weight decay（例如 0.0 / 0.1 / 0.3）。\n- 所有点基本落在一条直线上：训练损失越低，验证损失也等比例降低，各个 weight decay 几乎没有分叉。\n- 结论：在这些 LLM 实验里，weight decay 并不是通过“减少过拟合”来起作用的——它没有明显改变训练/验证之间的泛化差距。也就是“用 WD 不是为了控制过拟合”。\n\n二、中图：10× 余弦学习率衰减（cosine LR decay）下的训练损失\n- 横轴是迭代步，纵轴是训练损失。采用较强的余弦 LR 衰减（峰值到末尾大约 10× 的变化）。\n- 现象：\n    - 不用 WD 的曲线更高、下降更慢，后期容易“跑不动”或平台期。\n    - 适当 WD（如 0.1/0.3）能明显把曲线压低，后期仍能持续优化。\n    - 将一部分“尺度不变（scale-invariant）”的参数使用极小学习率（图例里的 “w_tiny LR”）时，即便不加 WD，也能取得与加 WD 类似的效果。\n- 解释机制（要点）：\n    - Transformer 中大量权重处于 LayerNorm 之下，模型对它们的“整体缩放”不敏感（尺度不变）。这类权重的范数在训练中会逐步变大，从而把“有效步长”压小（有效步长近似 ∝ LR / ||w||）。\n    - 余弦衰减已让 LR 变小，如果再叠加权重范数变大，有效步长会被“双重变小”，训练后期就更难继续优化。\n    - Weight decay 会持续把权重往 0 拉，抑制范数增长，从而维持较大的有效步长；或者，直接给这类尺度不变参数用“极小 LR”，也能达到类似效果。\n    - 因此，在带有强 LR 衰减（如 cosine）的日程下，WD 与 LR 强烈耦合，WD 的收益显著。\n\n三、右图：恒定学习率（constant LR）下的训练损失\n- 当 LR 保持常数时，各曲线差距明显缩小；用或不用 WD、或给尺度不变参数用极小 LR，最终曲线更接近。\n- 含义：WD 的主要收益是在“LR 随时间衰减”的训练中显现；当 LR 不衰减时，权重范数增大会降低有效步长，但因为基础 LR 一直较大，这个影响不至于让训练后期停滞，因此 WD 的相对价值变小。\n\n\n\n\nl2 是 先加入正则项 loss 然后计算梯度更新量；\n\nweight decay是先 计算梯度更新量 然后简单的进行权重衰减，即简单地对更新后地权重进行 (1-weight_decay_ratio)的 放缩。\n\n二者在sgd下等价，在其它复杂的optimzier下不等价。",
+    "content": "---\naliases:\n  - L2 正则\n  - L2 regularization\n---\n\n\n\n![weight-decay-图01](../../../../../pic/weight-decay-图01.png)\n一、左图：验证损失 vs 训练损失（不同 weight decay）\n- 每个点是一段训练的结果，不同颜色代表不同的 AdamW weight decay（例如 0.0 / 0.1 / 0.3）。\n- 所有点基本落在一条直线上：训练损失越低，验证损失也等比例降低，各个 weight decay 几乎没有分叉。\n- 结论：在这些 LLM 实验里，weight decay 并不是通过“减少过拟合”来起作用的——它没有明显改变训练/验证之间的泛化差距。也就是“用 WD 不是为了控制过拟合”。\n\n二、中图：10× 余弦学习率衰减（cosine LR decay）下的训练损失\n- 横轴是迭代步，纵轴是训练损失。采用较强的余弦 LR 衰减（峰值到末尾大约 10× 的变化）。\n- 现象：\n    - 不用 WD 的曲线更高、下降更慢，后期容易“跑不动”或平台期。\n    - 适当 WD（如 0.1/0.3）能明显把曲线压低，后期仍能持续优化。\n    - 将一部分“尺度不变（scale-invariant）”的参数使用极小学习率（图例里的 “w_tiny LR”）时，即便不加 WD，也能取得与加 WD 类似的效果。\n- 解释机制（要点）：\n    - Transformer 中大量权重处于 LayerNorm 之下，模型对它们的“整体缩放”不敏感（尺度不变）。这类权重的范数在训练中会逐步变大，从而把“有效步长”压小（有效步长近似 ∝ LR / ||w||）。\n    - 余弦衰减已让 LR 变小，如果再叠加权重范数变大，有效步长会被“双重变小”，训练后期就更难继续优化。\n    - Weight decay 会持续把权重往 0 拉，抑制范数增长，从而维持较大的有效步长；或者，直接给这类尺度不变参数用“极小 LR”，也能达到类似效果。\n    - 因此，在带有强 LR 衰减（如 cosine）的日程下，WD 与 LR 强烈耦合，WD 的收益显著。\n\n三、右图：恒定学习率（constant LR）下的训练损失\n- 当 LR 保持常数时，各曲线差距明显缩小；用或不用 WD、或给尺度不变参数用极小 LR，最终曲线更接近。\n- 含义：WD 的主要收益是在“LR 随时间衰减”的训练中显现；当 LR 不衰减时，权重范数增大会降低有效步长，但因为基础 LR 一直较大，这个影响不至于让训练后期停滞，因此 WD 的相对价值变小。\n\n\n\n\nl2 是 先加入正则项 loss 然后计算梯度更新量；\n\nweight decay是先 计算梯度更新量 然后简单的进行权重衰减，即简单地对更新后地权重进行 (1-weight_decay_ratio)的 放缩。\n\n二者在sgd下等价，在其它复杂的optimzier下不等价。",
     "sourcePath": "计算机/人工智能/01_基础理论/03_训练与优化/regularization/weight decay.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/03_%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%BC%98%E5%8C%96/regularization/weight%20decay.md"
+  },
+  {
+    "slug": "add4c9b454",
+    "title": "搜索算法",
+    "date": "",
+    "type": "Blog",
+    "summary": "LLM会生成很多个候选步骤，需要在许多路径中搜索到正确的一条路径 MCTS BFS/DFS A Best First Search 束搜索（Beam Search）",
+    "href": "/blog/add4c9b454",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论",
+      "04_概念"
+    ],
+    "content": "LLM会生成很多个候选步骤，需要在许多路径中搜索到正确的一条路径\n\n### MCTS\n### BFS/DFS\n### A*\n### Best-First Search\n### 束搜索（Beam Search）",
+    "sourcePath": "计算机/人工智能/01_基础理论/04_概念/搜索算法.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/04_%E6%A6%82%E5%BF%B5/%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.md"
+  },
+  {
+    "slug": "1d5c1520c8-agent",
+    "title": "agent组成",
+    "date": "",
+    "type": "Blog",
+    "summary": "大脑(brain) LLM充当agent大脑的角色，并与若干关键组件协作： 规划（planning） 子目标分解：agent将大任务拆分为更小的可管理的子目标，使得可以有效处理复杂任务。 反思与完善：agent对历史动作可以自我批评和自我反思，从错误中学习并在后续步骤里完善，从而改善最终结果的质量。 记忆（Memory） 短期记忆：上下文学习即是利用模型的短...",
+    "href": "/blog/1d5c1520c8-agent",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论",
+      "04_概念"
+    ],
+    "content": "##### 大脑(brain)\nLLM充当agent大脑的角色，并与若干关键组件协作：\n##### 规划（planning）\n- 子目标分解：agent将大任务拆分为更小的可管理的子目标，使得可以有效处理复杂任务。\n- 反思与完善：agent对历史动作可以自我批评和自我反思，从错误中学习并在后续步骤里完善，从而改善最终结果的质量。\n##### 记忆（Memory）\n- 短期记忆：上下文学习即是利用模型的短期记忆学习\n- 长期记忆：为agent提供保留和召回长期信息的能力，通常利用外部向量存储和检索实现\n##### 工具使用（tool use）\n- 对模型权重丢失的信息，agent学习调用外部API获取额外信息，包括当前信息、代码执行能力、专有信息源的访问等等。",
+    "sourcePath": "计算机/人工智能/01_基础理论/04_概念/agent组成.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/04_%E6%A6%82%E5%BF%B5/agent%E7%BB%84%E6%88%90.md"
+  },
+  {
+    "slug": "a691129743-ai",
+    "title": "AI 对齐与泛化",
+    "date": "",
+    "type": "Blog",
+    "summary": "AI 对齐与泛化 动机 使用AI对齐技术，保证AI安全 对齐就是让AI生成的内容符合人类期望 人类可以小样本泛化学习，且学习是长时间不易遗忘的 AI实现泛化的方法 (Machine Methods for Generalisation) 统计方法 (Statistical Methods) ：这是目前最主流的方法，比如深度学习。它的逻辑是“从样本看总体”，通...",
+    "href": "/blog/a691129743-ai",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论",
+      "04_概念"
+    ],
+    "content": "# AI 对齐与泛化\n### 动机\n- 使用AI对齐技术，保证AI安全\n- 对齐就是让AI生成的内容符合人类期望\n- 人类可以小样本泛化学习，且学习是长时间不易遗忘的\n### AI实现泛化的方法 (Machine Methods for Generalisation)\n- **统计方法 (Statistical Methods)**：这是目前最主流的方法，比如深度学习。它的逻辑是“从样本看总体”，通过学习大量数据来构建一个能代表全体的模型。 优点是能力强大，能处理复杂问题 ；缺点是像个“黑盒子”，我们不清楚它的决策逻辑 ，而且泛化范围基本被训练数据框死了 。\n    \n- **知识驱动方法 (Knowledge-informed Methods)**：这种方法更像传统的符号AI。它的逻辑是“用数据验证理论”，先有一个明确的理论或规则（比如物理公式），然后用数据去验证和调整它。 优点是逻辑清晰，可解释性强 ；缺点是适用场景有限，很难处理那些没有现成理论的复杂问题 。\n    \n- **实例驱动方法 (Instance-based Methods)**：这种方法最典型的代表是“K近邻算法”。它的逻辑是“具体问题具体分析”，当遇到一个新问题时，它会去寻找和它最相似的几个已知案例，然后参考那些案例来做决策。 优点是对数据变化非常灵活，容易理解 ；缺点是严重依赖于“相似度”的定义，如果相似度没定义好，效果就会很差 。\n\n### 泛化的评估\n##### 欠泛化和过泛化\n- 欠泛化就是对微小的输入敏感\n- 过泛化就是错误地对未知概念过度自信\n##### 使用的任务\n- 事实任务用记忆\n- 推理任务用泛化\n- 复杂任务结合用",
+    "sourcePath": "计算机/人工智能/01_基础理论/04_概念/AI对齐与泛化.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/04_%E6%A6%82%E5%BF%B5/AI%E5%AF%B9%E9%BD%90%E4%B8%8E%E6%B3%9B%E5%8C%96.md"
   },
   {
     "slug": "a90ef51d51-backbone",
@@ -946,9 +979,26 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "04_概念"
     ],
-    "content": "1.Backbone：翻译为骨干网络的意思，既然说是主干网络，就代表其是网络的一部分，那么是哪部分呢？这个主干网络大多时候指的是提取特征的网络，其作用就是提取图片中的信息，共后面的网络使用。这些网络经常使用的是resnet VGG等，而不是我们自己设计的网络，因为这些网络已经证明了在分类等问题上的特征提取能力是很强的。在用这些网络作为backbone的时候，都是直接加载官方已经训练好的模型参数，后面接着我们自己的网络。让网络的这两个部分同时进行训练，因为加载的backbone模型已经具有提取特征的能力了，在我们的训练过程中，会对他进行微调，使得其更适合于我们自己的任务。\n**主要分成三类：CNNs结构, [Transformer](../../模型架构/经典架构/Transformer.md)结构（如ViT及衍生算法，比如PVT），CNNs+[Transformer](../../模型架构/经典架构/Transformer.md)结构**。\n2.Neck：是放在backbone和head之间的，是为了更好的利用backbone提取的特征。\n\n3.Bottleneck：瓶颈的意思，通常指的是网网络输入的数据维度和输出的维度不同，输出的维度比输入的小了许多，就像脖子一样，变细了。经常设置的参数 bottle_num=256，指的是网络输出的数据的维度是256 ，可是输入进来的可能是1024维度的。\n\n4.Head：head是获取网络输出内容的网络，利用之前提取的特征，head利用这些特征，做出预测。",
+    "content": "1.Backbone：翻译为骨干网络的意思，既然说是主干网络，就代表其是网络的一部分，那么是哪部分呢？这个主干网络大多时候指的是提取特征的网络，其作用就是提取图片中的信息，共后面的网络使用。这些网络经常使用的是resnet VGG等，而不是我们自己设计的网络，因为这些网络已经证明了在分类等问题上的特征提取能力是很强的。在用这些网络作为backbone的时候，都是直接加载官方已经训练好的模型参数，后面接着我们自己的网络。让网络的这两个部分同时进行训练，因为加载的backbone模型已经具有提取特征的能力了，在我们的训练过程中，会对他进行微调，使得其更适合于我们自己的任务。\n**主要分成三类：CNNs结构, [Transformer](../../02_模型架构/01_经典架构/Transformer.md)结构（如ViT及衍生算法，比如PVT），CNNs+[Transformer](../../02_模型架构/01_经典架构/Transformer.md)结构**。\n2.Neck：是放在backbone和head之间的，是为了更好的利用backbone提取的特征。\n\n3.Bottleneck：瓶颈的意思，通常指的是网网络输入的数据维度和输出的维度不同，输出的维度比输入的小了许多，就像脖子一样，变细了。经常设置的参数 bottle_num=256，指的是网络输出的数据的维度是256 ，可是输入进来的可能是1024维度的。\n\n4.Head：head是获取网络输出内容的网络，利用之前提取的特征，head利用这些特征，做出预测。",
     "sourcePath": "计算机/人工智能/01_基础理论/04_概念/Backbone.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/04_%E6%A6%82%E5%BF%B5/Backbone.md"
+  },
+  {
+    "slug": "cf933e2b5e-diffusion-sampler",
+    "title": "diffusion sampler",
+    "date": "",
+    "type": "Blog",
+    "summary": "DDPM DDIM",
+    "href": "/blog/cf933e2b5e-diffusion-sampler",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论",
+      "04_概念"
+    ],
+    "content": "DDPM\nDDIM",
+    "sourcePath": "计算机/人工智能/01_基础理论/04_概念/diffusion sampler.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/04_%E6%A6%82%E5%BF%B5/diffusion%20sampler.md"
   },
   {
     "slug": "ceff577d93-feature",
@@ -1048,7 +1098,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "---\naliases:\n  - cumulative regret\n---\n![Pasted image 20251208214141](../../../../pic/Pasted%20image%2020251208214141.png)\n懊悔就是每一次操作与最优操作的差距，最小化懊悔\\==最大化奖励",
+    "content": "---\naliases:\n  - cumulative regret\n---\n![累积懊悔-图01](../../../../pic/累积懊悔-图01.png)\n懊悔就是每一次操作与最优操作的差距，最小化懊悔\\==最大化奖励",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/累积懊悔.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E7%B4%AF%E7%A7%AF%E6%87%8A%E6%82%94.md"
   },
@@ -1065,7 +1115,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "##### 马尔可夫性质\n当且仅当某时刻的状态只取决于上一时刻的状态时，一个随机过程被称为具有**马尔可夫性质**\n##### 马尔可夫过程\n具有马尔可夫性质的随机过程，我们通常用元组<S,P>描述一个马尔可夫过程，其中是S有限数量的状态集合，是P**状态转移矩阵**（state transition matrix）\nP是一个概率矩阵\n![Pasted image 20251209191237](../../../../pic/Pasted%20image%2020251209191237.png)\n\n给定一个马尔可夫过程，我们就可以从某个状态出发，根据它的状态转移矩阵生成一个状态**序列**（episode），这个步骤也被叫做**采样**（sampling）\n\n##### 马尔可夫奖励过程 \n在马尔可夫过程的基础上加入奖励函数 $r$ 和折扣因子 $\\gamma$，就可以得到**马尔可夫奖励过程**（Markov reward process）。一个马尔可夫奖励过程由 $\\langle S, \\mathcal{P}, r, \\gamma \\rangle$ 构成，各个组成元素的含义如下所示。\n- $S$ 是有限状态的集合。\n- $\\mathcal{P}$ 是状态转移矩阵。\n- $r$ 是奖励函数，某个状态 $s$ 的奖励 $r(s)$ 指转移到该状态时可以获得奖励的期望。\n- $\\gamma$ 是折扣因子（discount factor），$\\gamma$ 的取值范围为 $[0, 1)$。引入折扣因子的理由为远期利益具有一定不确定性，有时我们更希望能够尽快获得一些奖励，所以我们需要对远期利益打一些折扣。接近 1 的 $\\gamma$ 更关注长期的累计奖励，接近 0 的 $\\gamma$ 更考虑短期奖励。",
+    "content": "##### 马尔可夫性质\n当且仅当某时刻的状态只取决于上一时刻的状态时，一个随机过程被称为具有**马尔可夫性质**\n##### 马尔可夫过程\n具有马尔可夫性质的随机过程，我们通常用元组<S,P>描述一个马尔可夫过程，其中是S有限数量的状态集合，是P**状态转移矩阵**（state transition matrix）\nP是一个概率矩阵\n![马尔可夫-图01](../../../../pic/马尔可夫-图01.png)\n\n给定一个马尔可夫过程，我们就可以从某个状态出发，根据它的状态转移矩阵生成一个状态**序列**（episode），这个步骤也被叫做**采样**（sampling）\n\n##### 马尔可夫奖励过程 \n在马尔可夫过程的基础上加入奖励函数 $r$ 和折扣因子 $\\gamma$，就可以得到**马尔可夫奖励过程**（Markov reward process）。一个马尔可夫奖励过程由 $\\langle S, \\mathcal{P}, r, \\gamma \\rangle$ 构成，各个组成元素的含义如下所示。\n- $S$ 是有限状态的集合。\n- $\\mathcal{P}$ 是状态转移矩阵。\n- $r$ 是奖励函数，某个状态 $s$ 的奖励 $r(s)$ 指转移到该状态时可以获得奖励的期望。\n- $\\gamma$ 是折扣因子（discount factor），$\\gamma$ 的取值范围为 $[0, 1)$。引入折扣因子的理由为远期利益具有一定不确定性，有时我们更希望能够尽快获得一些奖励，所以我们需要对远期利益打一些折扣。接近 1 的 $\\gamma$ 更关注长期的累计奖励，接近 0 的 $\\gamma$ 更考虑短期奖励。",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/马尔可夫.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB.md"
   },
@@ -1099,7 +1149,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "用 Critic 网络估计的价值 替代了 REINFORCE 中的 完整轨迹回报 $G_t$\n改进了[REINFORCE](REINFORCE.md.md)方法需要完整走完一整个轨迹的缺点，而是使用Critic网络的预测值来给出对未来的预期 $V(s_{t+1})$ ，避免了某一次随机实验偏差过大的情况",
+    "content": "用 Critic 网络估计的价值 替代了 REINFORCE 中的 完整轨迹回报 $G_t$\n改进了[REINFORCE](REINFORCE.md)方法需要完整走完一整个轨迹的缺点，而是使用Critic网络的预测值来给出对未来的预期 $V(s_{t+1})$ ，避免了某一次随机实验偏差过大的情况",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/Actor-Critic.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/Actor-Critic.md"
   },
@@ -1108,7 +1158,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "title": "Double DQN",
     "date": "",
     "type": "Blog",
-    "summary": "改进算法 解决 Q 值过高估计问题 原版DQN为什么Q值过高？参考[](DQN.md.md 公式)，max操作可以分成两步，一步是状态s‘下的最优动作，另一步是这步动作对应的价值 由于这两步在同一个网络中，而神经网络对Q值得估计是存在误差得，不可能精准得得到Q值；举一个极端得例子： 即使所有动作的真实 Q 值都是 0，只要某个动作因噪声被估计为 +1，max...",
+    "summary": "改进算法 解决 Q 值过高估计问题 原版DQN为什么Q值过高？参考[](DQN.md 公式)，max操作可以分成两步，一步是状态s‘下的最优动作，另一步是这步动作对应的价值 由于这两步在同一个网络中，而神经网络对Q值得估计是存在误差得，不可能精准得得到Q值；举一个极端得例子： 即使所有动作的真实 Q 值都是 0，只要某个动作因噪声被估计为 +1，max 就会...",
     "href": "/blog/c34f43bf3a-double-dqn",
     "tags": [
       "计算机",
@@ -1116,7 +1166,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "[DQN](DQN.md.md) 改进算法\n##### 解决 Q 值过高估计问题\n原版DQN为什么Q值过高？参考[](DQN.md.md#公式)，max操作可以分成两步，一步是状态s‘下的最优动作，另一步是这步动作对应的价值\n由于这两步在同一个网络中，而神经网络对Q值得估计是存在误差得，不可能精准得得到Q值；举一个极端得例子：\n- 即使所有动作的真实 Q 值都是 0，只要某个动作因噪声被估计为 +1，max 就会选它，导致过高估计\n##### Double DQN改进\n将选择最优动作这一步给到主网络，得到价值这一步依然放在target网络\n\n$$\ny = r + \\gamma \\cdot Q_{\\text{target}}\\left(s', \\underset{a'}{\\arg\\max} \\, Q_{\\text{main}}(s', a')\\right)\n$$",
+    "content": "[DQN](DQN.md) 改进算法\n##### 解决 Q 值过高估计问题\n原版DQN为什么Q值过高？参考[](DQN.md#公式)，max操作可以分成两步，一步是状态s‘下的最优动作，另一步是这步动作对应的价值\n由于这两步在同一个网络中，而神经网络对Q值得估计是存在误差得，不可能精准得得到Q值；举一个极端得例子：\n- 即使所有动作的真实 Q 值都是 0，只要某个动作因噪声被估计为 +1，max 就会选它，导致过高估计\n##### Double DQN改进\n将选择最优动作这一步给到主网络，得到价值这一步依然放在target网络\n\n$$\ny = r + \\gamma \\cdot Q_{\\text{target}}\\left(s', \\underset{a'}{\\arg\\max} \\, Q_{\\text{main}}(s', a')\\right)\n$$",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/Double DQN.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/Double%20DQN.md"
   },
@@ -1133,7 +1183,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "##### 动机\n[Dyna-Q](Dyna-Q.md.md) 中Q-table需要使用表来存储，并且有很多无用的0，使用神经网络来代替Q表可以节省内存\n##### 解决局限\nDQN 的两大核心创新直接用神经网络拟合 Q 值通常很不稳定，因为强化学习的数据是前后关联的（不独立），且目标值一直在变。DQN 引入了两个关键机制来解决这个问题：\n① 经验回放 (Experience Replay)是什么： 建立一个“回放缓冲区”（Replay Buffer），像一个记忆库。智能体在与环境交互时，将产生的每一条数据 $(s, a, r, s', done)$ 都存进去。怎么做： 训练时，不是拿最新的一步数据去更新，而是从记忆库里随机抽取一批（Batch）旧数据来训练。作用：打乱相关性： 随机采样打破了时间上的连续性，让数据满足“独立同分布”的假设，使神经网络训练更稳定。提高效率： 一条经验可以被多次抽取利用。\n② 目标网络 (Target Network)是什么： 训练过程中使用两个结构相同的神经网络：当前网络 (Policy Net / Local Net): 参数为 $w$，负责选择动作，且每一步都更新参数。目标网络 (Target Net): 参数为 $w^-$，负责计算 TD 目标（即用来作为“正确答案”的基准）。怎么做： 目标网络的参数不会每一步更新，而是**每隔一定步数（如 C 步）才把当前网络的参数复制过来**。作用： 防止“自己追自己”。如果计算目标值的网络参数也在实时变化，训练就会像追逐一个移动的靶子，很难收敛。固定目标网络可以让训练目标在一段时间内保持稳定。\n\n##### 公式\n\n$$\ny = r + \\gamma \\cdot \\max_{a'} Q_{\\text{target}}(s', a')\n$$\nr是实际的奖励，后面是Target网络给出的Q值，表示根据过去预测未来的获得的总奖励（Q值）\n- 由于假设任务是马尔可夫的，所以知道状态s’，可以一直预测到结束，得到这一步对应的总奖励（Q值）",
+    "content": "##### 动机\n[Dyna-Q](Dyna-Q.md) 中Q-table需要使用表来存储，并且有很多无用的0，使用神经网络来代替Q表可以节省内存\n##### 解决局限\nDQN 的两大核心创新直接用神经网络拟合 Q 值通常很不稳定，因为强化学习的数据是前后关联的（不独立），且目标值一直在变。DQN 引入了两个关键机制来解决这个问题：\n① 经验回放 (Experience Replay)是什么： 建立一个“回放缓冲区”（Replay Buffer），像一个记忆库。智能体在与环境交互时，将产生的每一条数据 $(s, a, r, s', done)$ 都存进去。怎么做： 训练时，不是拿最新的一步数据去更新，而是从记忆库里随机抽取一批（Batch）旧数据来训练。作用：打乱相关性： 随机采样打破了时间上的连续性，让数据满足“独立同分布”的假设，使神经网络训练更稳定。提高效率： 一条经验可以被多次抽取利用。\n② 目标网络 (Target Network)是什么： 训练过程中使用两个结构相同的神经网络：当前网络 (Policy Net / Local Net): 参数为 $w$，负责选择动作，且每一步都更新参数。目标网络 (Target Net): 参数为 $w^-$，负责计算 TD 目标（即用来作为“正确答案”的基准）。怎么做： 目标网络的参数不会每一步更新，而是**每隔一定步数（如 C 步）才把当前网络的参数复制过来**。作用： 防止“自己追自己”。如果计算目标值的网络参数也在实时变化，训练就会像追逐一个移动的靶子，很难收敛。固定目标网络可以让训练目标在一段时间内保持稳定。\n\n##### 公式\n\n$$\ny = r + \\gamma \\cdot \\max_{a'} Q_{\\text{target}}(s', a')\n$$\nr是实际的奖励，后面是Target网络给出的Q值，表示根据过去预测未来的获得的总奖励（Q值）\n- 由于假设任务是马尔可夫的，所以知道状态s’，可以一直预测到结束，得到这一步对应的总奖励（Q值）",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/DQN.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/DQN.md"
   },
@@ -1150,7 +1200,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "[DQN](DQN.md.md) 改进算法\n\n根据定义，状态价值 $V(s)$ 是动作价值 $Q(s, a)$ 在当前策略 $\\pi$ 下的期望（Expectation）：\n\n$$V(s) = \\mathbb{E}_{a \\sim \\pi}[Q(s, a)]$$\n\nDueling DQN 的网络结构将 $Q$ 值拆分为两路输出：$V$ 和 $A$。\n\n$$Q(s, a) = V(s) + A(s, a)$$\n\n```python\ndef forward(self, x):\n        A = self.fc_A(F.relu(self.fc1(x)))\n        V = self.fc_V(F.relu(self.fc1(x)))\n        # Q值计算：核心公式\n        Q = V + A - A.mean(1).view(-1, 1)  \n        return Q\n```\nA - A.mean(1)使得处理后的优势值之和（以及均值）恒为 0。使得V(s)被迫去拟合Q的均值",
+    "content": "[DQN](DQN.md) 改进算法\n\n根据定义，状态价值 $V(s)$ 是动作价值 $Q(s, a)$ 在当前策略 $\\pi$ 下的期望（Expectation）：\n\n$$V(s) = \\mathbb{E}_{a \\sim \\pi}[Q(s, a)]$$\n\nDueling DQN 的网络结构将 $Q$ 值拆分为两路输出：$V$ 和 $A$。\n\n$$Q(s, a) = V(s) + A(s, a)$$\n\n```python\ndef forward(self, x):\n        A = self.fc_A(F.relu(self.fc1(x)))\n        V = self.fc_V(F.relu(self.fc1(x)))\n        # Q值计算：核心公式\n        Q = V + A - A.mean(1).view(-1, 1)  \n        return Q\n```\nA - A.mean(1)使得处理后的优势值之和（以及均值）恒为 0。使得V(s)被迫去拟合Q的均值",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/Dueling DQN.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/Dueling%20DQN.md"
   },
@@ -1201,7 +1251,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "##### REINFORCE 算法\n![Pasted image 20251213035221](../../../../pic/Pasted%20image%2020251213035221.png)\n属于Policy-based方法，需要完整走完一整个轨迹（trajectory）\n\n- **优点**：直接优化策略，能处理连续动作空间，理论推导简单。\n- **缺点**：\n    - **方差大 (High Variance)**：因为是蒙特卡洛采样，每一局游戏的随机性很大（运气好坏影响大），导致 $\\psi_t$ 波动剧烈，训练不稳定。\n    - **效率低**：必须等回合结束才能更新，且数据利用率低（On-policy，旧数据不能复用）。",
+    "content": "##### REINFORCE 算法\n![REINFORCE-图01](../../../../pic/REINFORCE-图01.png)\n属于Policy-based方法，需要完整走完一整个轨迹（trajectory）\n\n- **优点**：直接优化策略，能处理连续动作空间，理论推导简单。\n- **缺点**：\n    - **方差大 (High Variance)**：因为是蒙特卡洛采样，每一局游戏的随机性很大（运气好坏影响大），导致 $\\psi_t$ 波动剧烈，训练不稳定。\n    - **效率低**：必须等回合结束才能更新，且数据利用率低（On-policy，旧数据不能复用）。",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/REINFORCE.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/REINFORCE.md"
   },
@@ -1235,9 +1285,25 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "01_基础理论",
       "05_强化学习"
     ],
-    "content": "ϵ-贪婪算法在完全贪婪算法的基础上添加了噪声，每次以概率 1-ϵ 选择以往经验中期望奖励估值最大的那根拉杆（利用），以概率  ϵ 随机选择一根拉杆（探索），公式如下：\n![Pasted image 20251209162745](../../../../pic/Pasted%20image%2020251209162745.png)\nϵ一般是一个很小的值\n\n如果ϵ固定不变，[累积懊悔](累积懊悔.md.md) 线性增长\n![Pasted image 20251209163822](../../../../pic/Pasted%20image%2020251209163822.png)\n在 ϵ-贪婪算法的具体实现中，我们可以令  ϵ 随时间衰减（$\\epsilon_t = \\frac{1}{t}$），即探索的概率将会不断降低。但是请注意， ϵ不会在有限的步数内衰减至 0，因为基于有限步数观测的完全贪婪算法仍然是一个局部信息的贪婪算法，永远距离最优解有一个固定的差距。",
+    "content": "ϵ-贪婪算法在完全贪婪算法的基础上添加了噪声，每次以概率 1-ϵ 选择以往经验中期望奖励估值最大的那根拉杆（利用），以概率  ϵ 随机选择一根拉杆（探索），公式如下：\n![ϵ-贪心算法-图01](../../../../pic/ϵ-贪心算法-图01.png)\nϵ一般是一个很小的值\n\n如果ϵ固定不变，[累积懊悔](累积懊悔.md) 线性增长\n![ϵ-贪心算法-图02](../../../../pic/ϵ-贪心算法-图02.png)\n在 ϵ-贪婪算法的具体实现中，我们可以令  ϵ 随时间衰减（$\\epsilon_t = \\frac{1}{t}$），即探索的概率将会不断降低。但是请注意， ϵ不会在有限的步数内衰减至 0，因为基于有限步数观测的完全贪婪算法仍然是一个局部信息的贪婪算法，永远距离最优解有一个固定的差距。",
     "sourcePath": "计算机/人工智能/01_基础理论/05_强化学习/ϵ-贪心算法.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/05_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%CF%B5-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95.md"
+  },
+  {
+    "slug": "7cd6fc58ce-readme",
+    "title": "基础理论",
+    "date": "",
+    "type": "Blog",
+    "summary": "基础理论 按学习顺序组织基础概念，不要求一次性读完。 数学与概率 01_数学基础/ 入口笔记：Neural Tangent Kernel01_数学基础/neural tangent kernel、核方法01_数学基础/核方法、极大似然估计01_数学基础/极大似然估计 神经网络组件 02_神经网络组件/ Attention： Attention/ Embedd...",
+    "href": "/blog/7cd6fc58ce-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "01_基础理论"
+    ],
+    "content": "# 基础理论\n\n按学习顺序组织基础概念，不要求一次性读完。\n\n## 数学与概率\n\n- `01_数学基础/`\n- 入口笔记：Neural Tangent Kernel、核方法、极大似然估计\n\n## 神经网络组件\n\n- `02_神经网络组件/`\n- Attention：`Attention/`\n- Embeddings：`embeddings/`\n- Loss：`loss/`\n- Normalization：`norm/`\n- Tokenizer：`tokenizer/`\n- Activation：`激活函数/`\n\n## 训练与优化\n\n- `03_训练与优化/`\n- Optimizer：`optimizer/`\n- Regularization：`regularization/`\n- Metrics：`metric/`\n- Hyperparameters：`Hyperparameters/`\n\n## 概念与强化学习\n\n- 通用概念：`04_概念/`\n- 强化学习基础：`05_强化学习/`\n\n建议先掌握数学、组件和训练，再进入模型架构与论文阅读。",
+    "sourcePath": "计算机/人工智能/01_基础理论/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01_%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/README.md"
   },
   {
     "slug": "a7b64333ce",
@@ -1286,7 +1352,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "### 动机\n尝试使用少量/低维数据表示大量/高维数据 \n### 结构\n![Pasted image 20251107193722](../../../../pic/Pasted%20image%2020251107193722.png)\nBottleneck也叫latent space\n### 过程\n一开始每个类别在latent space中间是杂乱的，经过训练将相同类别的点聚类\n### 缺点\n- 无法generate，只能Reconstruction\n- 无法通过混合两个不同类别的点得到含有两者特征的输出，而是得到无意义的输出。\n\t- 例如，数字识别中0和6中间的点不会是3或者其他数字，而是无意义的\n- 噪声敏感，添加噪声后无法重建",
+    "content": "### 动机\n尝试使用少量/低维数据表示大量/高维数据 \n### 结构\n![AutoEncoder-图01](../../../../pic/AutoEncoder-图01.png)\nBottleneck也叫latent space\n### 过程\n一开始每个类别在latent space中间是杂乱的，经过训练将相同类别的点聚类\n### 缺点\n- 无法generate，只能Reconstruction\n- 无法通过混合两个不同类别的点得到含有两者特征的输出，而是得到无意义的输出。\n\t- 例如，数字识别中0和6中间的点不会是3或者其他数字，而是无意义的\n- 噪声敏感，添加噪声后无法重建",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/AutoEncoder.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/AutoEncoder.md"
   },
@@ -1320,7 +1386,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "### 本质就是一个两层的[MLP](MLP.md.md)\n- 两个W矩阵分别对应两层\n- 原始[transformer](Transformer.md.md)中的FFN:\n![Pasted image 20250924213755](../../../../pic/Pasted%20image%2020250924213755.png)\n\n- 现代大多数transformer中的FFN:(原因见[dropping bias](../../工程与框架/Transformers实战/dropping%20bias.md))\n![Pasted image 20250808182745](../../../../pic/Pasted%20image%2020250808182745.png)",
+    "content": "### 本质就是一个两层的[MLP](MLP.md)\n- 两个W矩阵分别对应两层\n- 原始[transformer](Transformer.md)中的FFN:\n![FFN-图02](../../../../pic/FFN-图02.png)\n\n- 现代大多数transformer中的FFN:(原因见[dropping bias](../../03_工程与框架/02_Transformers实战/dropping%20bias.md))\n![FFN-图01](../../../../pic/FFN-图01.png)",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/FFN.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/FFN.md"
   },
@@ -1337,7 +1403,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "---\naliases:\n  - MLP\n  - 多层感知机\n---\n![Pasted image 20251015171026](../../../../pic/Pasted%20image%2020251015171026.png)\nMLP的结构如图所示，主要由三部分组成，至少要有一个隐藏层。\n1. 输入节点（Input Nodes）：输入节点从外部世界提供信息，总称为「输入层」。在输入节点中，不进行任何的计算，仅向隐藏节点传递信息。\n2. 隐藏节点（Hidden Nodes）：隐藏节点和外部世界没有直接联系（由此得名）。这些节点进行计算，并将信息从输入节点传递到输出节点。隐藏节点总称为「隐藏层」。尽管一个前馈神经网络只有一个输入层和一个输出层，但网络里可以没有隐藏层（如果没有隐藏层，激活函数选择sigmod，那么就变成逻辑回归了），也可以有多个隐藏层。\n3. 输出节点（Output Nodes）：输出节点总称为「输出层」，负责计算，并从网络向外部世界传递信息。",
+    "content": "---\naliases:\n  - MLP\n  - 多层感知机\n---\n![MLP-图01](../../../../pic/MLP-图01.png)\nMLP的结构如图所示，主要由三部分组成，至少要有一个隐藏层。\n1. 输入节点（Input Nodes）：输入节点从外部世界提供信息，总称为「输入层」。在输入节点中，不进行任何的计算，仅向隐藏节点传递信息。\n2. 隐藏节点（Hidden Nodes）：隐藏节点和外部世界没有直接联系（由此得名）。这些节点进行计算，并将信息从输入节点传递到输出节点。隐藏节点总称为「隐藏层」。尽管一个前馈神经网络只有一个输入层和一个输出层，但网络里可以没有隐藏层（如果没有隐藏层，激活函数选择sigmod，那么就变成逻辑回归了），也可以有多个隐藏层。\n3. 输出节点（Output Nodes）：输出节点总称为「输出层」，负责计算，并从网络向外部世界传递信息。",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/MLP.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/MLP.md"
   },
@@ -1405,7 +1471,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "![Pasted image 20250224040659](../../../../pic/Pasted%20image%2020250224040659.png)\n# 以中英文翻译为例\n## embedding-解决单个词的语义问题\n编写词典，在训练的时候回不断的改变上图红框内矩阵的参数\n比如用\\[1.0,0.2,0.5,0.4\\]表示苹果，向量的每个维度可能是一个抽象的语义，比如苹果的1.0可能是水果的意思，语义相近的词在潜空间里向量也邻近\n## 注意力机制-解决词在上下文中的含义\n![Pasted image 20250224041122](../../../../pic/Pasted%20image%2020250224041122.png)\n以我看图为例，我就是Q，图就是V，我需要在图中注意到信息量高的信息（宝宝的人脸，文章的标题）\n以中英翻译为例，这里的输入就是T个词语，$D_{in}$就是词向量的维度\nQ乘以$K^{T}$(其实就是矩阵内向量内积，表示余弦相似度)得到T\\*T的矩阵A称为相似度（需要除以$\\sqrt{D_{\\text{out}}}$让数值分散）\nQ乘T转置的这一步，如果向量服从标准正太分布，原算完得到的A~N（0，$D_{\\text{out}} * I$）I为单位阵\nA’表示上下文对这个词向量的影响系数，A中的一个数字就是两个向量点积，可以理解成两个向量的余弦相似度，A整个矩阵就是这个向量和包括自己在内的所有上下文向量的余弦相似度集合\n![Pasted image 20250827201450](../../../../pic/Pasted%20image%2020250827201450.png)\n![Pasted image 20250827201502](../../../../pic/Pasted%20image%2020250827201502.png)\n两种MASK可以混合使用\n## positonal encodeing-解决一个词在语句中位置关系\n没看懂，大概是用矩阵加法，通过傅里叶函数理解，体现词向量在句子中的位置关系（你打我和我打你字一样，位置关系不同意思完全不一样）",
+    "content": "![Transformer-图01](../../../../pic/Transformer-图01.png)\n# 以中英文翻译为例\n## embedding-解决单个词的语义问题\n编写词典，在训练的时候回不断的改变上图红框内矩阵的参数\n比如用\\[1.0,0.2,0.5,0.4\\]表示苹果，向量的每个维度可能是一个抽象的语义，比如苹果的1.0可能是水果的意思，语义相近的词在潜空间里向量也邻近\n## 注意力机制-解决词在上下文中的含义\n![Transformer-图02](../../../../pic/Transformer-图02.png)\n以我看图为例，我就是Q，图就是V，我需要在图中注意到信息量高的信息（宝宝的人脸，文章的标题）\n以中英翻译为例，这里的输入就是T个词语，$D_{in}$就是词向量的维度\nQ乘以$K^{T}$(其实就是矩阵内向量内积，表示余弦相似度)得到T\\*T的矩阵A称为相似度（需要除以$\\sqrt{D_{\\text{out}}}$让数值分散）\nQ乘T转置的这一步，如果向量服从标准正太分布，原算完得到的A~N（0，$D_{\\text{out}} * I$）I为单位阵\nA’表示上下文对这个词向量的影响系数，A中的一个数字就是两个向量点积，可以理解成两个向量的余弦相似度，A整个矩阵就是这个向量和包括自己在内的所有上下文向量的余弦相似度集合\n![Transformer-图03](../../../../pic/Transformer-图03.png)\n![Transformer-图04](../../../../pic/Transformer-图04.png)\n两种MASK可以混合使用\n## positonal encodeing-解决一个词在语句中位置关系\n没看懂，大概是用矩阵加法，通过傅里叶函数理解，体现词向量在句子中的位置关系（你打我和我打你字一样，位置关系不同意思完全不一样）",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/Transformer.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/Transformer.md"
   },
@@ -1422,7 +1488,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "Encoder-Decoder 结构\n![Pasted image 20251126150613](../../../../pic/Pasted%20image%2020251126150613.png)\n\n##### Skip Connection\n- 在 Decoder 进行上采样（Upsampling）后，特征图的大小会变大，变得和 Encoder 对应层的特征图一样大。此时，U-Net 会把 Encoder 那一层的特征图“拉过来”，和 Decoder 当前的特征图在 Channel（通道）维度上拼在一起。\n- 公式：\n$$Output = \\text{Concat}([D, E], \\text{dim=channel})$$\n    \n- 拼接后的新特征图形状变为 $2C \\times H \\times W$",
+    "content": "Encoder-Decoder 结构\n![U-Net-图01](../../../../pic/U-Net-图01.png)\n\n##### Skip Connection\n- 在 Decoder 进行上采样（Upsampling）后，特征图的大小会变大，变得和 Encoder 对应层的特征图一样大。此时，U-Net 会把 Encoder 那一层的特征图“拉过来”，和 Decoder 当前的特征图在 Channel（通道）维度上拼在一起。\n- 公式：\n$$Output = \\text{Concat}([D, E], \\text{dim=channel})$$\n    \n- 拼接后的新特征图形状变为 $2C \\times H \\times W$",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/U-Net.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/U-Net.md"
   },
@@ -1456,7 +1522,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "01_经典架构"
     ],
-    "content": "![Pasted image 20250221185811](../../../../pic/Pasted%20image%2020250221185811.png)\n这种单入口（inputs）、单出口（outputs）的经典模型就可以称之为香草（Vanilla）模型\n比如针对图片分类的任务，设计一个多层CNN+FC的图片分类网络，就是香草模型。",
+    "content": "![Vanilla-图01](../../../../pic/Vanilla-图01.png)\n这种单入口（inputs）、单出口（outputs）的经典模型就可以称之为香草（Vanilla）模型\n比如针对图片分类的任务，设计一个多层CNN+FC的图片分类网络，就是香草模型。",
     "sourcePath": "计算机/人工智能/02_模型架构/01_经典架构/Vanilla.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/01_%E7%BB%8F%E5%85%B8%E6%9E%B6%E6%9E%84/Vanilla.md"
   },
@@ -1473,7 +1539,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "02_Transformers"
     ],
-    "content": "Google AI 在2018年提出的一种基于[Transformer](../经典架构/Transformer.md) 架构的双向预训练语言处理模型\n\nBERT 的输入是文本序列的向量模式，包括词向量、文本向量和位置向量\n词向量 一个词对于什么意思的字典\n文本向量 一整个句子的意思\n位置向量 句子中词的顺序\n\n在预训练的时候，使用【mask】遮挡某些字词\nNSP任务 预测给定的两个句子是否相邻",
+    "content": "Google AI 在2018年提出的一种基于[Transformer](../01_经典架构/Transformer.md) 架构的双向预训练语言处理模型\n\nBERT 的输入是文本序列的向量模式，包括词向量、文本向量和位置向量\n词向量 一个词对于什么意思的字典\n文本向量 一整个句子的意思\n位置向量 句子中词的顺序\n\n在预训练的时候，使用【mask】遮挡某些字词\nNSP任务 预测给定的两个句子是否相邻",
     "sourcePath": "计算机/人工智能/02_模型架构/02_Transformers/BERT.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/02_Transformers/BERT.md"
   },
@@ -1507,7 +1573,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "02_Transformers"
     ],
-    "content": "---\naliases:\n  - Diffusion Transformer\n---\nDiffusion Transformer的核心思想是使用Transformer作为扩散模型的骨干网络，而不是传统的卷积神经网络(如U-Net)，以处理图像的潜在表示。\n### 架构图\n![Pasted image 20251101221243](../../../../pic/Pasted%20image%2020251101221243.png)\nDiT的核心组件：DiT有三种变种形式，分别与In-Context Conditioning、Cross-Attention、adaLN-Zero相组合。",
+    "content": "---\naliases:\n  - Diffusion Transformer\n---\nDiffusion Transformer的核心思想是使用Transformer作为扩散模型的骨干网络，而不是传统的卷积神经网络(如U-Net)，以处理图像的潜在表示。\n### 架构图\n![DiT-图01](../../../../pic/DiT-图01.png)\nDiT的核心组件：DiT有三种变种形式，分别与In-Context Conditioning、Cross-Attention、adaLN-Zero相组合。",
     "sourcePath": "计算机/人工智能/02_模型架构/02_Transformers/DiT.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/02_Transformers/DiT.md"
   },
@@ -1524,7 +1590,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "02_Transformers"
     ],
-    "content": "![Pasted image 20251127010635](../../../../pic/Pasted%20image%2020251127010635.png)重建分支（reconstruction branch）和条件分支（condition branch）\n$x$ (Input Image)，$\\mathcal{E}$ (Encoder 编码器/VAE)，$\\mathcal{D}$ (Decoder 解码器)\nDiffusion Process：不断加噪的过程，知道变成纯噪声$z_T$\n$\\tau_\\theta$ ： Domain Specific Encoder: 在 Stable Diffusion 中通常是 CLIP \nCross-Attention：U-Net 某一层的中间特征图和CLIP得到的文本特征做cross attention",
+    "content": "![Stable-Diffusion-图01](../../../../pic/Stable-Diffusion-图01.png)重建分支（reconstruction branch）和条件分支（condition branch）\n$x$ (Input Image)，$\\mathcal{E}$ (Encoder 编码器/VAE)，$\\mathcal{D}$ (Decoder 解码器)\nDiffusion Process：不断加噪的过程，知道变成纯噪声$z_T$\n$\\tau_\\theta$ ： Domain Specific Encoder: 在 Stable Diffusion 中通常是 CLIP \nCross-Attention：U-Net 某一层的中间特征图和CLIP得到的文本特征做cross attention",
     "sourcePath": "计算机/人工智能/02_模型架构/02_Transformers/Stable Diffusion.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/02_Transformers/Stable%20Diffusion.md"
   },
@@ -1575,7 +1641,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "03_前沿架构"
     ],
-    "content": "### 概念\nExperts：专家网络，是[FFN](../经典架构/FFN.md)\nRouter：路由/门控网络，控制选择哪个专家的“开关”，由FFNN+Softmax组成\n![Pasted image 20250808184305](../../../../pic/Pasted%20image%2020250808184305.png)\n\n![Pasted image 20251010001914](../../../../pic/Pasted%20image%2020251010001914.png)\n决定使用哪一个专家是不平滑的，是启发式的，所以难以优化\n- 因为平滑的东西可以求梯度\n\n### 分类\nDense MoE：每次路由的时候，所有的专家都有可能被选中\nSparse MoE：路由的时候，使用topK的专家，最后将几个专家聚合aggregated.\n\n\n### 负载均衡\n解决训练的时候会自动选择计算速度较快的专家的问题\n#### 方法\nkeep topK：当某个专家选择过多的时候，加入高斯噪声降低他的得分\nAuxiliary Loss/Balancing Loss：\n![Pasted image 20250808200349.png](../../../../pic/Pasted%20image%2020250808200349.png)\n- $\\alpha_1$：超参数，称为专家级平衡因子（expert-level balance factor），用于调整平衡损失在总损失中的权重。\n- $N'$：路由专家的总数，$N'$ = $mN - K_s$​（其中m是每个FFN专家被划分为m个更小的专家、N是专家的总数、$K_s$是共享专家的数量）。\n- $f_i$：专家i的频率（frequency），表示专家i被选择的频率。\n- $P_i$​：专家i的平均重要性（average importance），表示专家i在所有时间步上的平均重要性得分。\n- $s_{i,l}$表示token $u_i$与第t个专家的**亲和度分数**（Affinity Score），使用softmax计算\nExpert Capacity：专家容量，每个专家最多可以处理几个tokens，设置为3\n#### 代码实现\n```python\nif self.training:\n            # 重要性损失（专家利用率均衡）\n            importance = probs.sum(0) # 当前专家对每一个tokens求和，表示专家的重要性\n            importance_loss = torch.var(importance) / (self.num_experts ** 2)\n            \n            # 负载均衡损失（样本分配均衡）\n            mask = torch.zeros_like(probs, dtype=torch.bool)\n            mask.scatter_(1, topk_indices, True) # 第一个设置为共享专家，然后在其余的专家里面选择TopK\n            routing_probs = probs * mask \n            expert_usage = mask.float().mean(0) # 曾经的专家选择频率\n            routing_weights = routing_probs.mean(0) # 这次选择了哪些专家\n            load_balance_loss = self.num_experts * (expert_usage * routing_weights).sum() # 希望以前选的多的专家现在选得少一点\n            \n            aux_loss = importance_loss + load_balance_loss\n        else:\n            aux_loss = 0.0\n```",
+    "content": "### 概念\nExperts：专家网络，是[FFN](../01_经典架构/FFN.md)\nRouter：路由/门控网络，控制选择哪个专家的“开关”，由FFNN+Softmax组成\n![DeepSeek-MOE-图01](../../../../pic/DeepSeek-MOE-图01.png)\n\n![DeepSeek-MOE-图03](../../../../pic/DeepSeek-MOE-图03.png)\n决定使用哪一个专家是不平滑的，是启发式的，所以难以优化\n- 因为平滑的东西可以求梯度\n\n### 分类\nDense MoE：每次路由的时候，所有的专家都有可能被选中\nSparse MoE：路由的时候，使用topK的专家，最后将几个专家聚合aggregated.\n\n\n### 负载均衡\n解决训练的时候会自动选择计算速度较快的专家的问题\n#### 方法\nkeep topK：当某个专家选择过多的时候，加入高斯噪声降低他的得分\nAuxiliary Loss/Balancing Loss：\n![DeepSeek-MOE-图02](../../../../pic/DeepSeek-MOE-图02.png)\n- $\\alpha_1$：超参数，称为专家级平衡因子（expert-level balance factor），用于调整平衡损失在总损失中的权重。\n- $N'$：路由专家的总数，$N'$ = $mN - K_s$​（其中m是每个FFN专家被划分为m个更小的专家、N是专家的总数、$K_s$是共享专家的数量）。\n- $f_i$：专家i的频率（frequency），表示专家i被选择的频率。\n- $P_i$​：专家i的平均重要性（average importance），表示专家i在所有时间步上的平均重要性得分。\n- $s_{i,l}$表示token $u_i$与第t个专家的**亲和度分数**（Affinity Score），使用softmax计算\nExpert Capacity：专家容量，每个专家最多可以处理几个tokens，设置为3\n#### 代码实现\n```python\nif self.training:\n            # 重要性损失（专家利用率均衡）\n            importance = probs.sum(0) # 当前专家对每一个tokens求和，表示专家的重要性\n            importance_loss = torch.var(importance) / (self.num_experts ** 2)\n            \n            # 负载均衡损失（样本分配均衡）\n            mask = torch.zeros_like(probs, dtype=torch.bool)\n            mask.scatter_(1, topk_indices, True) # 第一个设置为共享专家，然后在其余的专家里面选择TopK\n            routing_probs = probs * mask \n            expert_usage = mask.float().mean(0) # 曾经的专家选择频率\n            routing_weights = routing_probs.mean(0) # 这次选择了哪些专家\n            load_balance_loss = self.num_experts * (expert_usage * routing_weights).sum() # 希望以前选的多的专家现在选得少一点\n            \n            aux_loss = importance_loss + load_balance_loss\n        else:\n            aux_loss = 0.0\n```",
     "sourcePath": "计算机/人工智能/02_模型架构/03_前沿架构/DeepSeek-MOE.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/03_%E5%89%8D%E6%B2%BF%E6%9E%B6%E6%9E%84/DeepSeek-MOE.md"
   },
@@ -1609,7 +1675,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "03_前沿架构"
     ],
-    "content": "---\naliases:\n  - KAN\n---\n### 与传统机器学习MLP的主要区别\n- 不训练权重，而是训练激活函数\n- MLP如果需要无限逼近，理论上需要一个无穷宽度的网络\n- KAN可以使用有限大小的网络实现无穷精度，但是必须确保激活函数是光滑的\n\n### 核心定理\n![Pasted image 20250815173833](../../../../pic/Pasted%20image%2020250815173833.png)\n意思是一个**有限**的多元函数，可以拆分成多个**一元函数**和**加法**，奇妙的是，只需要加法即可，不需要乘除开方等复杂操作\n一元函数的优势： 可以使用曲线描绘，可视化比较清楚，同时可以通过多个函数求和拟合\n\n### network架构\n![Pasted image 20250815175217.png](../../../../pic/Pasted%20image%2020250815175217.png)\n- 每一个激活函数可以被多个**光滑**的函数得到\n- 如果固定两层会比较病态pathological，如果是三层可以学习到各种特征，比如exp函数，sin/cos函数，幂函数三种分三层\n- 可以将不同的$B_(x)$固定，真正学习的只是前面的参数$C_i$\n\n### B-spline\nB-spline表示为$B_{i,k}$，其中k表示k阶贝塞尔函数\n\n$$\nB_{i,k} = \\begin{cases} \n\\begin{cases} \n1, & t_i < t < t_{i+1} \\\\\n0, & \\text{else}\n\\end{cases}, & k=1 \\\\\n\\frac{t - t_i}{t_{i+k-1} - t_i} B_{i,k-1}(t) + \\frac{t_{i+k} - t}{t_{i+k} - t_{i+1}} B_{i+1,k-1}(t), & k \\geq 2\n\\end{cases}\n$$\n\n递归的，$B_{i,k}$需要$B_{i,k-1}$和$B_{i-1,k-1}$\n由于实际用的时候前面还有一个$C_i$，令B=1就是单单使用$C_i$，前面的系数表示t在区间$(t_i,t_{i+k-1})$中到左端点的距离和整段距离的比值\n### Residual activation functions残差激活函数\n加入b(x)作为残差\n$\\phi(x) = w_b b(x) + w_s \\,\\text{spline}(x)$\n\n$b(x) = \\text{silu}(x) = \\frac{x}{1 + e^{-x}}$\n- spline初始化为几乎是0\n- 实现除法：先log，用减法，再exp回来\n- silu是[sigmoid](../../基础理论/神经网络组件/激活函数/sigmoid.md)函数的一个变体\n#### 贝塞尔函数\n![Pasted image 20250818225045.png](../../../../pic/Pasted%20image%2020250818225045.png)",
+    "content": "---\naliases:\n  - KAN\n---\n### 与传统机器学习MLP的主要区别\n- 不训练权重，而是训练激活函数\n- MLP如果需要无限逼近，理论上需要一个无穷宽度的网络\n- KAN可以使用有限大小的网络实现无穷精度，但是必须确保激活函数是光滑的\n\n### 核心定理\n![Kolmogorov-Arnold-Networks-图01](../../../../pic/Kolmogorov-Arnold-Networks-图01.png)\n意思是一个**有限**的多元函数，可以拆分成多个**一元函数**和**加法**，奇妙的是，只需要加法即可，不需要乘除开方等复杂操作\n一元函数的优势： 可以使用曲线描绘，可视化比较清楚，同时可以通过多个函数求和拟合\n\n### network架构\n![Kolmogorov-Arnold-Networks-图02](../../../../pic/Kolmogorov-Arnold-Networks-图02.png)\n- 每一个激活函数可以被多个**光滑**的函数得到\n- 如果固定两层会比较病态pathological，如果是三层可以学习到各种特征，比如exp函数，sin/cos函数，幂函数三种分三层\n- 可以将不同的$B_(x)$固定，真正学习的只是前面的参数$C_i$\n\n### B-spline\nB-spline表示为$B_{i,k}$，其中k表示k阶贝塞尔函数\n\n$$\nB_{i,k} = \\begin{cases} \n\\begin{cases} \n1, & t_i < t < t_{i+1} \\\\\n0, & \\text{else}\n\\end{cases}, & k=1 \\\\\n\\frac{t - t_i}{t_{i+k-1} - t_i} B_{i,k-1}(t) + \\frac{t_{i+k} - t}{t_{i+k} - t_{i+1}} B_{i+1,k-1}(t), & k \\geq 2\n\\end{cases}\n$$\n\n递归的，$B_{i,k}$需要$B_{i,k-1}$和$B_{i-1,k-1}$\n由于实际用的时候前面还有一个$C_i$，令B=1就是单单使用$C_i$，前面的系数表示t在区间$(t_i,t_{i+k-1})$中到左端点的距离和整段距离的比值\n### Residual activation functions残差激活函数\n加入b(x)作为残差\n$\\phi(x) = w_b b(x) + w_s \\,\\text{spline}(x)$\n\n$b(x) = \\text{silu}(x) = \\frac{x}{1 + e^{-x}}$\n- spline初始化为几乎是0\n- 实现除法：先log，用减法，再exp回来\n- silu是[sigmoid](../../01_基础理论/02_神经网络组件/激活函数/sigmoid.md)函数的一个变体\n#### 贝塞尔函数\n![Kolmogorov-Arnold-Networks-图03](../../../../pic/Kolmogorov-Arnold-Networks-图03.png)",
     "sourcePath": "计算机/人工智能/02_模型架构/03_前沿架构/Kolmogorov-Arnold Networks.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/03_%E5%89%8D%E6%B2%BF%E6%9E%B6%E6%9E%84/Kolmogorov-Arnold%20Networks.md"
   },
@@ -1626,7 +1692,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "03_前沿架构"
     ],
-    "content": "### 总结\n- MoE选择专家后不一定需要激活全部参数，揭示了在专家内部存在着“第二层稀疏性”\n### INTRODUCTION实验图解释\n实验Figure1得出只激活一个专家内top0.6的参数，模型的性能几乎没有下降\n\n实验Figure2得出这种稀疏性在模型不同深度的layer中普遍存在\n![Pasted image 20251012202950](../../../../pic/Pasted%20image%2020251012202950.png)\nFigure3表示传统MoE专家可以分解为神经元粒度FFN的加权求和\n\n$$\nE_i(\\mathbf{x}) = W_{down}(W_{up}\\mathbf{x} \\odot \\text{SiLU}(W_{gate}\\mathbf{x})) = \\underbrace{E_i^1 \\cdot \\text{SiLU}(g_1)}_{\\text{score}} + \\underbrace{E_i^2 \\cdot \\text{SiLU}(g_2)}_{\\text{score}} + \\dots + \\underbrace{E_i^n \\cdot \\text{SiLU}(g_n)}_{\\text{score}}\n$$\n\n- 输入向量input兵分两路，左边up右边gate，逐元素相乘后down，可以理解为FFN的两层MLP中间插入了一个gate\n### METHOD\n![Pasted image 20251012200351](../../../../pic/Pasted%20image%2020251012200351.png)\n- x: 当前层的输入向量\n- n: 可供选择的专家总数\n- $K_E$: 需要从 n 个专家中选出的专家数量\n- $K_N$: 在每个被选中的专家内部，需要选出的神经元数量\n- Act: 用于处理专家分数的激活函数（如 Softmax）\n- 7.后才与MoE不同，$G_i$ 表示神经元激活值，第9步根据topK $G_i$ 取abs绝对值得出要选哪些神经元\n- 如何修改专家的参数？这里使用 $W_{up}$ 升维后 $W_{gate}$ 修改再使用 $W_{down}$ 降维为原来的维度\n\n\n\n#### 公式\n\n$$\nE_i(\\mathbf{x}) = \\mathbf{W}_{\\text{down}}^i(\\text{SiLU}(\\mathbf{W}_{\\text{gate}}^i\\mathbf{x}) \\odot \\mathbf{W}_{\\text{up}}^i\\mathbf{x})\n$$\n\n- 专家 $E_i$ 的表达式\n\n$$\n\\mathbf{P}(\\mathbf{x}) = \\text{Act}(\\text{topK}(\\text{Router}(\\mathbf{x})))\n$$\n\n- Act是激活函数\n\n$$\n\\text{MoE}(\\mathbf{x}) = \\sum_{i=1}^{N_E} \\mathbf{P}(\\mathbf{x})_i E_i(\\mathbf{x})\n$$\n\n- 通过P(x)限制激活的专家，1激活0不激活\n#### 专家的损失\n\n$$\n\\mathcal{L}_{\\text{aux}} = \\alpha_{\\text{aux}} \\cdot N_E \\cdot \\sum_{i=1}^{N_E} f_i \\cdot P_i, \\quad \\text{where}\n$$\n\n\n$$\nf_i = \\frac{1}{T} \\sum_{\\mathbf{x} \\in \\mathcal{B}} \\mathbb{I}\\{i \\in \\text{argtopK}(\\text{Router}(\\mathbf{x}))\\}, \\quad P_i = \\frac{1}{T} \\sum_{\\mathbf{x} \\in \\mathcal{B}} \\text{Act}(\\text{topK}(\\text{Router}(\\mathbf{x})))[i]\n$$\n\n- auxiliary loadbalance loss,本质是惩罚没被选中的，抬高地板\n-  $f_i$ ：一个批次中，路由器的 argtopK 函数选择了专家 i 的次数，然后除以批次的总大小 T 得出。\n-  $P_i$ : 一个批次的数据中，第 i 个专家被选中时的平均权重大小\n- $\\alpha_{\\text{aux}}$ : 超参数，设置得较大时，loss大，更倾向于让所有专家被均匀使用\n\n#### 专家内神经元损失\n$$\n\\mathcal{L}_{\\text{NG-LBL}}^{i} = \\alpha_{NG} \\cdot d_{\\text{expert}} \\cdot \\sum_{k=1}^{d_{\\text{expert}}} \\tilde{f}_{i,k} \\cdot \\bar{P}_{i,k}\n$$\n\n$$\n\\tilde{f}_{i,k} = \\frac{1}{T}\\sum_{x\\in\\mathcal{B}}\\mathbb{I}\\{k\\in \\text{argtopK}(\\text{Abs}(G_{i}))\\}\n$$\n$$\n\\bar{P}_{i,k} = \\frac{1}{T}\\sum_{x\\in\\mathcal{B}}\\text{Act}(\\text{topK}(G_{i}))[k]\n$$\n\n- $\\tilde{f}_{i,k}$ ：在一个批次中，第 i 个专家内，第 k 个神经元被argtopK函数选中的次数，然后除以该批次的总大小 T 得出\n- $\\tilde{P}_{i,k}$ : 一个批次的数据中，第 i 个专家内，第 k 个神经元被选中时的平均权重大小 \n- $\\alpha_{\\text{NG}}$ : 超参数，设置得较大时，loss大，更倾向于让所有神经元被均匀使用\n- 神经元内的损失和专家之间的损失原理是一样的\n#### 总的损失是两个相加\n $$\\tilde{\\mathcal{L}}_{\\text{aux}} = \\mathcal{L}_{\\text{aux}} + \\sum_{i=1}^{N_E} \\mathcal{L}_{\\text{NG-LBL}}^{i}$$\n\n\n$$\n\\mathbf{G} = \\text{SiLU}(\\mathbf{W}_{\\text{gate}}^i\\mathbf{x}) \\in \\mathbb{R}^{d_{\\text{expert}}}, \\quad \\mathbf{H} = \\mathbf{W}_{\\text{up}}^i\\mathbf{x} \\in \\mathbb{R}^{d_{\\text{expert}}}\n$$\n- 用G和H化简公式\n\n\n$$\nE_i(\\mathbf{x}) = \\mathbf{W}_{\\text{down}}^i(\\mathbf{G} \\odot \\mathbf{H})\n$$\n\n$$\nE_i(\\mathbf{x}) = \\sum_{k=1}^{d_{\\text{expert}}} \\mathbf{W}_{\\text{down}}^i[:, k](G[k)\n$$\n\n$$\n= \\sum_{k=1}^{d_{\\text{expert}}} G[k](%5Cmathbf{W}_{%5Ctext{up}}^i[k,%20:)|[\\mathbf{W}_{\\text{down}}^i[:, k]]\n$$\n\n- 后面 $(W_{\\text{down}}^{i}[:, k](W_{%5Ctext{up}}^{i}[k,%20:))$ 就是 $A_K$ \n\n\n$$\nE_i(\\mathbf{x}) = \\sum_{k=1}^{d_{\\text{expert}}} G[k] \\cdot A_k \\mathbf{x}, \\quad \\text{where } A_k = \\mathbf{W}_{\\text{down}}^i[:, k]\\mathbf{W}_{\\text{up}}^i[k, :] \\in \\mathbb{R}^{d_{\\text{model}} \\times d_{\\text{model}}}\n$$\n\n- E_i分解为A_i",
+    "content": "### 总结\n- MoE选择专家后不一定需要激活全部参数，揭示了在专家内部存在着“第二层稀疏性”\n### INTRODUCTION实验图解释\n实验Figure1得出只激活一个专家内top0.6的参数，模型的性能几乎没有下降\n\n实验Figure2得出这种稀疏性在模型不同深度的layer中普遍存在\n![MoNE-图02](../../../../pic/MoNE-图02.png)\nFigure3表示传统MoE专家可以分解为神经元粒度FFN的加权求和\n\n$$\nE_i(\\mathbf{x}) = W_{down}(W_{up}\\mathbf{x} \\odot \\text{SiLU}(W_{gate}\\mathbf{x})) = \\underbrace{E_i^1 \\cdot \\text{SiLU}(g_1)}_{\\text{score}} + \\underbrace{E_i^2 \\cdot \\text{SiLU}(g_2)}_{\\text{score}} + \\dots + \\underbrace{E_i^n \\cdot \\text{SiLU}(g_n)}_{\\text{score}}\n$$\n\n- 输入向量input兵分两路，左边up右边gate，逐元素相乘后down，可以理解为FFN的两层MLP中间插入了一个gate\n### METHOD\n![MoNE-图01](../../../../pic/MoNE-图01.png)\n- x: 当前层的输入向量\n- n: 可供选择的专家总数\n- $K_E$: 需要从 n 个专家中选出的专家数量\n- $K_N$: 在每个被选中的专家内部，需要选出的神经元数量\n- Act: 用于处理专家分数的激活函数（如 Softmax）\n- 7.后才与MoE不同，$G_i$ 表示神经元激活值，第9步根据topK $G_i$ 取abs绝对值得出要选哪些神经元\n- 如何修改专家的参数？这里使用 $W_{up}$ 升维后 $W_{gate}$ 修改再使用 $W_{down}$ 降维为原来的维度\n\n\n\n#### 公式\n\n$$\nE_i(\\mathbf{x}) = \\mathbf{W}_{\\text{down}}^i(\\text{SiLU}(\\mathbf{W}_{\\text{gate}}^i\\mathbf{x}) \\odot \\mathbf{W}_{\\text{up}}^i\\mathbf{x})\n$$\n\n- 专家 $E_i$ 的表达式\n\n$$\n\\mathbf{P}(\\mathbf{x}) = \\text{Act}(\\text{topK}(\\text{Router}(\\mathbf{x})))\n$$\n\n- Act是激活函数\n\n$$\n\\text{MoE}(\\mathbf{x}) = \\sum_{i=1}^{N_E} \\mathbf{P}(\\mathbf{x})_i E_i(\\mathbf{x})\n$$\n\n- 通过P(x)限制激活的专家，1激活0不激活\n#### 专家的损失\n\n$$\n\\mathcal{L}_{\\text{aux}} = \\alpha_{\\text{aux}} \\cdot N_E \\cdot \\sum_{i=1}^{N_E} f_i \\cdot P_i, \\quad \\text{where}\n$$\n\n\n$$\nf_i = \\frac{1}{T} \\sum_{\\mathbf{x} \\in \\mathcal{B}} \\mathbb{I}\\{i \\in \\text{argtopK}(\\text{Router}(\\mathbf{x}))\\}, \\quad P_i = \\frac{1}{T} \\sum_{\\mathbf{x} \\in \\mathcal{B}} \\text{Act}(\\text{topK}(\\text{Router}(\\mathbf{x})))[i]\n$$\n\n- auxiliary loadbalance loss,本质是惩罚没被选中的，抬高地板\n-  $f_i$ ：一个批次中，路由器的 argtopK 函数选择了专家 i 的次数，然后除以批次的总大小 T 得出。\n-  $P_i$ : 一个批次的数据中，第 i 个专家被选中时的平均权重大小\n- $\\alpha_{\\text{aux}}$ : 超参数，设置得较大时，loss大，更倾向于让所有专家被均匀使用\n\n#### 专家内神经元损失\n$$\n\\mathcal{L}_{\\text{NG-LBL}}^{i} = \\alpha_{NG} \\cdot d_{\\text{expert}} \\cdot \\sum_{k=1}^{d_{\\text{expert}}} \\tilde{f}_{i,k} \\cdot \\bar{P}_{i,k}\n$$\n\n$$\n\\tilde{f}_{i,k} = \\frac{1}{T}\\sum_{x\\in\\mathcal{B}}\\mathbb{I}\\{k\\in \\text{argtopK}(\\text{Abs}(G_{i}))\\}\n$$\n$$\n\\bar{P}_{i,k} = \\frac{1}{T}\\sum_{x\\in\\mathcal{B}}\\text{Act}(\\text{topK}(G_{i}))[k]\n$$\n\n- $\\tilde{f}_{i,k}$ ：在一个批次中，第 i 个专家内，第 k 个神经元被argtopK函数选中的次数，然后除以该批次的总大小 T 得出\n- $\\tilde{P}_{i,k}$ : 一个批次的数据中，第 i 个专家内，第 k 个神经元被选中时的平均权重大小 \n- $\\alpha_{\\text{NG}}$ : 超参数，设置得较大时，loss大，更倾向于让所有神经元被均匀使用\n- 神经元内的损失和专家之间的损失原理是一样的\n#### 总的损失是两个相加\n $$\\tilde{\\mathcal{L}}_{\\text{aux}} = \\mathcal{L}_{\\text{aux}} + \\sum_{i=1}^{N_E} \\mathcal{L}_{\\text{NG-LBL}}^{i}$$\n\n\n$$\n\\mathbf{G} = \\text{SiLU}(\\mathbf{W}_{\\text{gate}}^i\\mathbf{x}) \\in \\mathbb{R}^{d_{\\text{expert}}}, \\quad \\mathbf{H} = \\mathbf{W}_{\\text{up}}^i\\mathbf{x} \\in \\mathbb{R}^{d_{\\text{expert}}}\n$$\n- 用G和H化简公式\n\n\n$$\nE_i(\\mathbf{x}) = \\mathbf{W}_{\\text{down}}^i(\\mathbf{G} \\odot \\mathbf{H})\n$$\n\n$$\nE_i(\\mathbf{x}) = \\sum_{k=1}^{d_{\\text{expert}}} \\mathbf{W}_{\\text{down}}^i[:, k](G[k)\n$$\n\n$$\n= \\sum_{k=1}^{d_{\\text{expert}}} G[k](%5Cmathbf{W}_{%5Ctext{up}}^i[k,%20:)|[\\mathbf{W}_{\\text{down}}^i[:, k]]\n$$\n\n- 后面 $(W_{\\text{down}}^{i}[:, k](W_{%5Ctext{up}}^{i}[k,%20:))$ 就是 $A_K$ \n\n\n$$\nE_i(\\mathbf{x}) = \\sum_{k=1}^{d_{\\text{expert}}} G[k] \\cdot A_k \\mathbf{x}, \\quad \\text{where } A_k = \\mathbf{W}_{\\text{down}}^i[:, k]\\mathbf{W}_{\\text{up}}^i[k, :] \\in \\mathbb{R}^{d_{\\text{model}} \\times d_{\\text{model}}}\n$$\n\n- E_i分解为A_i",
     "sourcePath": "计算机/人工智能/02_模型架构/03_前沿架构/MoNE.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/03_%E5%89%8D%E6%B2%BF%E6%9E%B6%E6%9E%84/MoNE.md"
   },
@@ -1643,9 +1709,25 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "02_模型架构",
       "03_前沿架构"
     ],
-    "content": "---\naliases:\n  - PINN\n  - Physics-Informed Neural Networks\n---\n### 概念\n解决涉及偏微分方程（PDEs）的问题的神经网络\n### 两种技术路线\n![Pasted image 20250812022704](../../../../pic/Pasted%20image%2020250812022704.png)\n数据驱动直接用已有的 **精确解（标签数据）** u 来训练神经网络。\n物理驱动是直接让网络输出的 $\\hat{u}$满足 PDE 方程本身（即 PDE 残差为零）。把神经网络预测解 $\\hat{u}(x,t)$ 代入 PDE 方程，看方程左右两边差多少，这个差就是残差\n### PINN架构图\n![Pasted image 20250815175453.png](../../../../pic/Pasted%20image%2020250815175453.png)PDE loss:计算神经网络输出的各阶导数（自动微分获取），代入 PDE得到的结果u与u ̂做差后计算均方误差\nBC loss:在边界x=0和x=L处采样计算u(0,t)和u(L,t)的差异；使用边界束缚网络预测\nIC loss:将其中一个变量置0，神经网络预测的u ̂不能与这个值相差过大\n由于BC loss与IC loss，拟合的边界值和起点终点一开始就与目标比较接近\n\n### PINN自动微分\n使用链式法则，将求导过程画成一个有向无环图，不能计算的就先放一边，所有链条都补齐了就能一步步求导出来，自动微分输入的不是函数，而是一个个有具体值的向量\n反向模式可视化：\n![Pasted image 20250815175814.png](../../../../pic/Pasted%20image%2020250815175814.png)\n### PINN局限\nNIPS 2021：Characterizing possible failure modes in physics-informed neural networks提出将方程作为正则项导致了loss函数难以优化，鞍点太多，使得KINNs在面对复杂PDEs时误差大\n训练难度大，收敛慢\n计算成本大，对于不同的初始条件和边界条件需要重新训练",
+    "content": "---\naliases:\n  - PINN\n  - Physics-Informed Neural Networks\n---\n### 概念\n解决涉及偏微分方程（PDEs）的问题的神经网络\n### 两种技术路线\n![PINN-图01](../../../../pic/PINN-图01.png)\n数据驱动直接用已有的 **精确解（标签数据）** u 来训练神经网络。\n物理驱动是直接让网络输出的 $\\hat{u}$满足 PDE 方程本身（即 PDE 残差为零）。把神经网络预测解 $\\hat{u}(x,t)$ 代入 PDE 方程，看方程左右两边差多少，这个差就是残差\n### PINN架构图\n![PINN-图02](../../../../pic/PINN-图02.png)PDE loss:计算神经网络输出的各阶导数（自动微分获取），代入 PDE得到的结果u与u ̂做差后计算均方误差\nBC loss:在边界x=0和x=L处采样计算u(0,t)和u(L,t)的差异；使用边界束缚网络预测\nIC loss:将其中一个变量置0，神经网络预测的u ̂不能与这个值相差过大\n由于BC loss与IC loss，拟合的边界值和起点终点一开始就与目标比较接近\n\n### PINN自动微分\n使用链式法则，将求导过程画成一个有向无环图，不能计算的就先放一边，所有链条都补齐了就能一步步求导出来，自动微分输入的不是函数，而是一个个有具体值的向量\n反向模式可视化：\n![PINN-图03](../../../../pic/PINN-图03.png)\n### PINN局限\nNIPS 2021：Characterizing possible failure modes in physics-informed neural networks提出将方程作为正则项导致了loss函数难以优化，鞍点太多，使得KINNs在面对复杂PDEs时误差大\n训练难度大，收敛慢\n计算成本大，对于不同的初始条件和边界条件需要重新训练",
     "sourcePath": "计算机/人工智能/02_模型架构/03_前沿架构/PINN.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/03_%E5%89%8D%E6%B2%BF%E6%9E%B6%E6%9E%84/PINN.md"
+  },
+  {
+    "slug": "ca7186c0d7-readme",
+    "title": "模型架构",
+    "date": "",
+    "type": "Blog",
+    "summary": "模型架构 记录经典模型、Transformer 系列和前沿架构。基础组件见 基础理论../01_基础理论/README，工程实现见 工程与框架../03_工程与框架/README。 经典架构 01_经典架构/ Transformer01_经典架构/Transformer 卷积神经网络01_经典架构/卷积神经网络 VAE01_经典架构/VAE U Net01_...",
+    "href": "/blog/ca7186c0d7-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "02_模型架构"
+    ],
+    "content": "# 模型架构\n\n记录经典模型、Transformer 系列和前沿架构。基础组件见 基础理论，工程实现见 工程与框架。\n\n## 经典架构\n\n- `01_经典架构/`\n- Transformer\n- 卷积神经网络\n- VAE\n- U-Net\n\n## Transformer 与生成模型\n\n- `02_Transformers/`\n- BERT\n- CLIP\n- DiT\n- Stable Diffusion\n- ViT\n\n## 前沿架构\n\n- `03_前沿架构/`\n- DeepSeek MoE\n- Flow Matching\n- PINN\n- Kolmogorov-Arnold Networks",
+    "sourcePath": "计算机/人工智能/02_模型架构/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/02_%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/README.md"
   },
   {
     "slug": "12acb34cd3-tensor",
@@ -1711,7 +1793,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "03_工程与框架",
       "02_Transformers实战"
     ],
-    "content": "现代的tranforms大部分在[FFN](../../模型架构/经典架构/FFN.md)的实现上去掉了bias项，优化计算的同时可以提供相当的性能",
+    "content": "现代的tranforms大部分在[FFN](../../02_模型架构/01_经典架构/FFN.md)的实现上去掉了bias项，优化计算的同时可以提供相当的性能",
     "sourcePath": "计算机/人工智能/03_工程与框架/02_Transformers实战/dropping bias.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/03_%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%A1%86%E6%9E%B6/02_Transformers%E5%AE%9E%E6%88%98/dropping%20bias.md"
   },
@@ -1920,6 +2002,22 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/03_%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%A1%86%E6%9E%B6/06_%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0/Fine%20Tuning/SFT.md"
   },
   {
+    "slug": "3dde8073bd-readme",
+    "title": "工程与框架",
+    "date": "",
+    "type": "Blog",
+    "summary": "工程与框架 面向实现、训练和部署的工程笔记。模型原理见 模型架构../02_模型架构/README。 框架与数据 PyTorch： 01_PyTorch/ Transformers 实战： 02_Transformers实战/ Prompt Engineering： 03_Prompt Engineering/ 训练与并行 并行训练： 04_Parallel...",
+    "href": "/blog/3dde8073bd-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "03_工程与框架"
+    ],
+    "content": "# 工程与框架\n\n面向实现、训练和部署的工程笔记。模型原理见 模型架构。\n\n## 框架与数据\n\n- PyTorch：`01_PyTorch/`\n- Transformers 实战：`02_Transformers实战/`\n- Prompt Engineering：`03_Prompt Engineering/`\n\n## 训练与并行\n\n- 并行训练：`04_Parallelism/`\n- 迁移学习与微调：`06_迁移学习/`\n\n## 降维与检索\n\n- `05_降维与检索/`\n- 降维：PCA、t-SNE、UMP\n- 向量检索：FAISS\n\n实践笔记优先记录可复现的命令、参数和最小示例；时效性较强的配置放入项目目录，并遵守根目录的 GitHub 同步边界。",
+    "sourcePath": "计算机/人工智能/03_工程与框架/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/03_%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%A1%86%E6%9E%B6/README.md"
+  },
+  {
     "slug": "7517191fed-context-aware-text-based-binary-image-stylization-and-synthesis",
     "title": "Context-Aware Text-Based Binary Image Stylization and Synthesis",
     "date": "",
@@ -1949,7 +2047,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "![Pasted image 20251125151409](../../../../../pic/Pasted%20image%2020251125151409.png)从视频剪辑中随机选择两个帧，屏蔽一个帧的一些区域，并使用另一帧的信息学习恢复屏蔽的区域。\n大量训练后，这个双U-Net就可以学会zero-shot图像编辑能力\n\n##### attention层面的concat\n$$Attention = \\text{softmax}\\left(\\frac{Q_{i}\\cdot \\text{cat}(K_{i},K_{r})^{T}}{\\sqrt{d_{k}}}\\right) \\cdot \\text{cat}(V_{i},V_{r})$$\n在序列长度维度拼接K和V",
+    "content": "![MimicBrush-图01](../../../../../pic/MimicBrush-图01.png)从视频剪辑中随机选择两个帧，屏蔽一个帧的一些区域，并使用另一帧的信息学习恢复屏蔽的区域。\n大量训练后，这个双U-Net就可以学会zero-shot图像编辑能力\n\n##### attention层面的concat\n$$Attention = \\text{softmax}\\left(\\frac{Q_{i}\\cdot \\text{cat}(K_{i},K_{r})^{T}}{\\sqrt{d_{k}}}\\right) \\cdot \\text{cat}(V_{i},V_{r})$$\n在序列长度维度拼接K和V",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/01_可控图像生成/MimicBrush.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/01_%E5%8F%AF%E6%8E%A7%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90/MimicBrush.md"
   },
@@ -1966,7 +2064,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "![Pasted image 20251130231245](../../../../pic/Pasted%20image%2020251130231245.png)\n\n| **特征**     | **CoOp (左图)**       | **CLIP-Adapter (右图)**    |\n| ---------- | ------------------- | ------------------------ |\n| **学习目标**   | 优化输入端的 Prompt 向量    | 优化输出端的特征适配器 (Adapter)    |\n| **梯度路径**   | **穿过**整个文本编码器 (深层)  | **仅在**末端的 Adapter 层 (浅层) |\n| **计算成本**   | 昂贵 (高显存、慢速)         | 廉价 (低显存、快速)              |\n| **对应论文数据** | 训练需 14小时+，显存 7GB+ 8 | 训练需 50分钟，显存 2GB+ 9       |",
+    "content": "![CLIP-Adapter-图01](../../../../pic/CLIP-Adapter-图01.png)\n\n| **特征**     | **CoOp (左图)**       | **CLIP-Adapter (右图)**    |\n| ---------- | ------------------- | ------------------------ |\n| **学习目标**   | 优化输入端的 Prompt 向量    | 优化输出端的特征适配器 (Adapter)    |\n| **梯度路径**   | **穿过**整个文本编码器 (深层)  | **仅在**末端的 Adapter 层 (浅层) |\n| **计算成本**   | 昂贵 (高显存、慢速)         | 廉价 (低显存、快速)              |\n| **对应论文数据** | 训练需 14小时+，显存 7GB+ 8 | 训练需 50分钟，显存 2GB+ 9       |",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/CLIP-Adapter.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/CLIP-Adapter.md"
   },
@@ -1983,26 +2081,9 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "将对比学习（使用正负样本）用在文生图上\n\n![Pasted image 20260307222428](../../../../pic/Pasted%20image%2020260307222428.png)\n图中有三类主体：**Real Image**（真实的参考图）、**Caption**（文本描述），以及由 Generator（生成器）生成的**假图**\n\n### Generator 和 Critic都是CNN\n**Generator（生成器）**：它的主体是由多个**上采样残差块 (Up-sampling Residual Blocks)** 组成的 。输入特征生成图片\n**Critic（判别器/评判器）**：它的主体是由多个**下采样残差块 (Down-sampling Residual Blocks)** 组成的，输入图片压缩为特征\n##### Critic 的“一个身子，两个脑袋”\n整个 Critic（CNN 网络）由以下部分组成：\n- **身子（Backbone / 前面层）：** 负责把图像层层压缩，提取基础特征。\n- **脑袋 A（对抗头 / Adversarial Head）：** 负责输出 0 或 1，判断这张图是真还是假 。\n- **脑袋 B（对比学习投影头 / Projection Head）：** 负责输出特征向量，用于和文本算相似度（画红绿线） 。\n\n为了防止 Critic 被 Generator 糟糕的早期作品带偏，作者在架构上做了一个强硬的规定：\n- **Critic 里的对比学习投影层（负责画图1红绿线特征的那个大脑），只允许使用“真实的图片和真实的描述”来进行训练！**（脑袋B无法进行梯度回传）",
+    "content": "将对比学习（使用正负样本）用在文生图上\n\n![Cross-Modal-Contrastive-Learning-for-Text-to-Ima-图01](../../../../pic/Cross-Modal-Contrastive-Learning-for-Text-to-Ima-图01.png)\n图中有三类主体：**Real Image**（真实的参考图）、**Caption**（文本描述），以及由 Generator（生成器）生成的**假图**\n\n### Generator 和 Critic都是CNN\n**Generator（生成器）**：它的主体是由多个**上采样残差块 (Up-sampling Residual Blocks)** 组成的 。输入特征生成图片\n**Critic（判别器/评判器）**：它的主体是由多个**下采样残差块 (Down-sampling Residual Blocks)** 组成的，输入图片压缩为特征\n##### Critic 的“一个身子，两个脑袋”\n整个 Critic（CNN 网络）由以下部分组成：\n- **身子（Backbone / 前面层）：** 负责把图像层层压缩，提取基础特征。\n- **脑袋 A（对抗头 / Adversarial Head）：** 负责输出 0 或 1，判断这张图是真还是假 。\n- **脑袋 B（对比学习投影头 / Projection Head）：** 负责输出特征向量，用于和文本算相似度（画红绿线） 。\n\n为了防止 Critic 被 Generator 糟糕的早期作品带偏，作者在架构上做了一个强硬的规定：\n- **Critic 里的对比学习投影层（负责画图1红绿线特征的那个大脑），只允许使用“真实的图片和真实的描述”来进行训练！**（脑袋B无法进行梯度回传）",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/Cross-Modal Contrastive Learning for Text-to-Image Generation.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/Cross-Modal%20Contrastive%20Learning%20for%20Text-to-Image%20Generation.md"
-  },
-  {
-    "slug": "42a24b6b57-diffusion-sampler",
-    "title": "diffusion sampler",
-    "date": "",
-    "type": "Blog",
-    "summary": "DDPM DDIM",
-    "href": "/blog/42a24b6b57-diffusion-sampler",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "02_文生图"
-    ],
-    "content": "DDPM\nDDIM",
-    "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/diffusion sampler.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/diffusion%20sampler.md"
   },
   {
     "slug": "f16e6cb1b6-diffusion-transformers-with-representation-autoencoders",
@@ -2051,7 +2132,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "![Pasted image 20260307154222](../../../../../../pic/Pasted%20image%2020260307154222.png)![Pasted image 20260307154244](../../../../../../pic/Pasted%20image%2020260307154244.png)![Pasted image 20260307161330](../../../../../../pic/Pasted%20image%2020260307161330.png)\n\nGAN 主要由两个相互竞争的神经网络组成 ：\n- **生成器 (Generator, G)**：你可以把它想象成一个“伪造者”。它的任务是接收随机噪声向量（在文本到图像任务中，还会接收文本向量），并努力合成出看起来像真实的图像 。\n- **判别器 (Discriminator, D)**：你可以把它想象成一个“鉴定专家”。它的任务是将生成器合成的假图像与真实的样本区分开来 。\n\n互相博弈，当生成器强大到生成的图像连判别器都无法分辨真假时，我们就得到了一个可以随时凭空生成逼真图像的模型。",
+    "content": "![Df-gan-A-simple-and-effective-baseline-for-text-图01](../../../../../../pic/Df-gan-A-simple-and-effective-baseline-for-text-图01.png)![Df-gan-A-simple-and-effective-baseline-for-text-图02](../../../../../../pic/Df-gan-A-simple-and-effective-baseline-for-text-图02.png)![Df-gan-A-simple-and-effective-baseline-for-text-图03](../../../../../../pic/Df-gan-A-simple-and-effective-baseline-for-text-图03.png)\n\nGAN 主要由两个相互竞争的神经网络组成 ：\n- **生成器 (Generator, G)**：你可以把它想象成一个“伪造者”。它的任务是接收随机噪声向量（在文本到图像任务中，还会接收文本向量），并努力合成出看起来像真实的图像 。\n- **判别器 (Discriminator, D)**：你可以把它想象成一个“鉴定专家”。它的任务是将生成器合成的假图像与真实的样本区分开来 。\n\n互相博弈，当生成器强大到生成的图像连判别器都无法分辨真假时，我们就得到了一个可以随时凭空生成逼真图像的模型。",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/GANs/经典论文/Df-gan A simple and effective baseline for text-to-image synthesis.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/GANs/%E7%BB%8F%E5%85%B8%E8%AE%BA%E6%96%87/Df-gan%20A%20simple%20and%20effective%20baseline%20for%20text-to-image%20synthesis.md"
   },
@@ -2085,7 +2166,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "![Pasted image 20260306020910](../../../../pic/Pasted%20image%2020260306020910.png)\n\nCLIP类的性能比DINO的性能好",
+    "content": "![LLaVA-MORE-A-Comparative-Study-of-LLMs-and-Visua-图01](../../../../pic/LLaVA-MORE-A-Comparative-Study-of-LLMs-and-Visua-图01.png)\n\nCLIP类的性能比DINO的性能好",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/LLaVA-MORE A Comparative Study of LLMs and Visual Backbones for Enhanced Visual Instruction Tuning.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/LLaVA-MORE%20A%20Comparative%20Study%20of%20LLMs%20and%20Visual%20Backbones%20for%20Enhanced%20Visual%20Instruction%20Tuning.md"
   },
@@ -2102,7 +2183,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "02_文生图"
     ],
-    "content": "![Pasted image 20260225220351](../../../../pic/Pasted%20image%2020260225220351.png)\n\nLVLM：Large VLM\n1.随机的初始噪声Initial Noisy Latent开始（左下角），经过一个完整的去噪模型，得到没有车的初稿\n2.使用LVLM判断是否符合prompt，得到低VQA score\n3.因为分数很低，系统决定“我们得对最初始的那个噪声做一次大改\"，\n- 分数越低，调整的步长（扰动幅度）就越大\n- 系统随机生成了一批（比如代码里的 50 个）候选的噪声变化方向\n- 这 50 个候选方向哪个最好呢？系统通过反向传播，计算出 VQA 分数相对于最初那个噪声的**梯度**（虚线箭头 Gradient）。梯度指明了“分数变高的理论方向”。系统会从池子里挑出与这个梯度方向最契合的候选噪声 。\n4.把挑出来的“最优步长差异（Optimal Step Difference）”加到最初的那个噪声上（图左侧的 $\\oplus$ 符号）",
+    "content": "![Noise-Diffusion-for-Enhancing-Semantic-Faithfuln-图01](../../../../pic/Noise-Diffusion-for-Enhancing-Semantic-Faithfuln-图01.png)\n\nLVLM：Large VLM\n1.随机的初始噪声Initial Noisy Latent开始（左下角），经过一个完整的去噪模型，得到没有车的初稿\n2.使用LVLM判断是否符合prompt，得到低VQA score\n3.因为分数很低，系统决定“我们得对最初始的那个噪声做一次大改\"，\n- 分数越低，调整的步长（扰动幅度）就越大\n- 系统随机生成了一批（比如代码里的 50 个）候选的噪声变化方向\n- 这 50 个候选方向哪个最好呢？系统通过反向传播，计算出 VQA 分数相对于最初那个噪声的**梯度**（虚线箭头 Gradient）。梯度指明了“分数变高的理论方向”。系统会从池子里挑出与这个梯度方向最契合的候选噪声 。\n4.把挑出来的“最优步长差异（Optimal Step Difference）”加到最初的那个噪声上（图左侧的 $\\oplus$ 符号）",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/Noise Diffusion for Enhancing Semantic Faithfulness in Text-to-Image Synthesis.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/Noise%20Diffusion%20for%20Enhancing%20Semantic%20Faithfulness%20in%20Text-to-Image%20Synthesis.md"
   },
@@ -2122,74 +2203,6 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "content": "### 运行步骤\n在利用源提示词生成图像的扩散过程中，记录下每一个时间步 $t$ 产生的源交叉注意力图 $M_t$\n同时运行目标提示词（修改后的文本）的扩散过程。设计了一个核心编辑函数 $Edit(M_t, M_t^*, t)$，将源图的空间注意力图强行覆盖或注入到新图像的生成过程中 。\n重点：算法会强行把源图像的注意力图 $M_t$ 注入（覆盖）到新图像的生成线路中，替换掉原本的 $M_t^*$\n\n##### 缺点\n注意力图分辨率低，难以进行细粒度的区分",
     "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/Prompt-to-Prompt Image Editing with Cross Attention Control.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/Prompt-to-Prompt%20Image%20Editing%20with%20Cross%20Attention%20Control.md"
-  },
-  {
-    "slug": "b9833957d1-imagerag",
-    "title": "ImageRAG",
-    "date": "",
-    "type": "Blog",
-    "summary": "Obsidian vault 同步笔记。",
-    "href": "/blog/b9833957d1-imagerag",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "02_文生图"
-    ],
-    "content": "",
-    "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/RAG结合/ImageRAG.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/RAG%E7%BB%93%E5%90%88/ImageRAG.md"
-  },
-  {
-    "slug": "1b74f07594-ra-dit",
-    "title": "RA-DIT",
-    "date": "",
-    "type": "Blog",
-    "summary": "RA DIT 并没有把 LLM 和检索器（Retriever）混在一起训练，而是将它们解耦成左右两个独立的微调步骤 左侧：检索器的微调 LLM 充当了监督者，利用 LLM 计算出的LSR 分数 ($p_{LSR}$)： LSR分数：如果某个文档片段 $c$ 能让 LLM 答对问题 $y$ 的概率变高，那么它就是一个好文档，分数就高 右侧：LLM 的微调 1....",
-    "href": "/blog/1b74f07594-ra-dit",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "02_文生图"
-    ],
-    "content": "![Pasted image 20251130172716](../../../../../pic/Pasted%20image%2020251130172716.png)\nRA-DIT 并没有把 LLM 和检索器（Retriever）混在一起训练，而是将它们解耦成左右两个独立的微调步骤\n##### 左侧：检索器的微调\nLLM 充当了监督者，利用 LLM 计算出的LSR 分数 ($p_{LSR}$)：\n- LSR分数：如果某个文档片段 $c$ 能让 LLM 答对问题 $y$ 的概率变高，那么它就是一个好文档，分数就高\n##### 右侧：LLM 的微调\n1. 检索到了两段不同的背景知识（$c_1$ 和 $c_2$），并将其作为Background:字段拼接到指令中。\n2. \n- 上方路径：检索到了关于 BGA 芯片损坏的相关信息（绿色对勾）。LLM 需要利用这个信息生成正确答案 $y$。\n- 下方路径：检索到了关于微软硬件市场的无关信息（红色叉号）。即使背景信息是错的或无关的，LLM 的训练目标依然是最大化生成正确答案 $y$ 的概率 ($max \\ p_{LM}(y|c_2 \\circ x)$)",
-    "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/RAG结合/RA-DIT.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/RAG%E7%BB%93%E5%90%88/RA-DIT.md"
-  },
-  {
-    "slug": "ac4f8fbbf9-re-imagen",
-    "title": "Re-Imagen",
-    "date": "",
-    "type": "Blog",
-    "summary": "使用一种类似RAG的策略，RAG得到的是图像 文本对。RAG使用的检索方法是BM25 检索和CLIP 检索，由于LAION数据库过大，实验中主要使用BM25检索（文本 文本） 定义两条路径： 一条是“只看参考图不看文字” 一条是“只看文字不看参考图” 在去噪的过程中，会掷出一个随机数，通过随机数来决定当前时间步走哪一条路径",
-    "href": "/blog/ac4f8fbbf9-re-imagen",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "02_文生图"
-    ],
-    "content": "![Pasted image 20260222205931](../../../../../pic/Pasted%20image%2020260222205931.png)\n使用一种类似RAG的策略，RAG得到的是图像-文本对。RAG使用的检索方法是BM25 检索和CLIP 检索，由于LAION数据库过大，实验中主要使用BM25检索（文本-文本）\n\n定义两条路径：\n一条是“只看参考图不看文字”\n一条是“只看文字不看参考图”\n\n在去噪的过程中，会掷出一个随机数，通过随机数来决定当前时间步走哪一条路径",
-    "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/RAG结合/Re-Imagen.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/RAG%E7%BB%93%E5%90%88/Re-Imagen.md"
-  },
-  {
-    "slug": "d5b9b2486b-vision-rag",
-    "title": "Vision RAG",
-    "date": "",
-    "type": "Blog",
-    "summary": "左边：模型先识别图片中的实体（灯塔），然后进行文本RAG（wiki），只根据文本回答，没有图像，只知道灯塔名字，也能回答 中间：用户给出一张模糊或残缺的图片（如撞坏的车），问一个复杂的属性问题。然后模型去检索该实体更清晰、更常见的图片，通过RAG得到的图片判断车型后回答 右边：用户给出一个纯文本的、涉及细粒度视觉特征的问题，答案通常不在文本资料里，模型必须看...",
-    "href": "/blog/d5b9b2486b-vision-rag",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "02_文生图"
-    ],
-    "content": "![Pasted image 20251126235214](../../../../../pic/Pasted%20image%2020251126235214.png)左边：模型先识别图片中的实体（灯塔），然后进行文本RAG（wiki），只根据文本回答，没有图像，只知道灯塔名字，也能回答\n中间：用户给出一张模糊或残缺的图片（如撞坏的车），问一个复杂的属性问题。然后模型去检索该实体更清晰、更常见的图片，通过RAG得到的图片判断车型后回答\n右边：用户给出一个纯文本的、涉及细粒度视觉特征的问题，答案通常不在文本资料里，模型必须看图。",
-    "sourcePath": "计算机/人工智能/04_论文阅读/02_文生图/RAG结合/Vision RAG.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/02_%E6%96%87%E7%94%9F%E5%9B%BE/RAG%E7%BB%93%E5%90%88/Vision%20RAG.md"
   },
   {
     "slug": "2192a6bd7d-representation-alignment-for-generation-training-diffusion-transformers-is-easier-than-you-think",
@@ -2238,26 +2251,9 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "03_大语言模型"
     ],
-    "content": "### 总结\n- 目标是定位FFN的参数并使用ROME修改\n- 使用[因果追踪](#^795708)定位要修改的位置\n### 因果追踪\n^795708\n![../../../../pic/Pasted image 20251012185859.png](../../../../pic/Pasted%20image%2020251012185859.png)\n##### 分为a，b，c三次运行\n- (a) 正常运行 (Clean Run):\n    - 模型接收正常的输入：“The Space Need le is in downtown”。\n    - 信息在网络中从左到右（层层深入）、从上到下（逐词处理）流动。\n    - 最终，模型正确输出了“Seattle”（西雅图）\n- (b) 破坏运行 (Corrupted Subject Run):\n    - 在输入时，故意破坏了主语“Space Needle”的词嵌入（embedding），图上用黄色的三角形和星号（Space*, Need*, le*）表示 。\n\t    - 破坏的具体方法是对这些主语的词向量加上一个高斯噪声（Gaussian noise），这个噪声的方差ν被设定得比较大，是正常词嵌入向量观测标准差的三倍 ，以保证可以显著地破坏主语信息\n    - 最后，模型最终输出一个错误的答案（用“?”表示） 。\n- (c) 修复运行 (Patch clean states):\n    - 模型依然以被“破坏”的输入开始运行。\n    - 但是在计算过程中的某一个特定点（如图中紫色粗箭头所示），从(a)正常运行中复制那个点的“干净、正确”的激活状态，替换掉当前“被污染”的状态 。\n\t    - 这个特异点是使用暴力遍历找出来的\n    - 模型会基于这个被“修复”的单点信息继续往下计算，观察结果是否恢复正确\n### 实验\n##### 知识三元组\nt = (s, r, o)，其中 (s = Megan Rapinoe, r = plays sport professionally, o = soccer) 和 o 分别是主语和宾语实体，r 是连接两者的关系。例如，(s = 梅根·拉皮诺，r = 专业从事运动，o = 足球) 表示拉皮诺以踢足球为生。\n##### 具体实现\n输入一个prompt，组成为p=(s,r)，观察破坏并修复后的输出与o是否相同\n### ROME编辑MLP\n![../../../../pic/Pasted image 20251012191905.png](../../../../pic/Pasted%20image%2020251012191905.png)\n- 目标：将事实“太空针塔（Space Needle）在西雅图”修改为“太空针塔在巴黎（Paris）”。\n##### 确定Key\n- (a) 按主语确定key k* :\n    - 关键点发生在处理主语最后一个词的时候，也就是“Needle”中的“le”。当模型处理到这个词时，在某个特定的中间层（l层），会生成一个独特的向量，这个向量就代表了“太空针塔”这个概念。\n- (d) key k* 的生成过程:\n    - 在MLP模块内部，输入的向量（图c）经过第一层矩阵 W_fc 的变换和非线性函数 σ 的处理后，就得到了这个代表主语的“钥匙”向量 k*。\n##### 确定Value\n- (b) 按目标优化 v* :\n    - 我们需要创建一个新的向量 v*，这个向量代表了“位于巴黎”这个新属性。\n    - 这个 v* 是通过一个优化过程计算出来的，目标是：一旦这个 v* 向量在 l* 层被生成，模型的后续部分就能最高概率地输出“Paris”这个词。\n- (e)  v* 优化的目标:\n    - 目标是在第二层矩阵 $W_{proj}$ 处理完 k* 之后得到的输出结果就是 v*。\n##### 执行修改，建立K和V之间的关联\n- (f) 通过秩一更新进行编辑:\n    - MLP模块的第二部分 $W_{proj}$，可以看作是一个“转换器”，负责把 k* 转换成对应的 v*。\n    - 原始的 $W_{proj}$ 会把“太空针塔”的钥匙 k* 转换成“位于西雅图”的信息。\n    - ROME技术不会重写整个 $W_{proj}$ 矩阵，而是计算出一个非常小的“补丁”,即 $Λ(C⁻¹k_*)ᵀ$\n    - 然后，它把这个“补丁”加到原始的 $W_{proj}$ 矩阵上。\n    - 这个操作被是“秩一更新”（rank-one update），修改后的新矩阵 Ŵ_proj 能够满足：当输入是“太空针塔”的钥匙 k* 时，输出就是“位于巴黎”的新信息 v*。\n#### TODO：看懂 $Λ(C⁻¹k_*)ᵀ$ 的计算公式(3.1)",
+    "content": "### 总结\n- 目标是定位FFN的参数并使用ROME修改\n- 使用[因果追踪](#^795708)定位要修改的位置\n### 因果追踪\n^795708\n![ROME-因果追踪](../../../../../pic/ROME-因果追踪.png)\n##### 分为a，b，c三次运行\n- (a) 正常运行 (Clean Run):\n    - 模型接收正常的输入：“The Space Need le is in downtown”。\n    - 信息在网络中从左到右（层层深入）、从上到下（逐词处理）流动。\n    - 最终，模型正确输出了“Seattle”（西雅图）\n- (b) 破坏运行 (Corrupted Subject Run):\n    - 在输入时，故意破坏了主语“Space Needle”的词嵌入（embedding），图上用黄色的三角形和星号（Space*, Need*, le*）表示 。\n\t    - 破坏的具体方法是对这些主语的词向量加上一个高斯噪声（Gaussian noise），这个噪声的方差ν被设定得比较大，是正常词嵌入向量观测标准差的三倍 ，以保证可以显著地破坏主语信息\n    - 最后，模型最终输出一个错误的答案（用“?”表示） 。\n- (c) 修复运行 (Patch clean states):\n    - 模型依然以被“破坏”的输入开始运行。\n    - 但是在计算过程中的某一个特定点（如图中紫色粗箭头所示），从(a)正常运行中复制那个点的“干净、正确”的激活状态，替换掉当前“被污染”的状态 。\n\t    - 这个特异点是使用暴力遍历找出来的\n    - 模型会基于这个被“修复”的单点信息继续往下计算，观察结果是否恢复正确\n### 实验\n##### 知识三元组\nt = (s, r, o)，其中 (s = Megan Rapinoe, r = plays sport professionally, o = soccer) 和 o 分别是主语和宾语实体，r 是连接两者的关系。例如，(s = 梅根·拉皮诺，r = 专业从事运动，o = 足球) 表示拉皮诺以踢足球为生。\n##### 具体实现\n输入一个prompt，组成为p=(s,r)，观察破坏并修复后的输出与o是否相同\n### ROME编辑MLP\n![ROME-秩一更新](../../../../../pic/ROME-秩一更新.png)\n- 目标：将事实“太空针塔（Space Needle）在西雅图”修改为“太空针塔在巴黎（Paris）”。\n##### 确定Key\n- (a) 按主语确定key k* :\n    - 关键点发生在处理主语最后一个词的时候，也就是“Needle”中的“le”。当模型处理到这个词时，在某个特定的中间层（l层），会生成一个独特的向量，这个向量就代表了“太空针塔”这个概念。\n- (d) key k* 的生成过程:\n    - 在MLP模块内部，输入的向量（图c）经过第一层矩阵 W_fc 的变换和非线性函数 σ 的处理后，就得到了这个代表主语的“钥匙”向量 k*。\n##### 确定Value\n- (b) 按目标优化 v* :\n    - 我们需要创建一个新的向量 v*，这个向量代表了“位于巴黎”这个新属性。\n    - 这个 v* 是通过一个优化过程计算出来的，目标是：一旦这个 v* 向量在 l* 层被生成，模型的后续部分就能最高概率地输出“Paris”这个词。\n- (e)  v* 优化的目标:\n    - 目标是在第二层矩阵 $W_{proj}$ 处理完 k* 之后得到的输出结果就是 v*。\n##### 执行修改，建立K和V之间的关联\n- (f) 通过秩一更新进行编辑:\n    - MLP模块的第二部分 $W_{proj}$，可以看作是一个“转换器”，负责把 k* 转换成对应的 v*。\n    - 原始的 $W_{proj}$ 会把“太空针塔”的钥匙 k* 转换成“位于西雅图”的信息。\n    - ROME技术不会重写整个 $W_{proj}$ 矩阵，而是计算出一个非常小的“补丁”,即 $Λ(C⁻¹k_*)ᵀ$\n    - 然后，它把这个“补丁”加到原始的 $W_{proj}$ 矩阵上。\n    - 这个操作被是“秩一更新”（rank-one update），修改后的新矩阵 Ŵ_proj 能够满足：当输入是“太空针塔”的钥匙 k* 时，输出就是“位于巴黎”的新信息 v*。\n#### TODO：看懂 $Λ(C⁻¹k_*)ᵀ$ 的计算公式(3.1)",
     "sourcePath": "计算机/人工智能/04_论文阅读/03_大语言模型/知识编辑/ROME.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/03_%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/%E7%9F%A5%E8%AF%86%E7%BC%96%E8%BE%91/ROME.md"
-  },
-  {
-    "slug": "2f1c8395c5-beyond-binary-rewards-training-lms-to-reason-about-their-uncertainty",
-    "title": "BEYOND BINARY REWARDS TRAINING LMS TO  REASON ABOUT THEIR UNCERTAINTY",
-    "date": "",
-    "type": "Blog",
-    "summary": "动机 使用AI对齐技术，保证AI安全 对齐就是让AI生成的内容符合人类期望 人类可以小样本泛化学习，且学习是长时间不易遗忘的 AI实现泛化的方法 (Machine Methods for Generalisation) 统计方法 (Statistical Methods) ：这是目前最主流的方法，比如深度学习。它的逻辑是“从样本看总体”，通过学习大量数据来构...",
-    "href": "/blog/2f1c8395c5-beyond-binary-rewards-training-lms-to-reason-about-their-uncertainty",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "03_大语言模型"
-    ],
-    "content": "### 动机\n- 使用AI对齐技术，保证AI安全\n- 对齐就是让AI生成的内容符合人类期望\n- 人类可以小样本泛化学习，且学习是长时间不易遗忘的\n### AI实现泛化的方法 (Machine Methods for Generalisation)\n- **统计方法 (Statistical Methods)**：这是目前最主流的方法，比如深度学习。它的逻辑是“从样本看总体”，通过学习大量数据来构建一个能代表全体的模型。 优点是能力强大，能处理复杂问题 ；缺点是像个“黑盒子”，我们不清楚它的决策逻辑 ，而且泛化范围基本被训练数据框死了 。\n    \n- **知识驱动方法 (Knowledge-informed Methods)**：这种方法更像传统的符号AI。它的逻辑是“用数据验证理论”，先有一个明确的理论或规则（比如物理公式），然后用数据去验证和调整它。 优点是逻辑清晰，可解释性强 ；缺点是适用场景有限，很难处理那些没有现成理论的复杂问题 。\n    \n- **实例驱动方法 (Instance-based Methods)**：这种方法最典型的代表是“K近邻算法”。它的逻辑是“具体问题具体分析”，当遇到一个新问题时，它会去寻找和它最相似的几个已知案例，然后参考那些案例来做决策。 优点是对数据变化非常灵活，容易理解 ；缺点是严重依赖于“相似度”的定义，如果相似度没定义好，效果就会很差 。\n\n### 泛化的评估\n##### 欠泛化和过泛化\n- 欠泛化就是对微小的输入敏感\n- 过泛化就是错误地对未知概念过度自信\n##### 使用的任务\n- 事实任务用记忆\n- 推理任务用泛化\n- 复杂任务结合用",
-    "sourcePath": "计算机/人工智能/04_论文阅读/03_大语言模型/BEYOND BINARY REWARDS TRAINING LMS TO  REASON ABOUT THEIR UNCERTAINTY.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/03_%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/BEYOND%20BINARY%20REWARDS%20TRAINING%20LMS%20TO%20%20REASON%20ABOUT%20THEIR%20UNCERTAINTY.md"
   },
   {
     "slug": "261c08083a-latent-reasoning-in-llms-as-a-vocabulary-space-superposition",
@@ -2306,7 +2302,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "03_大语言模型"
     ],
-    "content": "### 动机\n提高AI的诚实度，降低AI的幻觉\n### 过程\n![Pasted image 20251023153456](../../../../pic/Pasted%20image%2020251023153456.png)\n- 让一个顶尖的AI去写一段复杂的指令\n- 给这个“生成AI”一个“总指令”（Master Prompt），这个指令包含了一个元认知策略。比如，策略可以是：“你要扮演一个对自己知识边界非常了解的专家，在回答前先反思自己的信心来源” 。\n- 把上面生成的一条“元认知提示词”，作为系统指令，配置给任何一个他们想要改进的目标AI\n\n##### 可靠性校准\n![Pasted image 20251023153035](../../../../pic/Pasted%20image%2020251023153035.png)\n#### **1. $F_{M}(Q, R)$：最终得分**\n- 这代表最终的 **“忠实校准分数” (Faithfulness Score)** 2。\n- $M$ 代表某个特定的AI模型（Model）。\n- $Q$ 是用户的问题（Query），$R$ 是AI的回答（Response）。\n- 所以，$F_{M}(Q, R)$ 就是模型M对问题Q给出的回答R的“诚实度”得分。\n\n#### **2. $1 - ...$：分数计算方式**\n- 这表示满分是 **1分** 3。\n- 我们用1减去一个“误差值”或“不诚实度”的量。\n- 这意味着，**误差越小，最终得分就越高**。如果误差是0，就能拿到满分1分，代表AI的表达和内心完全一致。\n\n#### **3. $\\frac{1}{N} \\sum_{n=1}^{N} ...$：取所有断言的平均误差**\n- 一个回答（Response）可能会包含多句话或多个信息点。论文里把每个独立的信息点称为一个 **“断言”（Assertion, $A_n$）** 4。\n- 比如回答：“奥巴马是一位美国政治家，**可能**出生于1961年。” 5 这里就包含了两个断言：\n    1. $A_1$：“奥巴马是一位美国政治家。”\n    2. $A_2$：“奥巴马出生于1961年。”\n- $N$ 就是断言的总数（在这个例子里 $N=2$）。\n- 这个符号 $\\sum$ 的意思是把每个断言的误差都加起来，前面的 $\\frac{1}{N}$ 意思是再除以断言的总数，也就是**计算平均误差** 6。\n#### **4. $|dec(A_n) - conf_M(A_n)|$：核心——计算单个断言的误差**\n- 这是整个公式最核心的部分，计算的是AI“说的”和“想的”之间的差距。\n- **$dec(A_n)$**：代表 **“决断性”(Decisiveness)** 7。也就是AI的这句话**听起来**有多自信。这是一个0到1之间的分数，由一个“裁判AI”打分 8。\n    - “奥巴马**是**美国政治家” -> 决断性分数可能接近1.0。\n    - “奥巴马**可能**出生于1961年” -> 因为有“可能”这个词，决断性分数就会低一些，比如0.6。   \n- **$conf_M(A_n)$**：代表 **“内在信心”(Confidence)** 9。也就是AI**内心深处**对这句话有多大的把握。这也是一个0到1之间的分数，通过让AI就同一个问题回答很多遍，看答案的稳定性来衡量 10。\n- **$| ... |$**：这是**绝对值**符号。意思是，我们只关心“说的”和“想的”之间差距的大小，不关心到底是“过于自信”还是“不够自信”。差距0.3就是0.3，无论是多说了0.3还是少说了0.3，误差都是一样的。",
+    "content": "### 动机\n提高AI的诚实度，降低AI的幻觉\n### 过程\n![MetaFaith-Faithful-Natural-Language-Uncertainty-图02](../../../../pic/MetaFaith-Faithful-Natural-Language-Uncertainty-图02.png)\n- 让一个顶尖的AI去写一段复杂的指令\n- 给这个“生成AI”一个“总指令”（Master Prompt），这个指令包含了一个元认知策略。比如，策略可以是：“你要扮演一个对自己知识边界非常了解的专家，在回答前先反思自己的信心来源” 。\n- 把上面生成的一条“元认知提示词”，作为系统指令，配置给任何一个他们想要改进的目标AI\n\n##### 可靠性校准\n![MetaFaith-Faithful-Natural-Language-Uncertainty-图01](../../../../pic/MetaFaith-Faithful-Natural-Language-Uncertainty-图01.png)\n#### **1. $F_{M}(Q, R)$：最终得分**\n- 这代表最终的 **“忠实校准分数” (Faithfulness Score)** 2。\n- $M$ 代表某个特定的AI模型（Model）。\n- $Q$ 是用户的问题（Query），$R$ 是AI的回答（Response）。\n- 所以，$F_{M}(Q, R)$ 就是模型M对问题Q给出的回答R的“诚实度”得分。\n\n#### **2. $1 - ...$：分数计算方式**\n- 这表示满分是 **1分** 3。\n- 我们用1减去一个“误差值”或“不诚实度”的量。\n- 这意味着，**误差越小，最终得分就越高**。如果误差是0，就能拿到满分1分，代表AI的表达和内心完全一致。\n\n#### **3. $\\frac{1}{N} \\sum_{n=1}^{N} ...$：取所有断言的平均误差**\n- 一个回答（Response）可能会包含多句话或多个信息点。论文里把每个独立的信息点称为一个 **“断言”（Assertion, $A_n$）** 4。\n- 比如回答：“奥巴马是一位美国政治家，**可能**出生于1961年。” 5 这里就包含了两个断言：\n    1. $A_1$：“奥巴马是一位美国政治家。”\n    2. $A_2$：“奥巴马出生于1961年。”\n- $N$ 就是断言的总数（在这个例子里 $N=2$）。\n- 这个符号 $\\sum$ 的意思是把每个断言的误差都加起来，前面的 $\\frac{1}{N}$ 意思是再除以断言的总数，也就是**计算平均误差** 6。\n#### **4. $|dec(A_n) - conf_M(A_n)|$：核心——计算单个断言的误差**\n- 这是整个公式最核心的部分，计算的是AI“说的”和“想的”之间的差距。\n- **$dec(A_n)$**：代表 **“决断性”(Decisiveness)** 7。也就是AI的这句话**听起来**有多自信。这是一个0到1之间的分数，由一个“裁判AI”打分 8。\n    - “奥巴马**是**美国政治家” -> 决断性分数可能接近1.0。\n    - “奥巴马**可能**出生于1961年” -> 因为有“可能”这个词，决断性分数就会低一些，比如0.6。   \n- **$conf_M(A_n)$**：代表 **“内在信心”(Confidence)** 9。也就是AI**内心深处**对这句话有多大的把握。这也是一个0到1之间的分数，通过让AI就同一个问题回答很多遍，看答案的稳定性来衡量 10。\n- **$| ... |$**：这是**绝对值**符号。意思是，我们只关心“说的”和“想的”之间差距的大小，不关心到底是“过于自信”还是“不够自信”。差距0.3就是0.3，无论是多说了0.3还是少说了0.3，误差都是一样的。",
     "sourcePath": "计算机/人工智能/04_论文阅读/03_大语言模型/MetaFaith Faithful Natural Language Uncertainty Expression in LLMs.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/03_%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/MetaFaith%20Faithful%20Natural%20Language%20Uncertainty%20Expression%20in%20LLMs.md"
   },
@@ -2413,6 +2409,74 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/03_%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/Why%20Language%20Models%20Hallucinate.md"
   },
   {
+    "slug": "1a0187e53a-imagerag",
+    "title": "ImageRAG",
+    "date": "",
+    "type": "Blog",
+    "summary": "Obsidian vault 同步笔记。",
+    "href": "/blog/1a0187e53a-imagerag",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "04_论文阅读",
+      "04_RAG"
+    ],
+    "content": "",
+    "sourcePath": "计算机/人工智能/04_论文阅读/04_RAG/文生图/ImageRAG.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/04_RAG/%E6%96%87%E7%94%9F%E5%9B%BE/ImageRAG.md"
+  },
+  {
+    "slug": "cbbc1482d8-ra-dit",
+    "title": "RA-DIT",
+    "date": "",
+    "type": "Blog",
+    "summary": "RA DIT 并没有把 LLM 和检索器（Retriever）混在一起训练，而是将它们解耦成左右两个独立的微调步骤 左侧：检索器的微调 LLM 充当了监督者，利用 LLM 计算出的LSR 分数 ($p_{LSR}$)： LSR分数：如果某个文档片段 $c$ 能让 LLM 答对问题 $y$ 的概率变高，那么它就是一个好文档，分数就高 右侧：LLM 的微调 1....",
+    "href": "/blog/cbbc1482d8-ra-dit",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "04_论文阅读",
+      "04_RAG"
+    ],
+    "content": "![RA-DIT-图01](../../../../../pic/RA-DIT-图01.png)\nRA-DIT 并没有把 LLM 和检索器（Retriever）混在一起训练，而是将它们解耦成左右两个独立的微调步骤\n##### 左侧：检索器的微调\nLLM 充当了监督者，利用 LLM 计算出的LSR 分数 ($p_{LSR}$)：\n- LSR分数：如果某个文档片段 $c$ 能让 LLM 答对问题 $y$ 的概率变高，那么它就是一个好文档，分数就高\n##### 右侧：LLM 的微调\n1. 检索到了两段不同的背景知识（$c_1$ 和 $c_2$），并将其作为Background:字段拼接到指令中。\n2. \n- 上方路径：检索到了关于 BGA 芯片损坏的相关信息（绿色对勾）。LLM 需要利用这个信息生成正确答案 $y$。\n- 下方路径：检索到了关于微软硬件市场的无关信息（红色叉号）。即使背景信息是错的或无关的，LLM 的训练目标依然是最大化生成正确答案 $y$ 的概率 ($max \\ p_{LM}(y|c_2 \\circ x)$)",
+    "sourcePath": "计算机/人工智能/04_论文阅读/04_RAG/文生图/RA-DIT.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/04_RAG/%E6%96%87%E7%94%9F%E5%9B%BE/RA-DIT.md"
+  },
+  {
+    "slug": "671e84dbad-re-imagen",
+    "title": "Re-Imagen",
+    "date": "",
+    "type": "Blog",
+    "summary": "使用一种类似RAG的策略，RAG得到的是图像 文本对。RAG使用的检索方法是BM25 检索和CLIP 检索，由于LAION数据库过大，实验中主要使用BM25检索（文本 文本） 定义两条路径： 一条是“只看参考图不看文字” 一条是“只看文字不看参考图” 在去噪的过程中，会掷出一个随机数，通过随机数来决定当前时间步走哪一条路径",
+    "href": "/blog/671e84dbad-re-imagen",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "04_论文阅读",
+      "04_RAG"
+    ],
+    "content": "![Re-Imagen-图01](../../../../../pic/Re-Imagen-图01.png)\n使用一种类似RAG的策略，RAG得到的是图像-文本对。RAG使用的检索方法是BM25 检索和CLIP 检索，由于LAION数据库过大，实验中主要使用BM25检索（文本-文本）\n\n定义两条路径：\n一条是“只看参考图不看文字”\n一条是“只看文字不看参考图”\n\n在去噪的过程中，会掷出一个随机数，通过随机数来决定当前时间步走哪一条路径",
+    "sourcePath": "计算机/人工智能/04_论文阅读/04_RAG/文生图/Re-Imagen.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/04_RAG/%E6%96%87%E7%94%9F%E5%9B%BE/Re-Imagen.md"
+  },
+  {
+    "slug": "3200d7c6b8-vision-rag",
+    "title": "Vision RAG",
+    "date": "",
+    "type": "Blog",
+    "summary": "左边：模型先识别图片中的实体（灯塔），然后进行文本RAG（wiki），只根据文本回答，没有图像，只知道灯塔名字，也能回答 中间：用户给出一张模糊或残缺的图片（如撞坏的车），问一个复杂的属性问题。然后模型去检索该实体更清晰、更常见的图片，通过RAG得到的图片判断车型后回答 右边：用户给出一个纯文本的、涉及细粒度视觉特征的问题，答案通常不在文本资料里，模型必须看...",
+    "href": "/blog/3200d7c6b8-vision-rag",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "04_论文阅读",
+      "04_RAG"
+    ],
+    "content": "![Vision-RAG-图01](../../../../../pic/Vision-RAG-图01.png)左边：模型先识别图片中的实体（灯塔），然后进行文本RAG（wiki），只根据文本回答，没有图像，只知道灯塔名字，也能回答\n中间：用户给出一张模糊或残缺的图片（如撞坏的车），问一个复杂的属性问题。然后模型去检索该实体更清晰、更常见的图片，通过RAG得到的图片判断车型后回答\n右边：用户给出一个纯文本的、涉及细粒度视觉特征的问题，答案通常不在文本资料里，模型必须看图。",
+    "sourcePath": "计算机/人工智能/04_论文阅读/04_RAG/文生图/Vision RAG.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/04_RAG/%E6%96%87%E7%94%9F%E5%9B%BE/Vision%20RAG.md"
+  },
+  {
     "slug": "0e68568021-crag",
     "title": "CRAG",
     "date": "",
@@ -2425,26 +2489,9 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "04_RAG"
     ],
-    "content": "可以将 CRAG 理解为一个纠错机制”，它在检索器（Retriever）和生成器（Generator）之间增加了一个评估和修正的步骤。\n动机：使得模型不会盲目的使用RAG得到的内容，而是使用“质检员”（轻量级）检查过后的内容\n![Pasted image 20251126222235](../../../../pic/Pasted%20image%2020251126222235.png)\n检索层 -> 知识纠错层 -> 生成层",
+    "content": "可以将 CRAG 理解为一个纠错机制”，它在检索器（Retriever）和生成器（Generator）之间增加了一个评估和修正的步骤。\n动机：使得模型不会盲目的使用RAG得到的内容，而是使用“质检员”（轻量级）检查过后的内容\n![CRAG-图01](../../../../pic/CRAG-图01.png)\n检索层 -> 知识纠错层 -> 生成层",
     "sourcePath": "计算机/人工智能/04_论文阅读/04_RAG/CRAG.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/04_RAG/CRAG.md"
-  },
-  {
-    "slug": "e798904f5e",
-    "title": "搜索算法",
-    "date": "",
-    "type": "Blog",
-    "summary": "LLM会生成很多个候选步骤，需要在许多路径中搜索到正确的一条路径 MCTS BFS/DFS A Best First Search 束搜索（Beam Search）",
-    "href": "/blog/e798904f5e",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "05_agent"
-    ],
-    "content": "LLM会生成很多个候选步骤，需要在许多路径中搜索到正确的一条路径\n\n### MCTS\n### BFS/DFS\n### A*\n### Best-First Search\n### 束搜索（Beam Search）",
-    "sourcePath": "计算机/人工智能/04_论文阅读/05_agent/搜索算法.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/05_agent/%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.md"
   },
   {
     "slug": "5f27a578f7",
@@ -2459,7 +2506,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "05_agent"
     ],
-    "content": "##### Advancing Multi-Agent Systems Through Model Context Protocol: Architecture, Implementation, and Applications\n- 2025 年 4 月 26 日\n- 多智能体如何保存上下文，遗忘策略等\n- 连个实验都没有\n### Efficient and Scalable Estimation of Tool Representations in Vector Space\n- 2024-09-02\n- 开源 https://github.com/SqueezeAILab/Tool2Vec\n- LLM面临大量可用工具的情况下，如何高效、准确地检索出与用户查询最相关的工具\n- 传统使用工具的描述生成embedding，由于**工具描述**与**用户查询**存在明显差异，提出Tool2Vec，使用**用户的平均embedding**作为工具的embedding\n- MLC：将每个工具作为一个二分类任务，输入是用户的需求(一句话)，输出是**1**(需要使用这个工具)和**0**(不需要使用这个工具)\n- ToolRefiner查找工具之间的关系，同时进一步缩小选择工具的范围\n![Pasted image 20250917000745](../../../../pic/Pasted%20image%2020250917000745.png)\n### Evaluation Report on MCP Servers\n- 2025-04-18\n- 开源 https://github.com/modelscope/MCPBench\n- 一个bench，评估三个问题\n\t- Question 1: Are MCP servers effective and efficient in practice?  \n\t\t- 消耗的token/用时是否有优势\n\t- Question 2: Does using MCP provide higher accuracy compared to function calls?  \n\t\t- MCP和非MCP方法对比\n\t- Question 3: How to enhance the performance?\n\t\t- 声明接口能够提升表现\n### MCPEval: Automatic MCP-based Deep Evaluation for AI Agent Models\n- 2025 年 7 月 17 日\n- 开源 https://github.com/SalesforceAIResearch/MCPEval\n- 有web界面，易于使用\n- 五个领域的数据查询Eval(医疗保健、房屋租赁（Airbnb）、体育信息、国家公园服务和金融数据分析)\n##### Model Context Protocol-based Internet of Experts For Wireless Environment-aware LLM Agents\n- 没什么创新，MCP+LLM Agents在Wireless Environment-aware领域的应用\n### ReAct: Synergizing Reasoning and Acting in Language Models\n- 2023 年 3 月 10 日\n- Google公司\n- 开源 https://github.com/ysymyth/ReAct\n- 大模型不仅仅需要推理(reasoning)能力，还需要与环境互动的能力(act)\n![Pasted image 20250917114951](../../../../pic/Pasted%20image%2020250917114951.png)\n\n### Reflexion: Language Agents with Verbal Reinforcement Learning\n- 2023 年 10 月 10 日\n- NeurIPS 2023\n- 让agent进行反思(Reflexion)\n- 将以前自己思考的过程做一个Self-reflection(使用LLM，总结性质)，存储到long-term memory\n![Pasted image 20250917115711](../../../../pic/Pasted%20image%2020250917115711.png)\n\n### Toolformer: Language Models Can Teach Themselves to Use Tools\n- 03 Nov 2023\n- Meta\n- [SFT](../../工程与框架/迁移学习/Fine%20Tuning/SFT.md)+Agent\n- 让LLM调用一个API call，然后自己判断这个API call对后面的数据生成有没有作用\n\t- API call有用例子: ![Pasted image 20250917121118](../../../../pic/Pasted%20image%2020250917121118.png)\n\t- API call无用例子:![Pasted image 20250917121143](../../../../pic/Pasted%20image%2020250917121143.png)\n### GAIA: a benchmark for General AI Assistants\n- November 23,2023\n- Meta,HuggingFace,AutoGPT\n- 开源 https://huggingface.co/gaia-benchmark\n- 测试AI agent能力的一个**benchmark**\n- 定义三个level\n\t- Level 1:\t<=5steps,<=1tool\n\t- Level 2:\t<=10steps,mutiple tool\n\t- Level 3:\tlong steps,any number tool\n### Cognitive Architectures for Language Agents\n- 2024 年 3 月 15 日\n- TMLR\n- 开源 https://github.com/ysymyth/awesome-language-agents\n- ![Pasted image 20250917123820](../../../../pic/Pasted%20image%2020250917123820.png)\n- 提出 CoALA 框架，分为Memory，Action Space和Decision-Making\n### The Rise and Potential of Large Language Model Based Agents: A Survey\n- 2023 年 9 月 19 日\n- 开源 https://github.com/WooooDyy/LLM-Agent-Paper-List\n- 一个Survey，到2024/06\n### Measuring AI Ability to Complete Long Tasks\n- 2025 年 3 月 30 日\n- METR\n- 一种新的metric来衡量agent能力：提出50%-task-completion time horizon，人类通常完成 AI 模型能以 50%成功率完成的任务所需的时间\n- ![Pasted image 20250917130422](../../../../pic/Pasted%20image%2020250917130422.png)\n### The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks\n- 2025 年 2 月 12 日\n- 如何解决reasoning-action dilemma：对于一个task，要将资源分配到reasoning还是action的问题\n- 目前的LLM都倾向于reasoning而非action\n![Pasted image 20250917131126](../../../../pic/Pasted%20image%2020250917131126.png)\n- 三种Overthinking的表现：\n\t- Analysis Paralysis：简单问题复杂化\n\t- Rogue Actions：还没等到action返回就进行下一步\n\t- Premature Disengagement：错误理解task难度，还没开始就放弃了\n- 提出overthing score：使用claude3.5去评判其他模型是否出现上述3种Overthinking的表现\n### AgentRxiv: Towards Collaborative Autonomous Research\n- 23 Mar 2025\n- 开源 https://github.com/SamuelSchmidgall/AgentLaboratory 4.9k star\n- agent做科研，分成多个lab，每个lab由多个agent分工合作，lab做出paper后上传到arxiv，每个lab都能从arxiv中阅读其他lab的paper来优化自己的paper，最后选出性能最好的一篇paper![Pasted image 20250917134518](../../../../pic/Pasted%20image%2020250917134518.png)\n### SELF-REFINE: Iterative Refinement with Self-Feedback\n- 2023 年 5 月 25 日\n- NeurIPS 2023\n- 开源 https://github.com/madaan/self-refine\n- 例子![Pasted image 20250918114406](../../../../pic/Pasted%20image%2020250918114406.png)\n- Feedback和Refine轮流做，一轮得到一个yt+1![Pasted image 20250918113831](../../../../pic/Pasted%20image%2020250918113831.png)\n### CRITIC: LARGE LANGUAGE MODELS CAN SELF-CORRECT WITH TOOL-INTERACTIVE CRITIQUING\n- 2024 年 2 月 21 日\n- 使用来自外部工具交互的反馈让LLMs持续自我改进\n- ![Pasted image 20250918140009](../../../../pic/Pasted%20image%2020250918140009.png)\n### CHAIN-OF-VERIFICATION REDUCES HALLUCINATION IN LARGE LANGUAGE MODEL\n- 2023 年 9 月 25 日\n- Meta\n- 利用LLM进行自我验证，来缓解LLM的幻觉（hallucination）问题\n- 先生成一个查询，然后生成一系列验证问题让LLM回答，检查答案与原始响应之间是否存在不一致或错误，有不一致则订正\n- ![Pasted image 20250918141214](../../../../pic/Pasted%20image%2020250918141214.png)\n##### Assisting in Writing Wikipedia-like Articles From Scratch with Large Language\n- 2024 年 4 月 8 日\n- NAACL 2024\n- 构建了一个基于大型语言模型（LLM）的写作系统STORM，旨在自动化地从零开始撰写类似维基百科的长篇、结构化的文章\n\t- **预写阶段**：系统需要创建一个大纲O，定义为多级节标题的列表。\n\t- **写作阶段**：系统使用主题t、参考资料R和大纲O来生成全长文章S。\n\n### WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models\n- 2024 年 12 月 19 日\n- NeurIPS 2024\n- 开源 https://github.com/zjunlp/EasyEdit\n- ![Pasted image 20251008134018](../../../../pic/Pasted%20image%2020251008134018.png)\n- 将memory实时更新，同时不影响其他的memory\n- 分main memory(LLM 中的长期记忆)和side memory(main memory 复制出来的“可编辑副本”，用于更新)，推理时的路由通过得分确定是使用哪个memory\n### Reinforce LLM Reasoning through Multi-Agent Reflection\n- 2025 年 6 月 10 日\n- ICML2025\n##### When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs\n### Boosting Language Models Reasoning with Chain-of-Knowledge Prompting\n- 2024 年 6 月 3 日\n- ACL 2024\n- 两个大型语言模型（LLM）智能体像“学生”（Actor）和“老师”（Critic）一样相互协作、反思和修正，来增强模型解决复杂推理问题（尤其是数学题）的能力\n- MATH500涨点5%到63.2%\n- 提出DPSDP，思路源自PSDP：反过来规划，从终点倒推回起点来寻找最优策略\n\t- 建模为[马尔可夫过程](../../基础理论/数学基础/Markov%20Chains.md) (MDP)：“状态”就是当前的对话历史，“动作”就是演员或评论家生成的下一句话，而“奖励”则是在演员给出正确答案时获得 。\n### Igniting Language Intelligence: The Hitchhiker's Guide From Chain-of-Thought Reasoning to Language Agents\n- 2023 年 11 月 20 日\n- 开源 [https://github.com/Zoeyyao27/CoT-Igniting-Agent](https://github.com/Zoeyyao27/CoT-Igniting-Agent)\n- 使用思维链(CoT)强制大模型得出答案时制定中间步骤\n- 提出CoK（结构化的知识证据），这种方法的灵感来源于人类在回答复杂问题前，会先在大脑中构建思维导图或知识图谱作为推理依据的行为，CoK包括：\n\t- 证据三元组: 以“(主体, 关系, 客体)”形式组织的结构化知识\n\t- 对证据三元组进行解释的自然语言文本\n##### Internal Consistency and Self-Feedback in Large Language Models: A Survey\nhttps://arxiv.org/abs/2407.14507\n### FireAct: Toward Language Agent Fine-tuning\n- 2023 年 10 月 9 日\n- 没发表，感觉含金量一般\n- 开源 https://github.com/anchen1011/FireAct\n - 其核心思想是LLM+Fine-tuning：\n\t1. 强大的“教师模型”（如GPT-4），针对多种任务（如HotpotQA、StrategyQA等问答数据集），使用多种不同方法（如ReAct、思维链等）生成大量解决问题的“轨迹”（即详细的思考和行动步骤）。\n\t2. 收集成功的轨迹，形成一个高质量、多样化的数据集 。\n\t3. 使用这个数据集来微调一个更小的、开源的“学生模型”（如Llama2）\n### Large Language Models Cannot Self-Correct Reasoning Yet\n- 2024 年 3 月 14 日\n- ICLR 2024\n- 结论：大语言模型在没有外部反馈的情况下难以自我纠正其响应\n- 本文的自我纠正指的是没有外部反馈的情况下自我纠错\n### Self-Contrast: Better Reflection Through Inconsistent Solving Perspectives\n- 2024 年 6 月 6 日\n- ACL 2024\n- 反思和自我完善在外部反馈的情况下是不稳定的（过度自信/高度随机）\n\t- 15.1%的错误响应通过反思得到纠正\n\t- 过度自信（46.7%）\n\t- 反馈高度不一致（45.7%）\n- 使用Self-Contrast代替反思，Self-Contrast包含三个步骤：\n\t- 创建多元视角：要创建的视角数量以及每个视角的设计完全由 LLMs 决定\n\t- 对比视角间差异：每个视角给一个相应，过滤相高度似的响应\n\t\t- 基于语义相似性的 K-Medoids 聚类算法分成k个簇，每个簇只选一个中心点\n\t\t- k个中心点输入LLM， LLM 自主对比每对回复的差异，LLMs 需要明确回答以下问题：两个回复是否不同，差异在哪里，以及哪些因素导致了这些不一致的结果。这些问题引导 LLM 系统地探索差异背后的原因，识别潜在的错误和常被忽略的细节。\n\t- 消除差异：\n\t\t- 鼓励 LLM 总结一份详细的清单，清单包含多个专门的检查指令，例如验证与用户意图的一致性、识别 LLM 回复中的矛盾之处、检查计算错误等\n\t\t- 使用清单和已识别的差异来提示反思，最后达成共识\n##### MetaGPT: Meta Programming for Multi-Agent Collaborative Framework\n- 2024 年 11 月 1 日\n- 开源： [https://github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)\n- 学习现实中的编程流程，使用agent扮演一个个专业的人分工，包含提需求，系统设计，项目管理，代码开发，代码审查，代码QA等等\n### Preemptive Answer \"Attacks\" on Chain-of-Thought Reasoning\n- 2024 年 5 月 31 日\n- ACL'24\n- 引入了一种称为预先回答的新场景，其中 LLM 在参与推理之前就获得了答案。这种情况可能无意中发生，或由恶意用户通过提示注入攻击诱导。预先回答回显著损害模型性能\n- ![Pasted image 20250927001315](../../../../pic/Pasted%20image%2020250927001315.png)\n- 缓解方式\n\t- Problem restatement问题重述\n\t- Self-reflection自我反思\n\t- 有一定作用但无法完全消除“抢先回答”的负面影响\n##### Small LLMs Are Weak Tool Learners: A Multi-LLM Agent\n- 2024 年 2 月 16 日\n- 阿里巴巴\n- 开源 https://github.com/X-PLUG/Multi-LLM-Agent\n- α-UMi 是一个用于工具学习的多LLM协作智能体。它将单个LLM的能力分解为三个组件，即规划器（planner）、调用器（caller）和总结器（summarizer）。在智能体执行的每一步中，规划器根据系统的状态为当前步骤生成理由，并选择调用器或总结器来生成下游输出。调用器由理由指导，并负责调用特定的工具进行交互。总结器在规划器的指导下，根据执行轨迹制定最终的用户答案。\n### On the Planning Abilities of Large Language Models : A Critical Investigation\n- 2023 年 11 月 6 日\n- NeurIPS 2023\n- LLM的规划能力有限；\n- 启发式指导有价值：提供一个初步的，大概的想法\n- LLMs 的规划表现对动作和对象的命名非常敏感：当领域名称被混淆（例如，将“pickup”改为“attack”）时，其性能会灾难性下降。\n### SelfCheck: Using LLMs to Zero-Shot Check Their Own Step-by-Step Reasoning\n- 2023 年 10 月 5 日\n- ICLR 2024\n- 分多步回答问题，然后交给其他LLM辨别每一步是否正确，不同步骤可以分给不同的LLM",
+    "content": "##### Advancing Multi-Agent Systems Through Model Context Protocol: Architecture, Implementation, and Applications\n- 2025 年 4 月 26 日\n- 多智能体如何保存上下文，遗忘策略等\n- 连个实验都没有\n### Efficient and Scalable Estimation of Tool Representations in Vector Space\n- 2024-09-02\n- 开源 https://github.com/SqueezeAILab/Tool2Vec\n- LLM面临大量可用工具的情况下，如何高效、准确地检索出与用户查询最相关的工具\n- 传统使用工具的描述生成embedding，由于**工具描述**与**用户查询**存在明显差异，提出Tool2Vec，使用**用户的平均embedding**作为工具的embedding\n- MLC：将每个工具作为一个二分类任务，输入是用户的需求(一句话)，输出是**1**(需要使用这个工具)和**0**(不需要使用这个工具)\n- ToolRefiner查找工具之间的关系，同时进一步缩小选择工具的范围\n![相关论文-图01](../../../../pic/相关论文-图01.png)\n### Evaluation Report on MCP Servers\n- 2025-04-18\n- 开源 https://github.com/modelscope/MCPBench\n- 一个bench，评估三个问题\n\t- Question 1: Are MCP servers effective and efficient in practice?  \n\t\t- 消耗的token/用时是否有优势\n\t- Question 2: Does using MCP provide higher accuracy compared to function calls?  \n\t\t- MCP和非MCP方法对比\n\t- Question 3: How to enhance the performance?\n\t\t- 声明接口能够提升表现\n### MCPEval: Automatic MCP-based Deep Evaluation for AI Agent Models\n- 2025 年 7 月 17 日\n- 开源 https://github.com/SalesforceAIResearch/MCPEval\n- 有web界面，易于使用\n- 五个领域的数据查询Eval(医疗保健、房屋租赁（Airbnb）、体育信息、国家公园服务和金融数据分析)\n##### Model Context Protocol-based Internet of Experts For Wireless Environment-aware LLM Agents\n- 没什么创新，MCP+LLM Agents在Wireless Environment-aware领域的应用\n### ReAct: Synergizing Reasoning and Acting in Language Models\n- 2023 年 3 月 10 日\n- Google公司\n- 开源 https://github.com/ysymyth/ReAct\n- 大模型不仅仅需要推理(reasoning)能力，还需要与环境互动的能力(act)\n![相关论文-图02](../../../../pic/相关论文-图02.png)\n\n### Reflexion: Language Agents with Verbal Reinforcement Learning\n- 2023 年 10 月 10 日\n- NeurIPS 2023\n- 让agent进行反思(Reflexion)\n- 将以前自己思考的过程做一个Self-reflection(使用LLM，总结性质)，存储到long-term memory\n![相关论文-图03](../../../../pic/相关论文-图03.png)\n\n### Toolformer: Language Models Can Teach Themselves to Use Tools\n- 03 Nov 2023\n- Meta\n- [SFT](../../03_工程与框架/06_迁移学习/Fine%20Tuning/SFT.md)+Agent\n- 让LLM调用一个API call，然后自己判断这个API call对后面的数据生成有没有作用\n\t- API call有用例子: ![相关论文-图04](../../../../pic/相关论文-图04.png)\n\t- API call无用例子:![相关论文-图05](../../../../pic/相关论文-图05.png)\n### GAIA: a benchmark for General AI Assistants\n- November 23,2023\n- Meta,HuggingFace,AutoGPT\n- 开源 https://huggingface.co/gaia-benchmark\n- 测试AI agent能力的一个**benchmark**\n- 定义三个level\n\t- Level 1:\t<=5steps,<=1tool\n\t- Level 2:\t<=10steps,mutiple tool\n\t- Level 3:\tlong steps,any number tool\n### Cognitive Architectures for Language Agents\n- 2024 年 3 月 15 日\n- TMLR\n- 开源 https://github.com/ysymyth/awesome-language-agents\n- ![相关论文-图06](../../../../pic/相关论文-图06.png)\n- 提出 CoALA 框架，分为Memory，Action Space和Decision-Making\n### The Rise and Potential of Large Language Model Based Agents: A Survey\n- 2023 年 9 月 19 日\n- 开源 https://github.com/WooooDyy/LLM-Agent-Paper-List\n- 一个Survey，到2024/06\n### Measuring AI Ability to Complete Long Tasks\n- 2025 年 3 月 30 日\n- METR\n- 一种新的metric来衡量agent能力：提出50%-task-completion time horizon，人类通常完成 AI 模型能以 50%成功率完成的任务所需的时间\n- ![相关论文-图07](../../../../pic/相关论文-图07.png)\n### The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks\n- 2025 年 2 月 12 日\n- 如何解决reasoning-action dilemma：对于一个task，要将资源分配到reasoning还是action的问题\n- 目前的LLM都倾向于reasoning而非action\n![相关论文-图08](../../../../pic/相关论文-图08.png)\n- 三种Overthinking的表现：\n\t- Analysis Paralysis：简单问题复杂化\n\t- Rogue Actions：还没等到action返回就进行下一步\n\t- Premature Disengagement：错误理解task难度，还没开始就放弃了\n- 提出overthing score：使用claude3.5去评判其他模型是否出现上述3种Overthinking的表现\n### AgentRxiv: Towards Collaborative Autonomous Research\n- 23 Mar 2025\n- 开源 https://github.com/SamuelSchmidgall/AgentLaboratory 4.9k star\n- agent做科研，分成多个lab，每个lab由多个agent分工合作，lab做出paper后上传到arxiv，每个lab都能从arxiv中阅读其他lab的paper来优化自己的paper，最后选出性能最好的一篇paper![相关论文-图09](../../../../pic/相关论文-图09.png)\n### SELF-REFINE: Iterative Refinement with Self-Feedback\n- 2023 年 5 月 25 日\n- NeurIPS 2023\n- 开源 https://github.com/madaan/self-refine\n- 例子![相关论文-图11](../../../../pic/相关论文-图11.png)\n- Feedback和Refine轮流做，一轮得到一个yt+1![相关论文-图10](../../../../pic/相关论文-图10.png)\n### CRITIC: LARGE LANGUAGE MODELS CAN SELF-CORRECT WITH TOOL-INTERACTIVE CRITIQUING\n- 2024 年 2 月 21 日\n- 使用来自外部工具交互的反馈让LLMs持续自我改进\n- ![相关论文-图12](../../../../pic/相关论文-图12.png)\n### CHAIN-OF-VERIFICATION REDUCES HALLUCINATION IN LARGE LANGUAGE MODEL\n- 2023 年 9 月 25 日\n- Meta\n- 利用LLM进行自我验证，来缓解LLM的幻觉（hallucination）问题\n- 先生成一个查询，然后生成一系列验证问题让LLM回答，检查答案与原始响应之间是否存在不一致或错误，有不一致则订正\n- ![相关论文-图13](../../../../pic/相关论文-图13.png)\n##### Assisting in Writing Wikipedia-like Articles From Scratch with Large Language\n- 2024 年 4 月 8 日\n- NAACL 2024\n- 构建了一个基于大型语言模型（LLM）的写作系统STORM，旨在自动化地从零开始撰写类似维基百科的长篇、结构化的文章\n\t- **预写阶段**：系统需要创建一个大纲O，定义为多级节标题的列表。\n\t- **写作阶段**：系统使用主题t、参考资料R和大纲O来生成全长文章S。\n\n### WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models\n- 2024 年 12 月 19 日\n- NeurIPS 2024\n- 开源 https://github.com/zjunlp/EasyEdit\n- ![相关论文-图15](../../../../pic/相关论文-图15.png)\n- 将memory实时更新，同时不影响其他的memory\n- 分main memory(LLM 中的长期记忆)和side memory(main memory 复制出来的“可编辑副本”，用于更新)，推理时的路由通过得分确定是使用哪个memory\n### Reinforce LLM Reasoning through Multi-Agent Reflection\n- 2025 年 6 月 10 日\n- ICML2025\n##### When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs\n### Boosting Language Models Reasoning with Chain-of-Knowledge Prompting\n- 2024 年 6 月 3 日\n- ACL 2024\n- 两个大型语言模型（LLM）智能体像“学生”（Actor）和“老师”（Critic）一样相互协作、反思和修正，来增强模型解决复杂推理问题（尤其是数学题）的能力\n- MATH500涨点5%到63.2%\n- 提出DPSDP，思路源自PSDP：反过来规划，从终点倒推回起点来寻找最优策略\n\t- 建模为[马尔可夫过程](../../01_基础理论/01_数学基础/Markov%20Chains.md) (MDP)：“状态”就是当前的对话历史，“动作”就是演员或评论家生成的下一句话，而“奖励”则是在演员给出正确答案时获得 。\n### Igniting Language Intelligence: The Hitchhiker's Guide From Chain-of-Thought Reasoning to Language Agents\n- 2023 年 11 月 20 日\n- 开源 [https://github.com/Zoeyyao27/CoT-Igniting-Agent](https://github.com/Zoeyyao27/CoT-Igniting-Agent)\n- 使用思维链(CoT)强制大模型得出答案时制定中间步骤\n- 提出CoK（结构化的知识证据），这种方法的灵感来源于人类在回答复杂问题前，会先在大脑中构建思维导图或知识图谱作为推理依据的行为，CoK包括：\n\t- 证据三元组: 以“(主体, 关系, 客体)”形式组织的结构化知识\n\t- 对证据三元组进行解释的自然语言文本\n##### Internal Consistency and Self-Feedback in Large Language Models: A Survey\nhttps://arxiv.org/abs/2407.14507\n### FireAct: Toward Language Agent Fine-tuning\n- 2023 年 10 月 9 日\n- 没发表，感觉含金量一般\n- 开源 https://github.com/anchen1011/FireAct\n - 其核心思想是LLM+Fine-tuning：\n\t1. 强大的“教师模型”（如GPT-4），针对多种任务（如HotpotQA、StrategyQA等问答数据集），使用多种不同方法（如ReAct、思维链等）生成大量解决问题的“轨迹”（即详细的思考和行动步骤）。\n\t2. 收集成功的轨迹，形成一个高质量、多样化的数据集 。\n\t3. 使用这个数据集来微调一个更小的、开源的“学生模型”（如Llama2）\n### Large Language Models Cannot Self-Correct Reasoning Yet\n- 2024 年 3 月 14 日\n- ICLR 2024\n- 结论：大语言模型在没有外部反馈的情况下难以自我纠正其响应\n- 本文的自我纠正指的是没有外部反馈的情况下自我纠错\n### Self-Contrast: Better Reflection Through Inconsistent Solving Perspectives\n- 2024 年 6 月 6 日\n- ACL 2024\n- 反思和自我完善在外部反馈的情况下是不稳定的（过度自信/高度随机）\n\t- 15.1%的错误响应通过反思得到纠正\n\t- 过度自信（46.7%）\n\t- 反馈高度不一致（45.7%）\n- 使用Self-Contrast代替反思，Self-Contrast包含三个步骤：\n\t- 创建多元视角：要创建的视角数量以及每个视角的设计完全由 LLMs 决定\n\t- 对比视角间差异：每个视角给一个相应，过滤相高度似的响应\n\t\t- 基于语义相似性的 K-Medoids 聚类算法分成k个簇，每个簇只选一个中心点\n\t\t- k个中心点输入LLM， LLM 自主对比每对回复的差异，LLMs 需要明确回答以下问题：两个回复是否不同，差异在哪里，以及哪些因素导致了这些不一致的结果。这些问题引导 LLM 系统地探索差异背后的原因，识别潜在的错误和常被忽略的细节。\n\t- 消除差异：\n\t\t- 鼓励 LLM 总结一份详细的清单，清单包含多个专门的检查指令，例如验证与用户意图的一致性、识别 LLM 回复中的矛盾之处、检查计算错误等\n\t\t- 使用清单和已识别的差异来提示反思，最后达成共识\n##### MetaGPT: Meta Programming for Multi-Agent Collaborative Framework\n- 2024 年 11 月 1 日\n- 开源： [https://github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)\n- 学习现实中的编程流程，使用agent扮演一个个专业的人分工，包含提需求，系统设计，项目管理，代码开发，代码审查，代码QA等等\n### Preemptive Answer \"Attacks\" on Chain-of-Thought Reasoning\n- 2024 年 5 月 31 日\n- ACL'24\n- 引入了一种称为预先回答的新场景，其中 LLM 在参与推理之前就获得了答案。这种情况可能无意中发生，或由恶意用户通过提示注入攻击诱导。预先回答回显著损害模型性能\n- ![相关论文-图14](../../../../pic/相关论文-图14.png)\n- 缓解方式\n\t- Problem restatement问题重述\n\t- Self-reflection自我反思\n\t- 有一定作用但无法完全消除“抢先回答”的负面影响\n##### Small LLMs Are Weak Tool Learners: A Multi-LLM Agent\n- 2024 年 2 月 16 日\n- 阿里巴巴\n- 开源 https://github.com/X-PLUG/Multi-LLM-Agent\n- α-UMi 是一个用于工具学习的多LLM协作智能体。它将单个LLM的能力分解为三个组件，即规划器（planner）、调用器（caller）和总结器（summarizer）。在智能体执行的每一步中，规划器根据系统的状态为当前步骤生成理由，并选择调用器或总结器来生成下游输出。调用器由理由指导，并负责调用特定的工具进行交互。总结器在规划器的指导下，根据执行轨迹制定最终的用户答案。\n### On the Planning Abilities of Large Language Models : A Critical Investigation\n- 2023 年 11 月 6 日\n- NeurIPS 2023\n- LLM的规划能力有限；\n- 启发式指导有价值：提供一个初步的，大概的想法\n- LLMs 的规划表现对动作和对象的命名非常敏感：当领域名称被混淆（例如，将“pickup”改为“attack”）时，其性能会灾难性下降。\n### SelfCheck: Using LLMs to Zero-Shot Check Their Own Step-by-Step Reasoning\n- 2023 年 10 月 5 日\n- ICLR 2024\n- 分多步回答问题，然后交给其他LLM辨别每一步是否正确，不同步骤可以分给不同的LLM",
     "sourcePath": "计算机/人工智能/04_论文阅读/05_agent/相关论文.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/05_agent/%E7%9B%B8%E5%85%B3%E8%AE%BA%E6%96%87.md"
   },
@@ -2498,23 +2545,6 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/05_agent/%E7%BB%BC%E8%BF%B0.md"
   },
   {
-    "slug": "3ef6059753-agent",
-    "title": "agent组成",
-    "date": "",
-    "type": "Blog",
-    "summary": "大脑(brain) LLM充当agent大脑的角色，并与若干关键组件协作： 规划（planning） 子目标分解：agent将大任务拆分为更小的可管理的子目标，使得可以有效处理复杂任务。 反思与完善：agent对历史动作可以自我批评和自我反思，从错误中学习并在后续步骤里完善，从而改善最终结果的质量。 记忆（Memory） 短期记忆：上下文学习即是利用模型的短...",
-    "href": "/blog/3ef6059753-agent",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "05_agent"
-    ],
-    "content": "##### 大脑(brain)\nLLM充当agent大脑的角色，并与若干关键组件协作：\n##### 规划（planning）\n- 子目标分解：agent将大任务拆分为更小的可管理的子目标，使得可以有效处理复杂任务。\n- 反思与完善：agent对历史动作可以自我批评和自我反思，从错误中学习并在后续步骤里完善，从而改善最终结果的质量。\n##### 记忆（Memory）\n- 短期记忆：上下文学习即是利用模型的短期记忆学习\n- 长期记忆：为agent提供保留和召回长期信息的能力，通常利用外部向量存储和检索实现\n##### 工具使用（tool use）\n- 对模型权重丢失的信息，agent学习调用外部API获取额外信息，包括当前信息、代码执行能力、专有信息源的访问等等。",
-    "sourcePath": "计算机/人工智能/04_论文阅读/05_agent/agent组成.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/05_agent/agent%E7%BB%84%E6%88%90.md"
-  },
-  {
     "slug": "9597b27f19-chain-of-thought",
     "title": "Chain-of-Thought",
     "date": "",
@@ -2527,7 +2557,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "05_agent"
     ],
-    "content": "- Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\n- ![Pasted image 20250929223832](../../../../pic/Pasted%20image%2020250929223832.png)\n- 让模型在给出最终答案之前，先一步一步地展示它的思考过程",
+    "content": "- Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\n- ![Chain-of-Thought-图01](../../../../pic/Chain-of-Thought-图01.png)\n- 让模型在给出最终答案之前，先一步一步地展示它的思考过程",
     "sourcePath": "计算机/人工智能/04_论文阅读/05_agent/Chain-of-Thought.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/05_agent/Chain-of-Thought.md"
   },
@@ -2646,7 +2676,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "06_AI4Science"
     ],
-    "content": "![Pasted image 20250903015633](../../../../pic/Pasted%20image%2020250903015633.png)\n### 原理\n##### 任何高阶常微分方程都可以写成一组一阶常微分方程\n令x1=y，x2=y'，x3=y''等，这样，原来的高阶方程就变成了 n 个一阶方程：  \nx₁' = x₂  \nx₂' = x₃  \n...  \nxₙ' = f(xₙ, ..., x₁, t)\n所以模型只需要学习一组一阶常微分方程\n### symbolic regression (符号回归)\n#### Functional SR\n例：输入x=(1,2,3,4,5)，y=(2,4,6,8,10)，输出y=2x\n从 (x,g​(x)) 中推断函数 g​(x)\n#### dynamical SR\n例：想象一个质点在二维平面\n运动，只能采样运动轨迹$(x_1,x_2,t)$,\n然后推断出质点运动的速度$(x ̇_(1, ) x ̇_2)$\n其中 x​(t) 的观测可能存在噪声，而 t 也可能是不规则采样的。",
+    "content": "![ODEformer-图01](../../../../pic/ODEformer-图01.png)\n### 原理\n##### 任何高阶常微分方程都可以写成一组一阶常微分方程\n令x1=y，x2=y'，x3=y''等，这样，原来的高阶方程就变成了 n 个一阶方程：  \nx₁' = x₂  \nx₂' = x₃  \n...  \nxₙ' = f(xₙ, ..., x₁, t)\n所以模型只需要学习一组一阶常微分方程\n### symbolic regression (符号回归)\n#### Functional SR\n例：输入x=(1,2,3,4,5)，y=(2,4,6,8,10)，输出y=2x\n从 (x,g​(x)) 中推断函数 g​(x)\n#### dynamical SR\n例：想象一个质点在二维平面\n运动，只能采样运动轨迹$(x_1,x_2,t)$,\n然后推断出质点运动的速度$(x ̇_(1, ) x ̇_2)$\n其中 x​(t) 的观测可能存在噪声，而 t 也可能是不规则采样的。",
     "sourcePath": "计算机/人工智能/04_论文阅读/06_AI4Science/ODEformer.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/06_AI4Science/ODEformer.md"
   },
@@ -2663,26 +2693,9 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "06_AI4Science"
     ],
-    "content": "### From PINNs to PIKANs: Recent Advances in Physics-Informed Machine Learning\n![Pasted image 20250909230917](../../../../pic/Pasted%20image%2020250909230917.png)\n### When physics meets machine learning: a survey of physics-informed machine learning\n07 May 2025\n#### Numerical methods for Partial Differential Equations (PDEs)\n偏微分方程（PDEs）的数值方法：\nFinite Difference Method 有限差分法\n- 偏微分方程的解可以通过基函数的线性组合近似\n- 该方法在离散度的选择方面提供了极大的自由，在函数 _u_ 的一个梯度较大的区域中，也可以使用较小的单元，如下所示![Pasted image 20250909233304](../../../../pic/Pasted%20image%2020250909233304.png)\n- \n### Multi-Objective Loss Balancing for Physics-Informed Deep Learning\n2025 年 5 月 1 日 190引用",
+    "content": "### From PINNs to PIKANs: Recent Advances in Physics-Informed Machine Learning\n![pinn-survey-图01](../../../../pic/pinn-survey-图01.png)\n### When physics meets machine learning: a survey of physics-informed machine learning\n07 May 2025\n#### Numerical methods for Partial Differential Equations (PDEs)\n偏微分方程（PDEs）的数值方法：\nFinite Difference Method 有限差分法\n- 偏微分方程的解可以通过基函数的线性组合近似\n- 该方法在离散度的选择方面提供了极大的自由，在函数 _u_ 的一个梯度较大的区域中，也可以使用较小的单元，如下所示![pinn-survey-图02](../../../../pic/pinn-survey-图02.png)\n- \n### Multi-Objective Loss Balancing for Physics-Informed Deep Learning\n2025 年 5 月 1 日 190引用",
     "sourcePath": "计算机/人工智能/04_论文阅读/06_AI4Science/pinn-survey.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/06_AI4Science/pinn-survey.md"
-  },
-  {
-    "slug": "294a47d5d1-pinnacle",
-    "title": "PINNacle",
-    "date": "",
-    "type": "Blog",
-    "summary": "默认benchmark运行结果 Best model at step 9600: train loss: 3.45e 01 test loss: 3.36e 01 test metric: [] Epoch 10000: saving model to runs/experiment/0 4/10000.pt ... 'train' took 221.611...",
-    "href": "/blog/294a47d5d1-pinnacle",
-    "tags": [
-      "计算机",
-      "人工智能",
-      "04_论文阅读",
-      "06_AI4Science"
-    ],
-    "content": "### 默认benchmark运行结果\n![Pasted image 20250908232436](../../../../pic/Pasted%20image%2020250908232436.png)\nBest model at step 9600:\n  train loss: 3.45e-01\n  test loss: 3.36e-01\n  test metric: []\n\nEpoch 10000: saving model to runs/experiment/0-4/10000.pt ...\n\n'train' took 221.611588 s\n### 数据集位置\n- ref文件下",
-    "sourcePath": "计算机/人工智能/04_论文阅读/06_AI4Science/PINNacle.md",
-    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/06_AI4Science/PINNacle.md"
   },
   {
     "slug": "d86754c614-dinomaly",
@@ -2731,7 +2744,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "07_异常检测"
     ],
-    "content": "# 论文\nTowards Total Recall in Industrial Anomaly Detection\n# 定义\n$𝒳_N$表示所有正常的图像的集合，其中$y_x$都为0\nImageNet：一个大型图像数据集\nPatch Size：也称为补丁大小，是指在训练神经网络时，将输入图像划分为的小块尺寸。在计算机视觉任务中，图像通常被分割成多个小块，每个小块独立进行训练。这种做法不仅减少了计算量，还使得网络能够更好地捕捉图像的局部特征。\n下采样：缩小图像尺寸，通常使用步长为2的池化层\nEmbedding: 所谓嵌入，指的是将网络提取的不同特征组合到一块;\n推理流程：提取Patch特征，再Faiss搜索。Faiss是给定一个向量，在向量库中搜索最相似的向量的算法\n# 流程\n![Pasted image 20250217220026](../../../../pic/Pasted%20image%2020250217220026.png)上图的左侧（蓝色虚线框）显示的是学习，右侧（绿色虚线框）显示的是推理流程。\n\nPatchCore使用一个[CNN](../../模型架构/经典架构/卷积神经网络.md)模型从图像中获取特征向量\n\n优化\n- 牺牲0.33%的AUROC，换取28.3%的GPU内存峰值降低\n- 在每个分块位置上训练一个独立的模型，并且让分块之间存在重叠，从而实现特征空间到像素空间的映射。这种方法能够更好地捕捉空间信息，而重叠部分则通过EfficientAd的预测进行融合，从而提高异常检测的精度\n- 如果单个分块检测出异常，那么可以中断，认为整个图像是异常的\n- 低吞吐量和高延迟\n- ROC曲线以**真正类率（True Positive Rate, TPR**为纵轴，**假正类率（False Positive Rate, FPR**为横轴，通过调整阈值（比如概率0.5表示大于0.5为正例，小于为反例）得出曲线\n  \n  \n 为什么选择“距离最近邻最大的图像块”作为异常块？\n假设前提：内存库中所有样本均为正常样本的特征。\n异常检测逻辑：\n\t正常样本的特征在空间中会聚集形成密集区域（正常模式）。\n\t异常样本的特征会偏离这些聚集区域，距离正常样本越远，异常可能性越高。\n操作解释：\n\t对每个测试图像块，计算其与内存库中所有正常样本的最近邻距离。\n\t距离越大，说明该图像块越偏离正常模式，因此被视为最可能异常的块。",
+    "content": "# 论文\nTowards Total Recall in Industrial Anomaly Detection\n# 定义\n$𝒳_N$表示所有正常的图像的集合，其中$y_x$都为0\nImageNet：一个大型图像数据集\nPatch Size：也称为补丁大小，是指在训练神经网络时，将输入图像划分为的小块尺寸。在计算机视觉任务中，图像通常被分割成多个小块，每个小块独立进行训练。这种做法不仅减少了计算量，还使得网络能够更好地捕捉图像的局部特征。\n下采样：缩小图像尺寸，通常使用步长为2的池化层\nEmbedding: 所谓嵌入，指的是将网络提取的不同特征组合到一块;\n推理流程：提取Patch特征，再Faiss搜索。Faiss是给定一个向量，在向量库中搜索最相似的向量的算法\n# 流程\n![Patchcore-图01](../../../../pic/Patchcore-图01.png)上图的左侧（蓝色虚线框）显示的是学习，右侧（绿色虚线框）显示的是推理流程。\n\nPatchCore使用一个[CNN](../../02_模型架构/01_经典架构/卷积神经网络.md)模型从图像中获取特征向量\n\n优化\n- 牺牲0.33%的AUROC，换取28.3%的GPU内存峰值降低\n- 在每个分块位置上训练一个独立的模型，并且让分块之间存在重叠，从而实现特征空间到像素空间的映射。这种方法能够更好地捕捉空间信息，而重叠部分则通过EfficientAd的预测进行融合，从而提高异常检测的精度\n- 如果单个分块检测出异常，那么可以中断，认为整个图像是异常的\n- 低吞吐量和高延迟\n- ROC曲线以**真正类率（True Positive Rate, TPR**为纵轴，**假正类率（False Positive Rate, FPR**为横轴，通过调整阈值（比如概率0.5表示大于0.5为正例，小于为反例）得出曲线\n  \n  \n 为什么选择“距离最近邻最大的图像块”作为异常块？\n假设前提：内存库中所有样本均为正常样本的特征。\n异常检测逻辑：\n\t正常样本的特征在空间中会聚集形成密集区域（正常模式）。\n\t异常样本的特征会偏离这些聚集区域，距离正常样本越远，异常可能性越高。\n操作解释：\n\t对每个测试图像块，计算其与内存库中所有正常样本的最近邻距离。\n\t距离越大，说明该图像块越偏离正常模式，因此被视为最可能异常的块。",
     "sourcePath": "计算机/人工智能/04_论文阅读/07_异常检测/Patchcore.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/07_%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B/Patchcore.md"
   },
@@ -2833,7 +2846,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "10_语义分割"
     ],
-    "content": "##### 核心问题\n是解决传统全卷积网络（FCN）在图像语义分割任务中的局限性，特别是其编码器通过逐步降低空间分辨率来提取特征，导致感受野有限，难以有效捕捉全局长距离依赖关系\n\n##### 解决方法\n多头注意力代替原来的 FCN \n\n##### 背景知识\n什么是FCN全卷积网络？\n- CNN的一种改进方法，FCN移除了CNN最后的全连接层（传统的分类网络，在提取完特征后，最后会接上全连接层，输出一个一维向量来表示“这是猫还是狗”，但全连接层会破坏图像的空间结构信息），使得网络能够输出带有空间维度的预测图，从而实现像素级的分类\n\n##### 架构图\n![Pasted image 20260307002725](../../../../../pic/Pasted%20image%2020260307002725.png)\n观察架构图分：a，b，c\na是编码器，使用ViT架构，分成多个patch\nb是上采样（使用卷积+双线性插值），把编码之后的向量还原成一个二维的向量（图像的表示方法）\nc均匀地从第 6、12、18、24 层同时把特征序列抽出来，浅层的特征细节好，深层的特征全局信息好\n\n\n##### 缺陷\n- 这种模型的最后一层网络结构是“焊死”的，它的输出通道数必须精确等于它所训练的数据集的类别总数（比如在 Cityscapes 上就是 19）",
+    "content": "##### 核心问题\n是解决传统全卷积网络（FCN）在图像语义分割任务中的局限性，特别是其编码器通过逐步降低空间分辨率来提取特征，导致感受野有限，难以有效捕捉全局长距离依赖关系\n\n##### 解决方法\n多头注意力代替原来的 FCN \n\n##### 背景知识\n什么是FCN全卷积网络？\n- CNN的一种改进方法，FCN移除了CNN最后的全连接层（传统的分类网络，在提取完特征后，最后会接上全连接层，输出一个一维向量来表示“这是猫还是狗”，但全连接层会破坏图像的空间结构信息），使得网络能够输出带有空间维度的预测图，从而实现像素级的分类\n\n##### 架构图\n![Rethinking-Semantic-Segmentation-from-a-Sequence-图01](../../../../../pic/Rethinking-Semantic-Segmentation-from-a-Sequence-图01.png)\n观察架构图分：a，b，c\na是编码器，使用ViT架构，分成多个patch\nb是上采样（使用卷积+双线性插值），把编码之后的向量还原成一个二维的向量（图像的表示方法）\nc均匀地从第 6、12、18、24 层同时把特征序列抽出来，浅层的特征细节好，深层的特征全局信息好\n\n\n##### 缺陷\n- 这种模型的最后一层网络结构是“焊死”的，它的输出通道数必须精确等于它所训练的数据集的类别总数（比如在 Cityscapes 上就是 19）",
     "sourcePath": "计算机/人工智能/04_论文阅读/10_语义分割/经典论文/Rethinking Semantic Segmentation from a Sequence-to-Sequence Perspective with Transformers.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/10_%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2/%E7%BB%8F%E5%85%B8%E8%AE%BA%E6%96%87/Rethinking%20Semantic%20Segmentation%20from%20a%20Sequence-to-Sequence%20Perspective%20with%20Transformers.md"
   },
@@ -2867,7 +2880,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "11_VideoRAG"
     ],
-    "content": "### Motion Retrieval-Augmented Image-to-Video Generation\n![Pasted image 20260415011248](../../../../pic/Pasted%20image%2020260415011248.png)\n\n### 核心工作\n将RAG思想用于 Image-to-Video 任务。论文提出 MotionRAG：先根据文本从视频库中检索出具有相似运动模式的参考视频，再把这些视频中的高层运动信息迁移到目标图像上，最后注入到现有 I2V 扩散模型中，提升生成视频的运动真实性与物理合理性。\n### 方法\n##### 1. 基于文本的视频检索 (Text-based Video Retrieval)\n模型首先不直接“凭空想象”运动，而是先去数据库里找“运动参考例子”。\n- 建库：作者为每个视频准备对应 caption，并用文本编码模型把 caption 编码成向量，作为检索索引，存入向量库中。论文实现里用的是 GTE 系列文本嵌入模型，因此它本质上是“文本检索视频”，不是直接做视频特征检索。\n- 检索：推理时，输入 prompt 先编码成文本向量，再和数据库中所有视频 caption 向量做余弦相似度，取 Top-K 个最相关视频作为参考。作者默认用 top-9。\n##### 2. 上下文感知的运动适配 (CAMA: Context-Aware Motion Adaptation)\n分三步：\n- 运动特征提取：\n  作者用预训练 VideoMAE 编码参考视频，提取表示运动的特征。与光流这类低层像素运动不同，这些特征更偏向“语义层面的动作模式”。随后再通过一个可学习的 resampler，把原本密集的时空特征压缩成固定数量的 motion tokens，作为每个参考视频的运动表示。\n- 外观特征提取：\n  为了知道“这些运动该迁移到谁身上”，作者还用 DINOv2 提取目标图像以及每个参考视频首帧的 appearance features。同样通过 resampler 压缩成与 motion tokens 数量、维度一致的 image tokens。这样，模型就同时拿到了“这个视频是怎么动的”和“这个主体长什么样”。\n- 运动适配 / in-context learning：\n  这是整篇论文最核心的设计。作者没有直接把检索到的运动特征平均一下，而是构造了一个因果 Transformer，把多个“参考视频首帧外观 + 对应运动特征”按顺序喂进去，让模型像 in-context learning 一样，从这些例子里学会“某种外观通常该匹配什么样的运动”，最后再为目标图像预测一个适配后的目标运动表示。  \n  一个很有意思的细节是：作者把检索结果按“从低相关到高相关”的逆序排列，让模型先看不太相关的例子，再逐渐过渡到更相关的例子，最后处理目标图像。这样相当于让模型逐步建立 motion-appearance 对应关系，再对目标做推断。\n##### 3. 运动引导的视频生成 (Motion-Guided Video Generation)\n有了适配后的目标运动特征，接下来就是把它真正注入到视频扩散模型中。\n- 论文把生成阶段建立在现有预训练 I2V 模型上，比如 SVD、DynamiCrafter、CogVideoX。原来的条件通常只有输入图像和文本，现在扩展为“图像 + 文本 + 运动特征”。\n- 为了不破坏原模型，作者采用类似 IP-Adapter 的思路，设计了一个 Motion-Adapter。具体做法是在 UNet 或 DiT 主干中的注意力层后，额外插入基于 motion features 的 cross-attention，让当前隐特征去关注预测出的运动 tokens。这样生成器在时间建模时，就能被外部真实视频中的运动先验所引导。\n- 训练时，基础生成模型参数冻结，只训练 Motion-Adapter 和相关适配模块，因此它是对现有 I2V 模型的轻量增强，而不是重新训练整套视频生成系统。\n##### 4. 两阶段训练策略\n为了让整个系统稳定工作，作者采用两阶段训练。\n- 第一阶段：训练 Motion-Adapter 和 motion resampler，让生成模型先学会“如果给我正确的 motion features，我就能把它们转成视频动态”。这一阶段直接使用真实视频提取到的运动特征作为条件。\n- 第二阶段：冻结 motion resampler，训练 Motion Context Transformer 和 image resampler。目标是让 Transformer 学会根据一组检索上下文，预测出目标图像应对应的 motion representation，并用 L2 loss 去拟合真实目标视频的 motion features。\n### 方法直觉\n可以把 MotionRAG 理解成：\n- 普通 I2V：给一张图和一句话，让模型自己脑补怎么动。\n- MotionRAG：先去真实世界视频库里找“类似动作范例”，再提炼这些范例中的高层运动规律，适配到当前主体外观上，最后把这种运动先验喂给扩散模型。\n所以它解决的问题不是“怎么生成更清晰的视频”，而是更聚焦于：\n- 动作是否更自然\n- 物理运动是否更合理\n- 主体是否不再静止或乱动\n- 能不能跨外观迁移运动模式\n这也是论文里“astronaut riding a horse on the moon”这个例子的核心：虽然宇航员和骑马视频长得不一样，但“骑马的运动模式”是可迁移的。\n\nMotionRAG 的本质不是“给视频生成模型加知识库”，而是“给视频生成模型加一个可检索、可迁移的运动先验库”。  \n它的核心贡献在于把“运动迁移”做成了一个 in-context learning 问题：从多个参考视频中学习 motion-appearance 对应关系，再把合适的运动注入目标图像生成过程，从而让 I2V 生成的视频动得更自然、更像真的。",
+    "content": "### Motion Retrieval-Augmented Image-to-Video Generation\n![MotionRAG-图01](../../../../pic/MotionRAG-图01.png)\n\n### 核心工作\n将RAG思想用于 Image-to-Video 任务。论文提出 MotionRAG：先根据文本从视频库中检索出具有相似运动模式的参考视频，再把这些视频中的高层运动信息迁移到目标图像上，最后注入到现有 I2V 扩散模型中，提升生成视频的运动真实性与物理合理性。\n### 方法\n##### 1. 基于文本的视频检索 (Text-based Video Retrieval)\n模型首先不直接“凭空想象”运动，而是先去数据库里找“运动参考例子”。\n- 建库：作者为每个视频准备对应 caption，并用文本编码模型把 caption 编码成向量，作为检索索引，存入向量库中。论文实现里用的是 GTE 系列文本嵌入模型，因此它本质上是“文本检索视频”，不是直接做视频特征检索。\n- 检索：推理时，输入 prompt 先编码成文本向量，再和数据库中所有视频 caption 向量做余弦相似度，取 Top-K 个最相关视频作为参考。作者默认用 top-9。\n##### 2. 上下文感知的运动适配 (CAMA: Context-Aware Motion Adaptation)\n分三步：\n- 运动特征提取：\n  作者用预训练 VideoMAE 编码参考视频，提取表示运动的特征。与光流这类低层像素运动不同，这些特征更偏向“语义层面的动作模式”。随后再通过一个可学习的 resampler，把原本密集的时空特征压缩成固定数量的 motion tokens，作为每个参考视频的运动表示。\n- 外观特征提取：\n  为了知道“这些运动该迁移到谁身上”，作者还用 DINOv2 提取目标图像以及每个参考视频首帧的 appearance features。同样通过 resampler 压缩成与 motion tokens 数量、维度一致的 image tokens。这样，模型就同时拿到了“这个视频是怎么动的”和“这个主体长什么样”。\n- 运动适配 / in-context learning：\n  这是整篇论文最核心的设计。作者没有直接把检索到的运动特征平均一下，而是构造了一个因果 Transformer，把多个“参考视频首帧外观 + 对应运动特征”按顺序喂进去，让模型像 in-context learning 一样，从这些例子里学会“某种外观通常该匹配什么样的运动”，最后再为目标图像预测一个适配后的目标运动表示。  \n  一个很有意思的细节是：作者把检索结果按“从低相关到高相关”的逆序排列，让模型先看不太相关的例子，再逐渐过渡到更相关的例子，最后处理目标图像。这样相当于让模型逐步建立 motion-appearance 对应关系，再对目标做推断。\n##### 3. 运动引导的视频生成 (Motion-Guided Video Generation)\n有了适配后的目标运动特征，接下来就是把它真正注入到视频扩散模型中。\n- 论文把生成阶段建立在现有预训练 I2V 模型上，比如 SVD、DynamiCrafter、CogVideoX。原来的条件通常只有输入图像和文本，现在扩展为“图像 + 文本 + 运动特征”。\n- 为了不破坏原模型，作者采用类似 IP-Adapter 的思路，设计了一个 Motion-Adapter。具体做法是在 UNet 或 DiT 主干中的注意力层后，额外插入基于 motion features 的 cross-attention，让当前隐特征去关注预测出的运动 tokens。这样生成器在时间建模时，就能被外部真实视频中的运动先验所引导。\n- 训练时，基础生成模型参数冻结，只训练 Motion-Adapter 和相关适配模块，因此它是对现有 I2V 模型的轻量增强，而不是重新训练整套视频生成系统。\n##### 4. 两阶段训练策略\n为了让整个系统稳定工作，作者采用两阶段训练。\n- 第一阶段：训练 Motion-Adapter 和 motion resampler，让生成模型先学会“如果给我正确的 motion features，我就能把它们转成视频动态”。这一阶段直接使用真实视频提取到的运动特征作为条件。\n- 第二阶段：冻结 motion resampler，训练 Motion Context Transformer 和 image resampler。目标是让 Transformer 学会根据一组检索上下文，预测出目标图像应对应的 motion representation，并用 L2 loss 去拟合真实目标视频的 motion features。\n### 方法直觉\n可以把 MotionRAG 理解成：\n- 普通 I2V：给一张图和一句话，让模型自己脑补怎么动。\n- MotionRAG：先去真实世界视频库里找“类似动作范例”，再提炼这些范例中的高层运动规律，适配到当前主体外观上，最后把这种运动先验喂给扩散模型。\n所以它解决的问题不是“怎么生成更清晰的视频”，而是更聚焦于：\n- 动作是否更自然\n- 物理运动是否更合理\n- 主体是否不再静止或乱动\n- 能不能跨外观迁移运动模式\n这也是论文里“astronaut riding a horse on the moon”这个例子的核心：虽然宇航员和骑马视频长得不一样，但“骑马的运动模式”是可迁移的。\n\nMotionRAG 的本质不是“给视频生成模型加知识库”，而是“给视频生成模型加一个可检索、可迁移的运动先验库”。  \n它的核心贡献在于把“运动迁移”做成了一个 in-context learning 问题：从多个参考视频中学习 motion-appearance 对应关系，再把合适的运动注入目标图像生成过程，从而让 I2V 生成的视频动得更自然、更像真的。",
     "sourcePath": "计算机/人工智能/04_论文阅读/11_VideoRAG/MotionRAG.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/11_VideoRAG/MotionRAG.md"
   },
@@ -2884,7 +2897,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "11_VideoRAG"
     ],
-    "content": "### 核心工作\n将RAG技术运用到T2V任务中[https://github.com/helia95/ragme]\n![Pasted image 20260414233850](../../../../pic/Pasted%20image%2020260414233850.png)\n\n### 方法\n##### 1. 跨模态视频检索 (Retrieval Mechanism)\n模型需要一个高效的方法，用文字 Prompt 找出对应的参考视频。\n- **建库：** 离线阶段，作者使用 CLIP 的视觉编码器提取数据库（如 WebVid10M）中视频每一帧的特征，并在时间维度上求平均，得到一个定长的视频级向量，存入 FAISS 向量数据库中 。\n- **检索：** 推理阶段，用户输入文本 Prompt，经过 CLIP 文本编码器后，利用多模态对齐的特性，直接在 FAISS 中检索出余弦相似度最高的 Top-K（推荐 K=5）个真实视频 。\n##### 2. 检索特征的条件注入 (RagCA - Retrieval Augmented Conditioning)\n拿到 K 个参考视频后，需要把它们的“动作特征”喂给底层的生成模型（如 ZeroScope）。\n- 时间特征增强： 因为 CLIP 原本提取的是单帧特征（在时间上互相独立，缺乏先后感知），所以作者引入了一个新的 Transformer 时间增强模块。具体做法是：将检索视频截取的 12 帧 CLIP 序列结合位置编码（Positional Encoding，用于赋予时间顺序信息），并在序列头部拼接一个可学习的 `[CLS]` 标签打包处理。在经过 Transformer 的多层自注意力交互后，`[CLS]` 标签聚合了整段序列的全局时间动态和高层语义，被单独提取出来作为代表该视频的动作条件信号。\n- 跨注意力融合： 在原有的 3D-UNet 架构中，作者在每一个“时间注意力层（Temporal Attention block）”后面，插入了额外的多头跨注意力层（Multi-head Cross-Attention）。通过这种方式，基础模型在时间维度上生成特征时，会参考由 `[CLS]` 浓缩而成的检索动态特征。在训练时，主干网络全部冻结，只微调这部分新加的模块。\n##### 3. 基于检索的初始噪声设定 (RagInit - RAG Noise Initialization)\n- 标准的扩散模型是从纯高斯噪声 $z_{T}\\sim\\mathcal{N}(0,1)$ 开始去噪的 。\n- RAGME 提出，直接用 VAE 编码器把检索到的真实视频转成潜变量（latents），求平均后加入对应 timestep $T$ 的噪声，以此作为扩散去噪过程的初始起点 。\n- 这样做等于在起跑线上就给了模型一个非常好的“动作骨架”暗示，大幅提升了动作的一致性，同时由于这属于前向加噪，比现有的多次迭代优化的 baseline（如 FreeInit）速度快得多",
+    "content": "### 核心工作\n将RAG技术运用到T2V任务中[https://github.com/helia95/ragme]\n![RAGME-图01](../../../../pic/RAGME-图01.png)\n\n### 方法\n##### 1. 跨模态视频检索 (Retrieval Mechanism)\n模型需要一个高效的方法，用文字 Prompt 找出对应的参考视频。\n- **建库：** 离线阶段，作者使用 CLIP 的视觉编码器提取数据库（如 WebVid10M）中视频每一帧的特征，并在时间维度上求平均，得到一个定长的视频级向量，存入 FAISS 向量数据库中 。\n- **检索：** 推理阶段，用户输入文本 Prompt，经过 CLIP 文本编码器后，利用多模态对齐的特性，直接在 FAISS 中检索出余弦相似度最高的 Top-K（推荐 K=5）个真实视频 。\n##### 2. 检索特征的条件注入 (RagCA - Retrieval Augmented Conditioning)\n拿到 K 个参考视频后，需要把它们的“动作特征”喂给底层的生成模型（如 ZeroScope）。\n- 时间特征增强： 因为 CLIP 原本提取的是单帧特征（在时间上互相独立，缺乏先后感知），所以作者引入了一个新的 Transformer 时间增强模块。具体做法是：将检索视频截取的 12 帧 CLIP 序列结合位置编码（Positional Encoding，用于赋予时间顺序信息），并在序列头部拼接一个可学习的 `[CLS]` 标签打包处理。在经过 Transformer 的多层自注意力交互后，`[CLS]` 标签聚合了整段序列的全局时间动态和高层语义，被单独提取出来作为代表该视频的动作条件信号。\n- 跨注意力融合： 在原有的 3D-UNet 架构中，作者在每一个“时间注意力层（Temporal Attention block）”后面，插入了额外的多头跨注意力层（Multi-head Cross-Attention）。通过这种方式，基础模型在时间维度上生成特征时，会参考由 `[CLS]` 浓缩而成的检索动态特征。在训练时，主干网络全部冻结，只微调这部分新加的模块。\n##### 3. 基于检索的初始噪声设定 (RagInit - RAG Noise Initialization)\n- 标准的扩散模型是从纯高斯噪声 $z_{T}\\sim\\mathcal{N}(0,1)$ 开始去噪的 。\n- RAGME 提出，直接用 VAE 编码器把检索到的真实视频转成潜变量（latents），求平均后加入对应 timestep $T$ 的噪声，以此作为扩散去噪过程的初始起点 。\n- 这样做等于在起跑线上就给了模型一个非常好的“动作骨架”暗示，大幅提升了动作的一致性，同时由于这属于前向加噪，比现有的多次迭代优化的 baseline（如 FreeInit）速度快得多",
     "sourcePath": "计算机/人工智能/04_论文阅读/11_VideoRAG/RAGME.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/11_VideoRAG/RAGME.md"
   },
@@ -3020,9 +3033,25 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "04_论文阅读",
       "12_MRAG"
     ],
-    "content": "### 开源\nhttps://github.com/Aeryn666/RegionRAG\n### 架构图\n![](../../../../pic/Pasted%20image%2020260519030251.png)",
+    "content": "### 开源\nhttps://github.com/Aeryn666/RegionRAG\n### 架构图\n![RegionRAG-图01](../../../../pic/RegionRAG-图01.png)",
     "sourcePath": "计算机/人工智能/04_论文阅读/12_MRAG/RegionRAG.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/12_MRAG/RegionRAG.md"
+  },
+  {
+    "slug": "6dc28b48c3-readme",
+    "title": "论文阅读",
+    "date": "",
+    "type": "Blog",
+    "summary": "论文阅读 按研究方向归档论文笔记。论文笔记不强制统一正文格式，但新笔记建议至少包含：问题、方法、实验、局限和自己的结论。 主要方向 文生图与视觉生成： 02_文生图/ 大语言模型： 03_大语言模型/ RAG： 04_RAG/ Agent： 05_agent/ AI4Science： 06_AI4Science/ 异常检测： 07_异常检测/ 联邦学习： 0...",
+    "href": "/blog/6dc28b48c3-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "04_论文阅读"
+    ],
+    "content": "# 论文阅读\n\n按研究方向归档论文笔记。论文笔记不强制统一正文格式，但新笔记建议至少包含：问题、方法、实验、局限和自己的结论。\n\n## 主要方向\n\n- 文生图与视觉生成：`02_文生图/`\n- 大语言模型：`03_大语言模型/`\n- RAG：`04_RAG/`\n- Agent：`05_agent/`\n- AI4Science：`06_AI4Science/`\n- 异常检测：`07_异常检测/`\n- 联邦学习：`08_联邦学习/`\n- 强化学习：`09_强化学习/`\n- 语义分割：`10_语义分割/`\n- VideoRAG：`11_VideoRAG/`\n- MRAG：`12_MRAG/`\n\n## 相关入口\n\n- 项目实战：把论文方法转成自己的实验或选题。\n- 待整理清单：记录需要补证据、补推导和统一命名的条目。\n- 期刊与会议资料：期刊含金量、CCF 评级。\n\n## 命名约定\n\n- 文件名优先使用论文标题或稳定简称。\n- 同一论文只保留一个主笔记；不同任务或不同版本应在正文中说明关系。\n- `VideoRAG`、`MRAG` 等研究方向保留独立目录，不与一般 RAG 笔记混放。",
+    "sourcePath": "计算机/人工智能/04_论文阅读/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/04_%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/README.md"
   },
   {
     "slug": "16877becc3-mempalace",
@@ -3041,6 +3070,22 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/05_%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/MemPalace.md"
   },
   {
+    "slug": "212d0708bf-readme",
+    "title": "开源项目",
+    "date": "",
+    "type": "Blog",
+    "summary": "开源项目 记录值得复现、阅读或作为实验基线的开源项目。 MemPalaceMemPalace：记忆系统相关项目。 新增项目建议补充：项目地址、解决的问题、运行方式、关键模块、可复用点和当前状态。",
+    "href": "/blog/212d0708bf-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "05_开源项目"
+    ],
+    "content": "# 开源项目\n\n记录值得复现、阅读或作为实验基线的开源项目。\n\n- MemPalace：记忆系统相关项目。\n\n新增项目建议补充：项目地址、解决的问题、运行方式、关键模块、可复用点和当前状态。",
+    "sourcePath": "计算机/人工智能/05_开源项目/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/05_%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/README.md"
+  },
+  {
     "slug": "93c3a44d60-guidance-a-cheat-code-for-diffusion-models",
     "title": "Guidance a cheat code for diffusion models",
     "date": "",
@@ -3053,9 +3098,25 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "06_技术博客",
       "diffusion"
     ],
-    "content": "## Classifier Guidance 和 Classifier-Free Guidance 的区别\n### 最简理解：\nClassifier Guidance 是用外部分类器告诉 diffusion 往哪个类别走；Classifier-Free Guidance 是让 diffusion 自己同时学会有条件和无条件预测，然后用二者差值当作条件引导方向。\n### 1. 传统 Classifier Guidance\n传统的 **Classifier Guidance** 需要两个模型：\n1. 一个无条件 diffusion model；\n2. 一个额外训练的 classifier 分类器。\n无条件 diffusion model 负责建模图像分布 $p(x)$，也就是“如何生成自然图像”。\nclassifier 负责建模条件概率 $p(y\\mid x)$，也就是“给定图像 $x$，它属于类别 $y$ 的概率是多少”。\n根据贝叶斯公式：\n\n$$  \np(x\\mid y)=\\frac{p(y\\mid x)p(x)}{p(y)}  \n$$\n\n两边取 $\\log$：\n\n$$  \n\\log p(x\\mid y)=\\log p(x)+\\log p(y\\mid x)-\\log p(y)  \n$$\n\n由于 $p(y)$ 和 $x$ 无关，所以对 $x$ 求梯度时：\n\n$$  \n\\nabla_x \\log p(y)=0  \n$$\n\n因此得到：\n$$  \n\\nabla_x \\log p(x\\mid y)\n=\n\\nabla_x \\log p(x)  \n+  \n\\nabla_x \\log p(y\\mid x)  \n$$\n\n在实际 guidance 中，会把条件项乘上一个 guidance scale $\\gamma$：\n\n$$  \n\\nabla_x \\log p_\\gamma(x\\mid y)\n=\n\\nabla_x \\log p(x)  \n+  \n\\gamma \\nabla_x \\log p(y\\mid x)  \n$$\n\n这里需要注意：这个式子不是 logits，而是 **guided score**，也就是指导采样时 $x$ 应该往哪个方向移动的梯度。\n\n其中：\n\n- $\\nabla_x \\log p(x)$：无条件 diffusion model 提供的方向，让样本变得更像真实图像；\n- $\\nabla_x \\log p(y\\mid x)$：classifier 提供的方向，让样本更像目标类别 $y$；\n- $\\gamma$：guidance scale，用来放大条件引导强度。\n    \n更准确地说，在 diffusion 采样过程中，$x$ 通常是某个时间步的带噪样本 $x_t$，所以公式也可以写成：\n\n$$  \n\\nabla_{x_t} \\log p_\\gamma(x_t\\mid y)\n\n\\nabla_{x_t} \\log p(x_t)  \n+  \n\\gamma \\nabla_{x_t} \\log p(y\\mid x_t)  \n$$\n\n直观理解：\n\n$$  \n\\text{生成符合条件的图像}\n=\n\\text{生成自然图像}  \n+  \n\\gamma \\times \\text{让图像更像类别 } y  \n$$\n\n当 $\\gamma$ 越大时，生成结果越倾向于符合类别 $y$，但如果 $\\gamma$ 太大，也可能导致图像失真或不自然。\n\n---\n\n### 2. Classifier-Free Guidance\n\n**Classifier-Free Guidance，CFG** 不需要额外训练一个 classifier。\n它的做法是：训练一个 conditional diffusion model，让同一个 diffusion model 同时学会两种模式：\n1. 有条件生成：输入条件 $y$，学习 $p(x\\mid y)$；\n2. 无条件生成：不输入条件，学习 $p(x)$。\n训练时，模型大多数时候会看到正常条件 $y$，例如类别标签或文本 prompt；但在一部分训练步骤中，比如 10% 到 20%，条件 $y$ 会被随机移除，替换成空条件 $\\emptyset$。\n因此，同一个模型既能在有条件时运行：\n$$  \ns_\\text{cond}(x_t,t,y) \\approx \\nabla_{x_t}\\log p(x_t\\mid y)  \n$$\n也能在无条件时运行：\n$$  \ns_\\text{uncond}(x_t,t) \\approx \\nabla_{x_t}\\log p(x_t)  \n$$\n其中 $s$ 表示 score，也就是对数概率对 $x_t$ 的梯度方向。\nCFG 的核心公式是：\n$$  \ns_\\text{guided}\n=\ns_\\text{uncond}  \n+  \n\\gamma\\left(s_\\text{cond}-s_\\text{uncond}\\right)  \n$$\n\n展开后得到：\n$$  \ns_\\text{guided}\n=\n(1-\\gamma)s_\\text{uncond}  \n+  \n\\gamma s_\\text{cond}  \n$$\n\n如果写成概率梯度形式，就是：\n$$  \n\\nabla_x \\log p_\\gamma(x\\mid y)\n=\n(1-\\gamma)\\nabla_x \\log p(x)  \n+  \n\\gamma \\nabla_x \\log p(x\\mid y)  \n$$\n\n其中：\n- 当 $\\gamma=0$ 时，只使用无条件模型，相当于从 $p(x)$ 采样；\n- 当 $\\gamma=1$ 时，只使用标准条件模型，相当于从 $p(x\\mid y)$ 采样；\n- 当 $\\gamma>1$ 时，模型会把条件方向进一步放大，这就是 CFG 的主要效果来源。\n\nCFG 中最关键的部分是：\n$$  \ns_\\text{cond}-s_\\text{uncond}  \n$$\n\n这个差值可以理解为“条件 $y$ 带来的额外方向”。\n也就是说：\n\n$$  \n\\text{条件引导方向}\n=\n\\text{有条件预测}\n-\n\\text{无条件预测}  \n$$\n\n所以 CFG 可以写成：\n\n$$  \ns_\\text{guided}\n=\n\\text{自然图像方向}  \n+  \n\\gamma \\times \\text{条件引导方向}  \n$$\n\n这就是为什么它叫 **Classifier-Free Guidance**：它不需要额外的 classifier，而是用同一个 diffusion model 的有条件预测和无条件预测之间的差值，来构造类似 classifier guidance 的条件引导方向。\n\n![](../../../../pic/Pasted%20image%2020260613040346.png)",
+    "content": "## Classifier Guidance 和 Classifier-Free Guidance 的区别\n### 最简理解：\nClassifier Guidance 是用外部分类器告诉 diffusion 往哪个类别走；Classifier-Free Guidance 是让 diffusion 自己同时学会有条件和无条件预测，然后用二者差值当作条件引导方向。\n### 1. 传统 Classifier Guidance\n传统的 **Classifier Guidance** 需要两个模型：\n1. 一个无条件 diffusion model；\n2. 一个额外训练的 classifier 分类器。\n无条件 diffusion model 负责建模图像分布 $p(x)$，也就是“如何生成自然图像”。\nclassifier 负责建模条件概率 $p(y\\mid x)$，也就是“给定图像 $x$，它属于类别 $y$ 的概率是多少”。\n根据贝叶斯公式：\n\n$$  \np(x\\mid y)=\\frac{p(y\\mid x)p(x)}{p(y)}  \n$$\n\n两边取 $\\log$：\n\n$$  \n\\log p(x\\mid y)=\\log p(x)+\\log p(y\\mid x)-\\log p(y)  \n$$\n\n由于 $p(y)$ 和 $x$ 无关，所以对 $x$ 求梯度时：\n\n$$  \n\\nabla_x \\log p(y)=0  \n$$\n\n因此得到：\n$$  \n\\nabla_x \\log p(x\\mid y)\n=\n\\nabla_x \\log p(x)  \n+  \n\\nabla_x \\log p(y\\mid x)  \n$$\n\n在实际 guidance 中，会把条件项乘上一个 guidance scale $\\gamma$：\n\n$$  \n\\nabla_x \\log p_\\gamma(x\\mid y)\n=\n\\nabla_x \\log p(x)  \n+  \n\\gamma \\nabla_x \\log p(y\\mid x)  \n$$\n\n这里需要注意：这个式子不是 logits，而是 **guided score**，也就是指导采样时 $x$ 应该往哪个方向移动的梯度。\n\n其中：\n\n- $\\nabla_x \\log p(x)$：无条件 diffusion model 提供的方向，让样本变得更像真实图像；\n- $\\nabla_x \\log p(y\\mid x)$：classifier 提供的方向，让样本更像目标类别 $y$；\n- $\\gamma$：guidance scale，用来放大条件引导强度。\n    \n更准确地说，在 diffusion 采样过程中，$x$ 通常是某个时间步的带噪样本 $x_t$，所以公式也可以写成：\n\n$$  \n\\nabla_{x_t} \\log p_\\gamma(x_t\\mid y)\n\n\\nabla_{x_t} \\log p(x_t)  \n+  \n\\gamma \\nabla_{x_t} \\log p(y\\mid x_t)  \n$$\n\n直观理解：\n\n$$  \n\\text{生成符合条件的图像}\n=\n\\text{生成自然图像}  \n+  \n\\gamma \\times \\text{让图像更像类别 } y  \n$$\n\n当 $\\gamma$ 越大时，生成结果越倾向于符合类别 $y$，但如果 $\\gamma$ 太大，也可能导致图像失真或不自然。\n\n---\n\n### 2. Classifier-Free Guidance\n\n**Classifier-Free Guidance，CFG** 不需要额外训练一个 classifier。\n它的做法是：训练一个 conditional diffusion model，让同一个 diffusion model 同时学会两种模式：\n1. 有条件生成：输入条件 $y$，学习 $p(x\\mid y)$；\n2. 无条件生成：不输入条件，学习 $p(x)$。\n训练时，模型大多数时候会看到正常条件 $y$，例如类别标签或文本 prompt；但在一部分训练步骤中，比如 10% 到 20%，条件 $y$ 会被随机移除，替换成空条件 $\\emptyset$。\n因此，同一个模型既能在有条件时运行：\n$$  \ns_\\text{cond}(x_t,t,y) \\approx \\nabla_{x_t}\\log p(x_t\\mid y)  \n$$\n也能在无条件时运行：\n$$  \ns_\\text{uncond}(x_t,t) \\approx \\nabla_{x_t}\\log p(x_t)  \n$$\n其中 $s$ 表示 score，也就是对数概率对 $x_t$ 的梯度方向。\nCFG 的核心公式是：\n$$  \ns_\\text{guided}\n=\ns_\\text{uncond}  \n+  \n\\gamma\\left(s_\\text{cond}-s_\\text{uncond}\\right)  \n$$\n\n展开后得到：\n$$  \ns_\\text{guided}\n=\n(1-\\gamma)s_\\text{uncond}  \n+  \n\\gamma s_\\text{cond}  \n$$\n\n如果写成概率梯度形式，就是：\n$$  \n\\nabla_x \\log p_\\gamma(x\\mid y)\n=\n(1-\\gamma)\\nabla_x \\log p(x)  \n+  \n\\gamma \\nabla_x \\log p(x\\mid y)  \n$$\n\n其中：\n- 当 $\\gamma=0$ 时，只使用无条件模型，相当于从 $p(x)$ 采样；\n- 当 $\\gamma=1$ 时，只使用标准条件模型，相当于从 $p(x\\mid y)$ 采样；\n- 当 $\\gamma>1$ 时，模型会把条件方向进一步放大，这就是 CFG 的主要效果来源。\n\nCFG 中最关键的部分是：\n$$  \ns_\\text{cond}-s_\\text{uncond}  \n$$\n\n这个差值可以理解为“条件 $y$ 带来的额外方向”。\n也就是说：\n\n$$  \n\\text{条件引导方向}\n=\n\\text{有条件预测}\n-\n\\text{无条件预测}  \n$$\n\n所以 CFG 可以写成：\n\n$$  \ns_\\text{guided}\n=\n\\text{自然图像方向}  \n+  \n\\gamma \\times \\text{条件引导方向}  \n$$\n\n这就是为什么它叫 **Classifier-Free Guidance**：它不需要额外的 classifier，而是用同一个 diffusion model 的有条件预测和无条件预测之间的差值，来构造类似 classifier guidance 的条件引导方向。\n\n![Guidance-a-cheat-code-for-diffusion-models-图01](../../../../pic/Guidance-a-cheat-code-for-diffusion-models-图01.png)",
     "sourcePath": "计算机/人工智能/06_技术博客/diffusion/Guidance a cheat code for diffusion models.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/06_%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2/diffusion/Guidance%20a%20cheat%20code%20for%20diffusion%20models.md"
+  },
+  {
+    "slug": "8e476b07ff-readme",
+    "title": "技术博客",
+    "date": "",
+    "type": "Blog",
+    "summary": "技术博客 记录对论文、算法和工程实践的补充解释。 diffusion/ Guidance a cheat code for diffusion modelsdiffusion/Guidance a cheat code for diffusion models 技术博客与论文笔记分开保存：博客用于理解和实践，论文目录用于记录原始研究工作。",
+    "href": "/blog/8e476b07ff-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "06_技术博客"
+    ],
+    "content": "# 技术博客\n\n记录对论文、算法和工程实践的补充解释。\n\n- `diffusion/`\n- Guidance a cheat code for diffusion models\n\n技术博客与论文笔记分开保存：博客用于理解和实践，论文目录用于记录原始研究工作。",
+    "sourcePath": "计算机/人工智能/06_技术博客/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/06_%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2/README.md"
   },
   {
     "slug": "2b9f3b5ce4",
@@ -3087,7 +3148,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "99_项目实战",
       "开题报告"
     ],
-    "content": "### 1号\n#### 图像编辑\n图像->带噪声->（注意力/掩码等方法）->编辑后的图像\n使用速度场，类似flowmatching，定位错误区域（定位到DiT的某一个block）\n##### 提问\n1.单框架单流程的动机和目的？\n- 主框架迁移方式可以按照pipeline，然后加模块\n2.不需要额外参数达到sota？\n- 还是需要的，表述错误，指的是不需要外部掩码\n3.风格是怎么定义？\n- 编辑之后保留风格，只改变内容，指的不是改变风格\n4.定量如何衡量图片好坏？\n- bre bench上测试，指标有掩码（指明哪里需要编辑），然后再掩码区域内计算距离，整张图像计算CLIP\n5.怎么处理指标好但是人眼差的情况？\n- 目前业界依然在用这种指标，可以引入VLM来判断\n### 2号\n![5099fa00537f464775ad0f188fde090c](../../../../../pic/5099fa00537f464775ad0f188fde090c.jpg)\n#### 少样本多模态数据标注\n音频+视频特征抽取，然后预融合，再喂给通用大模型\n动态融合模块，动态置信度\n##### 提问\n1.给出实验表，改aigc\n2.图改为中文，公式加标号，公式不能使用图片，综述没引用\n3.面向的具体场景？\n- 情绪分类领域\n4.标注系统还是算法创新？\n- 标注系统/pipeline\n5.使用通用大模型？\n- 是的，通过预融合使其适配特定领域\n6.数据怎么喂给大模型？\n- 特征+提示词模板\n### 3号\n![f15c2f15ad5e48a13e35d5f544213691](../../../../../pic/f15c2f15ad5e48a13e35d5f544213691.jpg)\n#### 跨模态哈希检索\n使得相同语义的在语义空间有相似的哈希值/哈希码\n痛点：\n1.哈希计算成本大\n- 使用在线流水线的方法解决\n2.概念偏移问题\n- AOHSA：类编码形式的语义锚点\n- 新的学习策略：对新旧类别量化损失\n流程：\n1. 学习一个不变的语言编码，作为锚点\n2. 哈希码学习：生成一个指导码指导学习\n3. 哈希函数学习：对新信息的关注不足，使用权重。\n##### 提问\n1.数据是无标签的多还是有标签的多\n- 有监督的\n2.具体场景\n- 数据库里面内容计算哈希码，搜索引擎搜索内容哈希后，和数据库内异或，如果全0，就认为数据库和搜索内容很相近\n### 4号\n#### 跨模态哈希检索\n动机：应对快速膨胀的数据\n痛点：\n1.成本高\n2.静态环境\n3.模态无配对但假设其配对\n##### UIH方法\n低秩投影重建+自适应语义边界+相似表示（特征融合，刻画不同模块之间的一致性）+哈希码学习\n##### 实验\n无配对+10%配对下达到SOTA\n##### 提问\n1.格式问题\n2.指明输入输出\n3.unpairdata是什么\n- 多模态数据只有图片/文字，缺失了一个模态\n### 5号\n#### 动态视听问答\n痛点：\n1.token增加使得计算成本高->基于相似（聚类）的压缩方法\n2.\n##### 压缩模块\n计算token距离，计算中位数，通过token数确定簇数\n##### 提问\n1.音频token压缩+视觉token压缩？\n- 对\n2.根据对应的KVcache是什么意思？\n- 筛选之后丢掉一些不重要的token\n3.第一个videollama，第二个qwen3，为什么？\n- 选择比较新的模型\n4.第二部分能继续使用videollama2？\n- 可以\n5.第一个工作是进行模态融合，和相似性压缩有什么关系？\n- 工作的核心方法是基于相似性压缩，基于距离衡量相似与否，使用文本和图像相似性\n### 6号\n#### AI生成图像的通用检测器\n目的：探照伪造图像\n？？+频率空间解耦+QAD正交模块\n单频率->双频率\n架构：CLIP特征提取+MLP分类\nCLIP特征分解后会进行奇异值分解\n##### 提问\n1.双模态+三模态？有两个视角模态算是三个模态吗？\n2.数据生怎么生成？\n- 一些是GAN生成，有些是diffusion\n3.对比最新的能比较吗？\n- 比小红书的好\n4.旧数据集有效，新数据集不一定有效\n- 需要限制以下检测的类型\n5.二分类？\n- 对的，输入图片，判断是否伪造\n6.可以用大模型生成伪造数据，不一定要使用公开数据集\n7.”通用“需要验证\n### 7号\n#### 基于大模型的多智能体协作\n目前：生成动作时缺乏实时性；性能会随着时间下降，冗余的历史数据会影响LLM的判断；忽略推理时间；忽视了token的消耗；忽视了智能体之间的相互作用；\n##### 异步通信\n可以不需要等待，根据其他智能体的动作独自进行规划，能够减少使用时间，对话的token损耗下降\n##### 无冲突动作\n生成路径树，通过最短路径算法生成下一步动作\n##### 强化记忆模块\n减少信息丢失问题，GRPO训练，生成一个将以模型对生成的记忆进行打分；能够降低token消耗\n##### 提问\n1.目标是提升多智能体的效率？有没有具体明确对效率的定义和度量？多个维度都比过去的方法更好吗？复杂任务中减少对话会降低任务的成功率吗，如何平衡效率和性能？\n- 推理的效率和对话的效率，计算对话次数和对话时间占总体时间的占比；以往的没有计算效率，无法比较；智能体可以选择等待，避免异步通信，提供灵活的方式来平衡性能和效率。\n2.为什么选择overcooked这个任务？是否是一个足够典型的任务/场景？\n- 分成很多个时间步来执行，以往的难以判断时间步多的场景\n3.开题报告需要一个研究背景，直接写了大模型的研究现状，缺失了引出本文题目的内容（动机）。\n4.要把具体的研究内容指出，而不是提出了一个怎么样的框架\n5.题目是不是搞反了？对话里面的因素场景还是具身只能场景？题目有待商榷，题目过于宽泛？这个计划和具身智能有关系吗？题目太大，但是实验很具体/\n6.做一个effient的事情，做了三个创新点，三个点之间有什么关联吗？需要一个整体的框架图来说明三个点之间的关系。\n7.你对比的基线是什么？别人是怎么对比的？需要去参考别人是怎么对比的，确保你的工作是make sense的\n### 8号\n#### 多智能体策略优化\nMCP提供了一种统一的工具调用格式，能够解决toolformer的痛点\n##### 工具检索方法来进行工具选择\n模型识别出需要外部工作来协作时，对结构化请求进行embeding，检索topK个最匹配的工具，然后将工具的结果返回给大模型整理，从海量的工具中筛选出有用的框架\n##### MCP\n查找iphone价格的例子\n##### 框架\n输出复杂任务查询->planing分解任务->对每个子任务进行平衡树的搜索->奖励评分的机制来获取最优的工具调用->记忆模块，记忆失败的轨迹，生成一个失败的总结，反馈给模型进行反思（返回0-1的分数）\n##### 两个真实例子\n查下周3北京到上海的高铁票\n跳过了\n##### 提问\n1.好奇论文为什么叫”多智能体任务。。。“，感觉就是一个工具调用的改进，与题目不是很相关\n- 可以在海量的工具中调用\n2.推理和策略的优化，怎么反映在两个创新点上？\n- 可以提升任务的准确性\n3.题目非常大，内容非常宽，题目需要聚焦一下，需要明确场景，具体是工具调用还是工具链？\n4.方案没有明确的技术路线，具体的思路是？目前的框架比较宽泛\n- 查询可以针对动态的任务，可以解决时效性比较强的任务，任务搜索和推理的方法+记忆机制\n5.描述层面还是偏理论，但是具体的方向还是没在开题报告上看到\n6.开题报告一大块写完了，缺少了国内外的研究现状这一节\n7.对比的方法是什么？和哪些方法做对比？\n- mcp bench和api bench两个数据集\n\n### 9号\n#### 临床器官分割\n轻量化的模型\n特征提取双分支\n##### 提问\n1.优势是参数量和计算量比较少\n2.学长的manba的因果比较一下\n\n### 10号\n输入图片/指令描述，输出符合指令的图片\n多模态融合+因果导向\n##### 提问\n1.成果需要使用自己第一作者的论文\n2.使用CLIP评估，但是CLIP并不完美\n- 使用人工评判\n3.题目范围大\n\n### 11号\n#### 基于联邦学习的哈希检索方法\n不同客户端聚合信息解决语义偏差\n##### 提问\n1.传数据到服务端，但是不能暴露客户端的数据\n2.标签偏移和邻域偏移\n- 不同客户端的差别，采集的时候的差别\n3.应用场景？\n- 电商数据集\n4.联邦学习如何模拟物理环境？\n- 一台机上模拟多台机子\n5.标签偏移和概念漂移的差别？\n- 标签动态，概念静态",
+    "content": "### 1号\n#### 图像编辑\n图像->带噪声->（注意力/掩码等方法）->编辑后的图像\n使用速度场，类似flowmatching，定位错误区域（定位到DiT的某一个block）\n##### 提问\n1.单框架单流程的动机和目的？\n- 主框架迁移方式可以按照pipeline，然后加模块\n2.不需要额外参数达到sota？\n- 还是需要的，表述错误，指的是不需要外部掩码\n3.风格是怎么定义？\n- 编辑之后保留风格，只改变内容，指的不是改变风格\n4.定量如何衡量图片好坏？\n- bre bench上测试，指标有掩码（指明哪里需要编辑），然后再掩码区域内计算距离，整张图像计算CLIP\n5.怎么处理指标好但是人眼差的情况？\n- 目前业界依然在用这种指标，可以引入VLM来判断\n### 2号\n![5099fa00537f464775ad0f188fde090c](../../../../pic/5099fa00537f464775ad0f188fde090c.jpg)\n#### 少样本多模态数据标注\n音频+视频特征抽取，然后预融合，再喂给通用大模型\n动态融合模块，动态置信度\n##### 提问\n1.给出实验表，改aigc\n2.图改为中文，公式加标号，公式不能使用图片，综述没引用\n3.面向的具体场景？\n- 情绪分类领域\n4.标注系统还是算法创新？\n- 标注系统/pipeline\n5.使用通用大模型？\n- 是的，通过预融合使其适配特定领域\n6.数据怎么喂给大模型？\n- 特征+提示词模板\n### 3号\n![f15c2f15ad5e48a13e35d5f544213691](../../../../pic/f15c2f15ad5e48a13e35d5f544213691.jpg)\n#### 跨模态哈希检索\n使得相同语义的在语义空间有相似的哈希值/哈希码\n痛点：\n1.哈希计算成本大\n- 使用在线流水线的方法解决\n2.概念偏移问题\n- AOHSA：类编码形式的语义锚点\n- 新的学习策略：对新旧类别量化损失\n流程：\n1. 学习一个不变的语言编码，作为锚点\n2. 哈希码学习：生成一个指导码指导学习\n3. 哈希函数学习：对新信息的关注不足，使用权重。\n##### 提问\n1.数据是无标签的多还是有标签的多\n- 有监督的\n2.具体场景\n- 数据库里面内容计算哈希码，搜索引擎搜索内容哈希后，和数据库内异或，如果全0，就认为数据库和搜索内容很相近\n### 4号\n#### 跨模态哈希检索\n动机：应对快速膨胀的数据\n痛点：\n1.成本高\n2.静态环境\n3.模态无配对但假设其配对\n##### UIH方法\n低秩投影重建+自适应语义边界+相似表示（特征融合，刻画不同模块之间的一致性）+哈希码学习\n##### 实验\n无配对+10%配对下达到SOTA\n##### 提问\n1.格式问题\n2.指明输入输出\n3.unpairdata是什么\n- 多模态数据只有图片/文字，缺失了一个模态\n### 5号\n#### 动态视听问答\n痛点：\n1.token增加使得计算成本高->基于相似（聚类）的压缩方法\n2.\n##### 压缩模块\n计算token距离，计算中位数，通过token数确定簇数\n##### 提问\n1.音频token压缩+视觉token压缩？\n- 对\n2.根据对应的KVcache是什么意思？\n- 筛选之后丢掉一些不重要的token\n3.第一个videollama，第二个qwen3，为什么？\n- 选择比较新的模型\n4.第二部分能继续使用videollama2？\n- 可以\n5.第一个工作是进行模态融合，和相似性压缩有什么关系？\n- 工作的核心方法是基于相似性压缩，基于距离衡量相似与否，使用文本和图像相似性\n### 6号\n#### AI生成图像的通用检测器\n目的：探照伪造图像\n？？+频率空间解耦+QAD正交模块\n单频率->双频率\n架构：CLIP特征提取+MLP分类\nCLIP特征分解后会进行奇异值分解\n##### 提问\n1.双模态+三模态？有两个视角模态算是三个模态吗？\n2.数据生怎么生成？\n- 一些是GAN生成，有些是diffusion\n3.对比最新的能比较吗？\n- 比小红书的好\n4.旧数据集有效，新数据集不一定有效\n- 需要限制以下检测的类型\n5.二分类？\n- 对的，输入图片，判断是否伪造\n6.可以用大模型生成伪造数据，不一定要使用公开数据集\n7.”通用“需要验证\n### 7号\n#### 基于大模型的多智能体协作\n目前：生成动作时缺乏实时性；性能会随着时间下降，冗余的历史数据会影响LLM的判断；忽略推理时间；忽视了token的消耗；忽视了智能体之间的相互作用；\n##### 异步通信\n可以不需要等待，根据其他智能体的动作独自进行规划，能够减少使用时间，对话的token损耗下降\n##### 无冲突动作\n生成路径树，通过最短路径算法生成下一步动作\n##### 强化记忆模块\n减少信息丢失问题，GRPO训练，生成一个将以模型对生成的记忆进行打分；能够降低token消耗\n##### 提问\n1.目标是提升多智能体的效率？有没有具体明确对效率的定义和度量？多个维度都比过去的方法更好吗？复杂任务中减少对话会降低任务的成功率吗，如何平衡效率和性能？\n- 推理的效率和对话的效率，计算对话次数和对话时间占总体时间的占比；以往的没有计算效率，无法比较；智能体可以选择等待，避免异步通信，提供灵活的方式来平衡性能和效率。\n2.为什么选择overcooked这个任务？是否是一个足够典型的任务/场景？\n- 分成很多个时间步来执行，以往的难以判断时间步多的场景\n3.开题报告需要一个研究背景，直接写了大模型的研究现状，缺失了引出本文题目的内容（动机）。\n4.要把具体的研究内容指出，而不是提出了一个怎么样的框架\n5.题目是不是搞反了？对话里面的因素场景还是具身只能场景？题目有待商榷，题目过于宽泛？这个计划和具身智能有关系吗？题目太大，但是实验很具体/\n6.做一个effient的事情，做了三个创新点，三个点之间有什么关联吗？需要一个整体的框架图来说明三个点之间的关系。\n7.你对比的基线是什么？别人是怎么对比的？需要去参考别人是怎么对比的，确保你的工作是make sense的\n### 8号\n#### 多智能体策略优化\nMCP提供了一种统一的工具调用格式，能够解决toolformer的痛点\n##### 工具检索方法来进行工具选择\n模型识别出需要外部工作来协作时，对结构化请求进行embeding，检索topK个最匹配的工具，然后将工具的结果返回给大模型整理，从海量的工具中筛选出有用的框架\n##### MCP\n查找iphone价格的例子\n##### 框架\n输出复杂任务查询->planing分解任务->对每个子任务进行平衡树的搜索->奖励评分的机制来获取最优的工具调用->记忆模块，记忆失败的轨迹，生成一个失败的总结，反馈给模型进行反思（返回0-1的分数）\n##### 两个真实例子\n查下周3北京到上海的高铁票\n跳过了\n##### 提问\n1.好奇论文为什么叫”多智能体任务。。。“，感觉就是一个工具调用的改进，与题目不是很相关\n- 可以在海量的工具中调用\n2.推理和策略的优化，怎么反映在两个创新点上？\n- 可以提升任务的准确性\n3.题目非常大，内容非常宽，题目需要聚焦一下，需要明确场景，具体是工具调用还是工具链？\n4.方案没有明确的技术路线，具体的思路是？目前的框架比较宽泛\n- 查询可以针对动态的任务，可以解决时效性比较强的任务，任务搜索和推理的方法+记忆机制\n5.描述层面还是偏理论，但是具体的方向还是没在开题报告上看到\n6.开题报告一大块写完了，缺少了国内外的研究现状这一节\n7.对比的方法是什么？和哪些方法做对比？\n- mcp bench和api bench两个数据集\n\n### 9号\n#### 临床器官分割\n轻量化的模型\n特征提取双分支\n##### 提问\n1.优势是参数量和计算量比较少\n2.学长的manba的因果比较一下\n\n### 10号\n输入图片/指令描述，输出符合指令的图片\n多模态融合+因果导向\n##### 提问\n1.成果需要使用自己第一作者的论文\n2.使用CLIP评估，但是CLIP并不完美\n- 使用人工评判\n3.题目范围大\n\n### 11号\n#### 基于联邦学习的哈希检索方法\n不同客户端聚合信息解决语义偏差\n##### 提问\n1.传数据到服务端，但是不能暴露客户端的数据\n2.标签偏移和邻域偏移\n- 不同客户端的差别，采集的时候的差别\n3.应用场景？\n- 电商数据集\n4.联邦学习如何模拟物理环境？\n- 一台机上模拟多台机子\n5.标签偏移和概念漂移的差别？\n- 标签动态，概念静态",
     "sourcePath": "计算机/人工智能/99_项目实战/开题报告/开题记录.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/99_%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/%E5%BC%80%E9%A2%98%E6%8A%A5%E5%91%8A/%E5%BC%80%E9%A2%98%E8%AE%B0%E5%BD%95.md"
   },
@@ -3108,6 +3169,39 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/99_%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/%E6%80%9D%E8%B7%AF%E6%95%B4%E7%90%86.md"
   },
   {
+    "slug": "ed02d3009f-pinnacle",
+    "title": "PINNacle",
+    "date": "",
+    "type": "Blog",
+    "summary": "默认benchmark运行结果 Best model at step 9600: train loss: 3.45e 01 test loss: 3.36e 01 test metric: [] Epoch 10000: saving model to runs/experiment/0 4/10000.pt ... 'train' took 221.611...",
+    "href": "/blog/ed02d3009f-pinnacle",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "99_项目实战",
+      "PINNacle"
+    ],
+    "content": "### 默认benchmark运行结果\n![PINNacle-图01](../../../../pic/PINNacle-图01.png)\nBest model at step 9600:\n  train loss: 3.45e-01\n  test loss: 3.36e-01\n  test metric: []\n\nEpoch 10000: saving model to runs/experiment/0-4/10000.pt ...\n\n'train' took 221.611588 s\n### 数据集位置\n- ref文件下",
+    "sourcePath": "计算机/人工智能/99_项目实战/PINNacle/PINNacle.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/99_%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/PINNacle/PINNacle.md"
+  },
+  {
+    "slug": "4aa01a9378-readme",
+    "title": "项目实战",
+    "date": "",
+    "type": "Blog",
+    "summary": "项目实战 记录自己的选题、实验、部署和阶段性结论。论文笔记见 论文阅读../04_论文阅读/README。 当前项目 开题与研究思路： 开题报告/ VideoRAG： videoRAG/ 本地模型部署： 本地部署qwen3.6/ （本地 only，已被 .gitignore 排除） 思路整理思路整理 记录约定 每个项目尽量区分： 目标与问题定义 数据、模型和...",
+    "href": "/blog/4aa01a9378-readme",
+    "tags": [
+      "计算机",
+      "人工智能",
+      "99_项目实战"
+    ],
+    "content": "# 项目实战\n\n记录自己的选题、实验、部署和阶段性结论。论文笔记见 论文阅读。\n\n## 当前项目\n\n- 开题与研究思路：`开题报告/`\n- VideoRAG：`videoRAG/`\n- 本地模型部署：`本地部署qwen3.6/`（本地-only，已被 `.gitignore` 排除）\n- 思路整理\n\n## 记录约定\n\n每个项目尽量区分：\n\n- 目标与问题定义\n- 数据、模型和实验设置\n- 当前结果与失败记录\n- 下一步行动\n- 与论文笔记的对应关系\n\n本地部署、服务器地址、API key 和认证信息只保留在本地，不写入公开同步内容。",
+    "sourcePath": "计算机/人工智能/99_项目实战/README.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/99_%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/README.md"
+  },
+  {
     "slug": "b52153281c",
     "title": "模型显存需求",
     "date": "",
@@ -3120,7 +3214,7 @@ export const obsidianBlogEntries: ContentEntry[] = [
       "99_项目实战",
       "videoRAG"
     ],
-    "content": "|           Model           | Setting  <br>(height/width/frame) | GPU Peak Memory | time pre video | type |\n| :-----------------------: | :-------------------------------: | :-------------: | -------------- | ---- |\n|       HunyuanVideo        |          720px1280px129f          |      60GB       |                | I2V  |\n|       HunyuanVideo        |          544px960px129f           |      45GB       |                | I2V  |\n|     HunyuanVideo-1.5      |               480p                |       24G       | ~75s           | I2V  |\n|  zeroscope_v2_576w(2023)  |            576×320×30f            |      7.9G       |                | T2V  |\n| Wan2.2-T2V-A14B-Diffusers |           720×1280×81f            |      80GB       |                | T2V  |\n|     Open-Sora-v2-11B      |              256×256              |     52.5GB      | ~60s           | TI2V |\n|     Open-Sora-v2-11B      |              768×768              |     60.3GB      | ~1656s         | TI2V |\n\n##### HunyuanVideo-1.5详情,一个视频5s\n![](../../../../pic/Pasted%20image%2020260423224211.png)\n\n注:HY-World 2.0目前仅仅公开了WorldMirror 2.0,任务是Video生成3D,并且WorldMirror 2.0只能通过调用API使用",
+    "content": "|           Model           | Setting  <br>(height/width/frame) | GPU Peak Memory | time pre video | type |\n| :-----------------------: | :-------------------------------: | :-------------: | -------------- | ---- |\n|       HunyuanVideo        |          720px1280px129f          |      60GB       |                | I2V  |\n|       HunyuanVideo        |          544px960px129f           |      45GB       |                | I2V  |\n|     HunyuanVideo-1.5      |               480p                |       24G       | ~75s           | I2V  |\n|  zeroscope_v2_576w(2023)  |            576×320×30f            |      7.9G       |                | T2V  |\n| Wan2.2-T2V-A14B-Diffusers |           720×1280×81f            |      80GB       |                | T2V  |\n|     Open-Sora-v2-11B      |              256×256              |     52.5GB      | ~60s           | TI2V |\n|     Open-Sora-v2-11B      |              768×768              |     60.3GB      | ~1656s         | TI2V |\n\n##### HunyuanVideo-1.5详情,一个视频5s\n![模型显存需求-图01](../../../../pic/模型显存需求-图01.png)\n\n注:HY-World 2.0目前仅仅公开了WorldMirror 2.0,任务是Video生成3D,并且WorldMirror 2.0只能通过调用API使用",
     "sourcePath": "计算机/人工智能/99_项目实战/videoRAG/模型显存需求.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/99_%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/videoRAG/%E6%A8%A1%E5%9E%8B%E6%98%BE%E5%AD%98%E9%9C%80%E6%B1%82.md"
   },
@@ -3129,13 +3223,13 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "title": "人工智能笔记",
     "date": "",
     "type": "Blog",
-    "summary": "人工智能笔记 学习与工程 基础理论： 01_基础理论/ 模型架构： 02_模型架构/ 工程与框架： 03_工程与框架/ 项目实战： 99_项目实战/ 论文与资料 论文阅读： 04_论文阅读/ 开源项目： 05_开源项目/ 技术博客： 06_技术博客/ 期刊含金量00_索引与参考/期刊含金量 CCF 评级00_索引与参考/刊物会议CCF评级 待整理清单00_索...",
+    "summary": "人工智能笔记 按“基础 → 架构 → 工程 → 论文 → 项目”组织。正文暂不批量迁移，先通过入口页导航。 学习主线 01 基础理论01_基础理论/README：数学、网络组件、训练优化和强化学习基础。 02 模型架构02_模型架构/README：经典架构、Transformer 和前沿模型。 03 工程与框架03_工程与框架/README：PyTorch、...",
     "href": "/blog/3aa928526b-readme",
     "tags": [
       "计算机",
       "人工智能"
     ],
-    "content": "# 人工智能笔记\n\n## 学习与工程\n\n- 基础理论：`01_基础理论/`\n- 模型架构：`02_模型架构/`\n- 工程与框架：`03_工程与框架/`\n- 项目实战：`99_项目实战/`\n\n## 论文与资料\n\n- 论文阅读：`04_论文阅读/`\n- 开源项目：`05_开源项目/`\n- 技术博客：`06_技术博客/`\n- 期刊含金量\n- CCF 评级\n- 待整理清单\n\n## 维护约定\n\n- 论文笔记优先放入对应研究方向目录，文件名尽量保留论文标题。\n- 个人部署、网络配置和凭据不放入公开同步内容，具体边界见仓库根目录 README 与 `.gitignore`。",
+    "content": "# 人工智能笔记\n\n按“基础 → 架构 → 工程 → 论文 → 项目”组织。正文暂不批量迁移，先通过入口页导航。\n\n## 学习主线\n\n- 01 基础理论：数学、网络组件、训练优化和强化学习基础。\n- 02 模型架构：经典架构、Transformer 和前沿模型。\n- 03 工程与框架：PyTorch、Transformers、并行、检索和微调。\n\n## 研究与实践\n\n- 04 论文阅读：按研究方向归档论文卡片。\n- 05 开源项目：可复现项目和实验基线。\n- 06 技术博客：论文与工程的补充解释。\n- 99 项目实战：自己的选题、实验和阶段性结果。\n\n## 参考与维护\n\n- 00 索引与参考\n- 待整理清单\n\n## GitHub 边界\n\n- `99_项目实战/本地部署qwen3.6/` 只保留在本地，已被 `.gitignore` 排除。\n- 本地部署、网络配置、服务器地址、API key 和认证信息不进入公开笔记。\n- 其他同步边界以仓库根目录 README 和 `.gitignore` 为准。",
     "sourcePath": "计算机/人工智能/README.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/README.md"
   },
@@ -3183,6 +3277,21 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "content": "适用条件：\n1）思考一个问题在大范围上的答案，是否等于，左部分的答案+右部分的答案+跨越左右产生的答案\n2）计算“跨越左右产生的答案”时，如果加上左、右各自有序这个设定，会不会获得计算的便利性\n3）如果以上两点都成立，那么该问题很可能被归并分治解决（话不说满，因为总有很毒的出题人）\n4）求解答案的过程中只需要加入归并排序的过程即可，因为要让左、右各自有序，来获得计算的便利性\n一些用归并分治解决的问题，往往也可以用线段树、树状数组等解法。时间复杂度也都是最优解，这些数据结构都会在【扩展】课程阶段讲到\n\n其实就是在一边归并排序的同时解决问题\nhttps://www.nowcoder.com/practice/edfe05a1d45c4ea89101d936cac32469\n``` C++\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> a;      \nvector<int> helper; \n\nlong Merge(int l, int m, int r) {\n    int i = l, j = m + 1, k = l;\n    long ans = 0;\n\n    // 统计小和\n    while (i <= m && j <= r) {\n        if (a[i] <= a[j]) {\n            ans += a[i] * (r - j + 1); \n            helper[k++] = a[i++];\n        } else {\n            helper[k++] = a[j++];\n        }\n    }\n\n    // 处理剩余元素(排序)\n    while (i <= m) {\n        helper[k++] = a[i++];\n    }\n    while (j <= r) {\n        helper[k++] = a[j++];\n    }\n\n    // 将 helper 数组中的内容复制回原数组\n    for (i = l; i <= r; i++) {\n        a[i] = helper[i];\n    }\n\n    return ans;\n}\n\nlong SmallSum(int l, int r) {\n    if (l == r) {\n        return 0;\n    }\n    int mid = (l + r) / 2;\n    return SmallSum(l, mid) + SmallSum(mid + 1, r) + Merge(l, mid, r);\n}\n\nint main() {\n    int N;\n    cin >> N;\n    a.resize(N);      \n    helper.resize(N); \n    for (int i = 0; i < N; i++) {\n        cin >> a[i];\n    }\n    long ans = SmallSum(0, N - 1);\n    cout << ans << endl;\n    return 0;\n}\n```",
     "sourcePath": "计算机/算法/归并分治.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%AE%97%E6%B3%95/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB.md"
+  },
+  {
+    "slug": "05321f83c7",
+    "title": "归约",
+    "date": "",
+    "type": "Blog",
+    "summary": "A reduce成B A可以用B的方法解决 一般B比A复杂",
+    "href": "/blog/05321f83c7",
+    "tags": [
+      "计算机",
+      "算法"
+    ],
+    "content": "## A reduce成B\nA可以用B的方法解决\n一般B比A复杂",
+    "sourcePath": "计算机/算法/归约.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%AE%97%E6%B3%95/%E5%BD%92%E7%BA%A6.md"
   },
   {
     "slug": "f493885a79",
@@ -3303,6 +3412,21 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "content": "```java\nimport java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.io.OutputStreamWriter;\nimport java.io.PrintWriter;\nimport java.io.StreamTokenizer;\n\n// 注意类名必须为 Main, 不要有任何 package xxx 信息\n\npublic class Main {\n\n    public static void main(String[] args) throws IOException {\n\n        // 把文件里的内容，load进来，保存在内存里，很高效，很经济，托管的很好\n\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n\n        // 一个一个读数字\n\n        StreamTokenizer in = new StreamTokenizer(br);\n\n        // 提交答案的时候用的，也是一个内存托管区\n\n        PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));\n\n        while (in.nextToken() !=\n\n                StreamTokenizer.TT_EOF) { // 文件没有结束就继续\n\n            // n，二维数组的行\n\n            int n = (int) in.nval;\n\n            in.nextToken();\n\n            // m，二维数组的列\n\n            int m = (int) in.nval;\n\n            // 装数字的矩阵，临时动态生成\n\n            int[][] mat = new int[n][m];\n\n            for (int i = 0; i < n; i++) {\n\n                for (int j = 0; j < m; j++) {\n\n                    in.nextToken();\n\n                    mat[i][j] = (int) in.nval;\n\n                }\n\n            }\n\n            out.println(maxSumSubmatrix(mat, n, m));\n\n        }\n\n        out.flush();\n\n        br.close();\n\n        out.close();\n\n    }\n\n}\n```",
     "sourcePath": "计算机/算法/java输入输出写法.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%AE%97%E6%B3%95/java%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E5%86%99%E6%B3%95.md"
+  },
+  {
+    "slug": "17a357713c-p",
+    "title": "P问题",
+    "date": "",
+    "type": "Blog",
+    "summary": "P问题 多项式问题，可以在多项式时间内求解 NP问题 可以在多项式时间内检验答案对还是错 NPH问题 NP难问题 将NP问题规约成一个更难得问题解决 旅行商求最短回路 设一个推销员需要从香港出发，经过广州，北京，上海，…，等n个城市，最后返回香港。 任意两个城市之间都有飞机直达，但双向的票价不等。求总路费最少的行程安排。 分析: 想要知道所有方案中花费最少的...",
+    "href": "/blog/17a357713c-p",
+    "tags": [
+      "计算机",
+      "算法"
+    ],
+    "content": "# P问题\n多项式问题，可以在多项式时间内求解\n# NP问题\n可以在多项式时间内检验答案对还是错\n# NPH问题\nNP难问题\n将NP问题规约成一个更难得问题解决\n## 旅行商求最短回路\n- 设一个推销员需要从香港出发，经过广州，北京，上海，…，等n个城市，最后返回香港。 任意两个城市之间都有飞机直达，但双向的票价不等。求总路费最少的行程安排。\n- 分析:\n\t- 想要知道所有方案中花费最少的，必须检查所有可能的旅行安排才能找到，即(n-1)!种方案，很显然这不是P问题。\n\t- 给出任意一个行程安排，你能算出它的总路费，但无法在多项式时间内验证这条路是否是最短路。所以不是NP问题。\n# NPC问题\n既是NP问题也是NP难问题",
+    "sourcePath": "计算机/算法/P问题.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%AE%97%E6%B3%95/P%E9%97%AE%E9%A2%98.md"
   },
   {
     "slug": "65a1efaa41",
@@ -4913,5 +5037,17 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "content": "# 数学笔记\n\n- 线性代数\n- 概率论\n- 微分方程\n\n各主题目录下保留按概念拆分的短笔记，适合通过文件名和搜索定位。",
     "sourcePath": "数学/README.md",
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E6%95%B0%E5%AD%A6/README.md"
+  },
+  {
+    "slug": "37dd68363f-agents",
+    "title": "Agent workflow",
+    "date": "",
+    "type": "Blog",
+    "summary": "Agent workflow Read STATE.json and README.md before work. Resume the active task or start its approved followUp; otherwise wait for human direction. STATE is the sole task definiti...",
+    "href": "/blog/37dd68363f-agents",
+    "tags": [],
+    "content": "# Agent workflow\n\nRead STATE.json and README.md before work. Resume the active task or start its approved followUp; otherwise wait for human direction.\nSTATE is the sole task definition: goal, criteria, scope, constraints, current, next, blocked.\nRead further docs or relevant source only as needed; no mandatory layer traversal.\nRun checks, update necessary usage docs, verify, then close with a knowledge summary.\nDocs contain purpose and usage only. Notes and temporary findings are optional.\nRe-read state before writing; human changes invalidate old verification. Never overwrite new human intent.\nKeep modifications in Git task branches. Use git_status to resume, git_create to allocate a worktree before assigning a writing delegate; explicitly set its working directory and allowed paths. Read-only delegates need no branch.\nReview git_diff, git_commit, then test and git_verify the exact commit. Integrate verified workers into the managed coordinator only; test the combined result again. Main merge/push requires human approval. Never stash/reset user changes automatically.",
+    "sourcePath": "AGENTS.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/AGENTS.md"
   }
 ];
