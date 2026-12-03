@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/HomeHero";
-import { blogGraphData, blogListEntries, curatedBlogEntries } from "@/lib/blog-source";
-import { githubRepoSnapshot } from "@/data/site";
+import { siteProfile } from "@/data/site-config";
+import { enrichGitHubRepo, githubRepoSnapshot } from "@/data/site";
 import relaySnapshotData from "@/data/relay-snapshot.json";
+import { blogGraphData, blogListEntries, curatedBlogEntries } from "@/lib/blog-source";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -11,11 +12,17 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const originalRepos = githubRepoSnapshot.projects.filter((repo) => !repo.isFork);
   const totalStars = githubRepoSnapshot.projects.reduce((sum, repo) => sum + repo.stars, 0);
-  const topRepos = originalRepos.slice(0, 4).map((repo) => ({
-    name: repo.name,
-    stars: repo.stars,
-    language: repo.language || "Markdown",
-  }));
+  const topRepos = originalRepos.slice(0, 4).map((repo) => {
+    const enriched = enrichGitHubRepo(repo);
+    return {
+      name: repo.name,
+      stars: repo.stars,
+      language: repo.language || "Markdown",
+      summaryZh: enriched.summary,
+      summaryEn: enriched.summaryEn ?? enriched.summary,
+      htmlUrl: repo.htmlUrl,
+    };
+  });
 
   let ai = 0;
   let exam = 0;
@@ -36,8 +43,11 @@ export default function HomePage() {
   return (
     <HomeHero
       domainCounts={{ ai, exam, math }}
+      email={siteProfile.email}
       featuredNotes={featuredNotes}
+      githubUrl={siteProfile.github}
       noteCount={blogListEntries.length}
+      relayOrigin={siteProfile.publicRelayUrl.replace(/\/$/, "")}
       relayReachable={Boolean(relaySnapshotData.health?.reachable)}
       repoCount={originalRepos.length}
       topRepos={topRepos}

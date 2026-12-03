@@ -118,7 +118,7 @@ export const curatedBlogEntries = (() => {
     (entry) =>
       entry.summary &&
       entry.summary.length > 28 &&
-      !/待整理|测试|todo|草稿|期刊含金量|国际学术期刊/i.test(entry.title),
+      !/待整理|测试|todo|草稿|期刊含金量|国际学术期刊|索引与参考|^组成$/i.test(entry.title),
   );
 
   const picked: typeof blogListEntries = [];
