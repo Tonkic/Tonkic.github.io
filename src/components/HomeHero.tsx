@@ -7,7 +7,14 @@ import { useLanguage } from "@/components/LanguageProvider";
 
 type Mode = "idle" | "blog" | "portfolio" | "relay" | "cv";
 
-const TITLE_CHARS = ["T", "o", "n", "k", "i", "c"] as const;
+const TITLE_LETTERS = [
+  { ch: "T", burst: "#e04826", rest: "#c93d1e" },
+  { ch: "o", burst: "#d4841c", rest: "#161615" },
+  { ch: "n", burst: "#1b7a50", rest: "#161615" },
+  { ch: "k", burst: "#21628f", rest: "#1f5f8b" },
+  { ch: "i", burst: "#b3395b", rest: "#161615" },
+  { ch: "c", burst: "#1b7a50", rest: "#161615" },
+] as const;
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const PARTICLE_COUNT = 72;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -142,42 +149,52 @@ export function HomeHero({
       <div className="minimal-home-grid">
         <div className="minimal-home-copy">
           <h1 className="minimal-title" aria-label="Tonkic">
-            {TITLE_CHARS.map((ch, idx) => (
-              <span className="minimal-char-mask" key={`${ch}-${idx}`} aria-hidden="true">
+            {TITLE_LETTERS.map((item, idx) => (
+              <span className="minimal-char-mask" key={`${item.ch}-${idx}`} aria-hidden="true">
                 <motion.span
                   className="minimal-char"
-                  initial={reduceMotion ? false : { y: "108%" }}
-                  animate={{ y: "0%" }}
+                  style={{ color: item.rest }}
+                  initial={reduceMotion ? false : { y: "112%", color: item.burst }}
+                  animate={{
+                    y: "0%",
+                    color: reduceMotion ? item.rest : [item.burst, item.burst, item.rest],
+                  }}
+                  whileHover={
+                    reduceMotion
+                      ? undefined
+                      : {
+                          y: -6,
+                          color: item.burst,
+                          transition: { type: "spring", bounce: 0.35, duration: 0.36 },
+                        }
+                  }
                   transition={{
-                    duration: reduceMotion ? 0 : 0.56,
-                    delay: reduceMotion ? 0 : idx * 0.038,
-                    ease: EASE_OUT,
+                    y: {
+                      duration: reduceMotion ? 0 : 0.84,
+                      delay: reduceMotion ? 0 : 0.1 + idx * 0.068,
+                      ease: EASE_OUT,
+                    },
+                    color: {
+                      duration: reduceMotion ? 0 : 1.35,
+                      delay: reduceMotion ? 0 : 0.1 + idx * 0.068,
+                      times: [0, 0.55, 1],
+                      ease: "easeOut",
+                    },
                   }}
                 >
-                  {ch}
+                  {item.ch}
                 </motion.span>
               </span>
             ))}
           </h1>
 
-          <motion.p
-            className="minimal-bio"
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.2, ease: EASE_OUT }}
-          >
-            {english
-              ? "M.Eng. in AI · Building AI infrastructure and multi-model gateways."
-              : "人工智能硕士 · 专注于 AI 基础设施与多模型网关工程。"}
-          </motion.p>
-
           <motion.nav
             aria-label={english ? "Primary sections" : "核心入口"}
             className="minimal-nav-list"
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             onMouseLeave={() => setHoveredId(null)}
-            transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : 0.28, ease: EASE_OUT }}
+            transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.52, ease: EASE_OUT }}
           >
             {items.map((item) => {
               const active = hoveredId === item.id;

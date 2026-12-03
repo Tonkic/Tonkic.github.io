@@ -431,31 +431,25 @@ html:not([data-locale="en"]) .blog-article-header h1 {
 
 .minimal-title {
   display: inline-flex;
-  margin: 0 0 14px;
-  font-size: clamp(4.2rem, 8.8vw, 6.8rem);
-  line-height: 0.9;
+  margin: 0 0 34px;
+  font-size: clamp(4.6rem, 10.2vw, 7.6rem);
+  line-height: 0.86;
   letter-spacing: -0.055em;
   font-weight: 700;
   color: var(--ink);
+  user-select: none;
 }
 
 .minimal-char-mask {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.08em 0.01em 0.1em;
+  margin: -0.08em -0.01em -0.1em;
 }
 
 .minimal-char {
   display: inline-block;
-}
-
-.minimal-bio {
-  max-width: 38ch;
-  margin: 0 0 36px;
-  color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.6;
+  will-change: transform, color;
 }
 
 .minimal-nav-list {
@@ -2571,7 +2565,7 @@ html:not([data-locale="en"]) .blog-article-header h1 {
     width: calc(100% - 24px);
   }
 
-  .minimal-bio {
+  .minimal-title {
     margin-bottom: 24px;
   }
 
