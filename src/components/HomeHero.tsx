@@ -1,436 +1,535 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type TopRepoPreview = {
-  name: string;
-  stars: number;
-  language: string;
-  summaryZh: string;
-  summaryEn: string;
-  htmlUrl: string;
+type Mode = "idle" | "blog" | "portfolio" | "relay" | "cv";
+
+const TITLE_CHARS = ["T", "o", "n", "k", "i", "c"] as const;
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const PARTICLE_COUNT = 72;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+
+type Particle3D = {
+  x: number;
+  y: number;
+  z: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  accent: boolean;
+  size: number;
 };
 
-type FeaturedNotePreview = {
-  title: string;
-  href: string;
-  topic: string;
-};
+function targetPosition(index: number, total: number, mode: Mode, time: number): [number, number, number] {
+  const u = index / total;
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+  if (mode === "blog") {
+    // Fibonacci 3D geodesic constellation sphere
+    const y = 1 - (index / Math.max(total - 1, 1)) * 2;
+    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = GOLDEN_ANGLE * index;
+    const r = 132;
+    return [Math.cos(theta) * radiusAtY * r, y * r, Math.sin(theta) * radiusAtY * r];
+  }
 
-const LANG_COLORS: Record<string, string> = {
-  Go: "#007d9c",
-  Python: "#3572A5",
-  TypeScript: "#2b6cb0",
-  JavaScript: "#b7791f",
-  Java: "#b04b2f",
-  Rust: "#a34828",
-  Markdown: "#5e5952",
-};
+  if (mode === "portfolio") {
+    // 4x4x4 architectural cube lattice + inner core
+    if (index < 64) {
+      const ix = index % 4;
+      const iy = Math.floor(index / 4) % 4;
+      const iz = Math.floor(index / 16) % 4;
+      const step = 58;
+      return [(ix - 1.5) * step, (iy - 1.5) * step, (iz - 1.5) * step];
+    }
+    const c = index - 64;
+    const s = 29;
+    return [((c & 1) ? 1 : -1) * s, ((c & 2) ? 1 : -1) * s, ((c & 4) ? 1 : -1) * s];
+  }
 
-const STACK_TAGS = [
-  "Go",
-  "Python",
-  "Java · Spring Boot",
-  "TypeScript · Next.js",
-  "LLM API Gateway",
-  "MySQL · Docker · Linux",
-];
+  if (mode === "relay") {
+    // 3D double-helix gateway conduit wave
+    const strand = index % 2 === 0 ? 1 : -1;
+    const idx = Math.floor(index / 2);
+    const half = Math.floor(total / 2);
+    const t = (idx / Math.max(half - 1, 1)) * 2 - 1;
+    const phase = t * Math.PI * 2.4 + time * 1.9;
+    const amp = 66;
+    return [t * 155, Math.sin(phase) * amp * strand, Math.cos(phase) * amp * strand];
+  }
+
+  if (mode === "cv") {
+    // Three counter-rotating precision chronometer rings
+    const ring = index % 3;
+    const inRing = Math.floor(index / 3);
+    const perRing = Math.ceil(total / 3);
+    const dir = ring === 1 ? -1 : 1;
+    const angle = (inRing / perRing) * Math.PI * 2 + time * 0.25 * dir;
+    const radii = [54, 102, 146];
+    const r = radii[ring];
+    return [Math.cos(angle) * r, Math.sin(angle) * r, (ring - 1) * 18];
+  }
+
+  // Idle: Torus-knot harmonic orbital sculpture
+  const p = 2;
+  const q = 3;
+  const angle = u * Math.PI * 2;
+  const r = 96 + 38 * Math.cos(q * angle + time * 0.35);
+  return [
+    r * Math.cos(p * angle),
+    r * Math.sin(p * angle),
+    56 * Math.sin(q * angle + time * 0.35),
+  ];
+}
 
 export function HomeHero({
   noteCount,
-  domainCounts,
-  featuredNotes,
-  repoCount,
   totalStars,
   relayReachable,
-  relayOrigin,
-  topRepos,
-  email,
-  githubUrl,
 }: {
   noteCount: number;
-  domainCounts: { ai: number; exam: number; math: number };
-  featuredNotes: FeaturedNotePreview[];
-  repoCount: number;
   totalStars: number;
   relayReachable: boolean;
-  relayOrigin: string;
-  topRepos: TopRepoPreview[];
-  email: string;
-  githubUrl: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
   const { locale, t } = useLanguage();
   const english = locale === "en";
-  const [copiedTarget, setCopiedTarget] = useState<"email" | "curl" | null>(null);
+  const [hoveredId, setHoveredId] = useState<Exclude<Mode, "idle"> | null>(null);
 
-  const probeCmd = `curl -i ${relayOrigin}/api/status`;
-
-  const copyToClipboard = async (value: string, target: "email" | "curl") => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedTarget(target);
-      window.setTimeout(() => setCopiedTarget((prev) => (prev === target ? null : prev)), 1500);
-    } catch {
-      // Ignore clipboard failures
-    }
-  };
-
-  const totalDomainNotes = Math.max(domainCounts.ai + domainCounts.exam + domainCounts.math, 1);
-  const aiPct = Math.round((domainCounts.ai / totalDomainNotes) * 100);
-  const examPct = Math.max(12, Math.round((domainCounts.exam / totalDomainNotes) * 100));
-  const mathPct = Math.max(6, 100 - aiPct - examPct);
-
-  const tileMotion = (index: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 12 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.34, delay: index * 0.055, ease: EASE },
-        };
+  const items: Array<{
+    id: Exclude<Mode, "idle">;
+    num: string;
+    href: string;
+    label: string;
+    meta: string;
+    liveDot?: boolean;
+  }> = [
+    {
+      id: "blog",
+      num: "01",
+      href: "/blog",
+      label: t("home.knowledge"),
+      meta: `${noteCount}`,
+    },
+    {
+      id: "portfolio",
+      num: "02",
+      href: "/portfolio",
+      label: t("home.projects"),
+      meta: `★ ${totalStars}`,
+    },
+    {
+      id: "relay",
+      num: "03",
+      href: "/api-relay",
+      label: t("home.relay"),
+      meta: relayReachable ? t("home.online") : "—",
+      liveDot: true,
+    },
+    {
+      id: "cv",
+      num: "04",
+      href: "/cv",
+      label: t("home.cv"),
+      meta: "PDF",
+    },
+  ];
 
   return (
-    <section className="bento-home" aria-label={t("home.landing")}>
-      <div className="bento-grid">
-        {/* Cell 1 (7 cols): Architectural Hero & Identity */}
-        <motion.article className="bento-card bento-hero-card" {...tileMotion(0)}>
-          <span className="bento-reg bento-reg-tl" aria-hidden="true">+</span>
-          <span className="bento-reg bento-reg-tr" aria-hidden="true">+</span>
-
-          <div className="bento-hero-top">
-            <div className="bento-status-pill">
-              <span className="bento-live-dot" aria-hidden="true" />
-              <span>
-                {english ? "SCNU · M.Eng. in Artificial Intelligence" : "华南师范大学 · 人工智能硕士在读"}
+    <section className="minimal-home" aria-label={t("home.landing")}>
+      <div className="minimal-home-grid">
+        <div className="minimal-home-copy">
+          <h1 className="minimal-title" aria-label="Tonkic">
+            {TITLE_CHARS.map((ch, idx) => (
+              <span className="minimal-char-mask" key={`${ch}-${idx}`} aria-hidden="true">
+                <motion.span
+                  className="minimal-char"
+                  initial={reduceMotion ? false : { y: "108%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.56,
+                    delay: reduceMotion ? 0 : idx * 0.038,
+                    ease: EASE_OUT,
+                  }}
+                >
+                  {ch}
+                </motion.span>
               </span>
-            </div>
-            <span className="bento-geo-tag">GUANGZHOU · CN</span>
-          </div>
-
-          <div className="bento-hero-body">
-            <div className="bento-title-row">
-              <h1 className="bento-display-title">Tonkic</h1>
-              <span className="bento-role-stamp">
-                {english ? "Backend & AI Infrastructure" : "后端开发 · AI 基础设施"}
-              </span>
-            </div>
-
-            <p className="bento-hero-lead">
-              {english
-                ? "Engineering high-concurrency multi-model LLM gateways, agent developer toolchains, and structured notes across AI, math, and computer systems."
-                : "专注于高并发多模型 API 网关、Agent 研发工具链，以及人工智能、数学与计算机系统底层知识沉淀。"}
-            </p>
-
-            <ul className="bento-stack-list" aria-label={english ? "Core tech stack" : "核心技术栈"}>
-              {STACK_TAGS.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bento-hero-actions">
-            <Link className="bento-cta primary" href="/blog">
-              <IconBook />
-              <span>{english ? `Explore Archive (${noteCount})` : `浏览知识库 (${noteCount})`}</span>
-              <IconArrowUpRight />
-            </Link>
-
-            <Link className="bento-cta" href="/cv">
-              <IconFileText />
-              <span>{english ? "Resume / PDF" : "个人简历 / PDF"}</span>
-            </Link>
-
-            <a className="bento-cta" href={githubUrl} target="_blank" rel="noreferrer">
-              <IconGithub />
-              <span>GitHub</span>
-              <IconArrowUpRight />
-            </a>
-
-            <button
-              aria-label={english ? `Copy email ${email}` : `复制邮箱 ${email}`}
-              className="bento-cta ghost"
-              onClick={() => copyToClipboard(email, "email")}
-              type="button"
-            >
-              {copiedTarget === "email" ? <IconCheck /> : <IconMail />}
-              <span aria-live="polite">
-                {copiedTarget === "email" ? (english ? "Email Copied" : "已复制邮箱") : email}
-              </span>
-            </button>
-          </div>
-        </motion.article>
-
-        {/* Cell 2 (5 cols): Anodized Dark Instrument Console (03 // Gateway Telemetry) */}
-        <motion.article className="bento-card bento-plate-card" {...tileMotion(1)}>
-          <header className="bento-card-head plate">
-            <div className="bento-head-title">
-              <IconTerminal />
-              <span>{english ? "03 // API GATEWAY" : "03 // API 中转网关"}</span>
-            </div>
-            <span className={`bento-probe-badge ${relayReachable ? "ok" : "warn"}`}>
-              <i aria-hidden="true" />
-              {relayReachable ? "200 OK · ONLINE" : "SNAPSHOT"}
-            </span>
-          </header>
-
-          <div className="bento-plate-kpis">
-            <div className="bento-kpi">
-              <span>{english ? "30D REQUESTS" : "近 30 日请求量"}</span>
-              <strong>136,034</strong>
-            </div>
-            <div className="bento-kpi">
-              <span>{english ? "30D TOKEN VOLUME" : "近 30 日 Token 吞吐"}</span>
-              <strong>11.82B</strong>
-            </div>
-          </div>
-
-          <button
-            aria-label={english ? "Copy health probe command" : "复制状态探测命令"}
-            className="bento-cmd-strip"
-            onClick={() => copyToClipboard(probeCmd, "curl")}
-            type="button"
-          >
-            <span className="bento-cmd-prompt">$</span>
-            <code>{probeCmd}</code>
-            <span className="bento-cmd-copy" aria-live="polite">
-              {copiedTarget === "curl" ? <IconCheck /> : <IconCopy />}
-              {copiedTarget === "curl" ? t("blog.copied") : t("blog.copy")}
-            </span>
-          </button>
-
-          <div className="bento-proto-pills" aria-label="Supported protocols">
-            <span>OpenAI Chat</span>
-            <span>Responses</span>
-            <span>Codex</span>
-            <span>Anthropic</span>
-            <span>SSE / WSS</span>
-          </div>
-
-          <Link className="bento-plate-footer" href="/api-relay">
-            <span>{english ? "Open Gateway Telemetry Console" : "查看网关状态与接入控制台"}</span>
-            <IconArrowUpRight />
-          </Link>
-        </motion.article>
-
-        {/* Cell 3 (5 cols): 01 // Knowledge Archive & Constellation Breakdown */}
-        <motion.article className="bento-card bento-archive-card" {...tileMotion(2)}>
-          <header className="bento-card-head">
-            <div className="bento-head-title">
-              <IconBook />
-              <h2>{english ? "01 // KNOWLEDGE ARCHIVE" : "01 // 知识库"}</h2>
-            </div>
-            <Link className="bento-head-link" href="/blog">
-              <span>{english ? `${noteCount} notes · Atlas` : `${noteCount} 篇 · 星图`}</span>
-              <IconArrowUpRight />
-            </Link>
-          </header>
-
-          <div className="bento-spectrum" aria-label={english ? "Notes by domain" : "知识库领域分布"}>
-            <div className="bento-spectrum-bar">
-              <span className="seg-ai" style={{ width: `${aiPct}%` }} />
-              <span className="seg-exam" style={{ width: `${examPct}%` }} />
-              <span className="seg-math" style={{ width: `${mathPct}%` }} />
-            </div>
-            <div className="bento-spectrum-legend">
-              <span>
-                <i className="dot-ai" aria-hidden="true" />
-                {english ? "CS & AI" : "计算机与 AI"} <b>{domainCounts.ai}</b>
-              </span>
-              <span>
-                <i className="dot-exam" aria-hidden="true" />
-                {english ? "408 & Systems" : "408 与系统"} <b>{domainCounts.exam}</b>
-              </span>
-              <span>
-                <i className="dot-math" aria-hidden="true" />
-                {english ? "Math" : "数学"} <b>{domainCounts.math}</b>
-              </span>
-            </div>
-          </div>
-
-          <div className="bento-note-list">
-            {featuredNotes.map((note, idx) => (
-              <Link className="bento-note-item" href={note.href} key={note.href}>
-                <span className="bento-row-idx">0{idx + 1}</span>
-                <strong>{note.title}</strong>
-                <small>{note.topic}</small>
-                <IconArrowUpRight />
-              </Link>
             ))}
-          </div>
-        </motion.article>
+          </h1>
 
-        {/* Cell 4 (4 cols): 02 // Open Source Repositories */}
-        <motion.article className="bento-card bento-repos-card" {...tileMotion(3)}>
-          <header className="bento-card-head">
-            <div className="bento-head-title">
-              <IconGitBranch />
-              <h2>{english ? "02 // OPEN SOURCE" : "02 // 开源项目"}</h2>
-            </div>
-            <Link className="bento-head-link" href="/portfolio">
-              <span className="bento-star-total">
-                <IconStar /> {totalStars} · {repoCount}
-              </span>
-              <IconArrowUpRight />
-            </Link>
-          </header>
+          <motion.p
+            className="minimal-bio"
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.2, ease: EASE_OUT }}
+          >
+            {english
+              ? "M.Eng. in AI · Building AI infrastructure and multi-model gateways."
+              : "人工智能硕士 · 专注于 AI 基础设施与多模型网关工程。"}
+          </motion.p>
 
-          <div className="bento-repo-list">
-            {topRepos.map((repo) => {
-              const dotColor = LANG_COLORS[repo.language] ?? "#6b655c";
+          <motion.nav
+            aria-label={english ? "Primary sections" : "核心入口"}
+            className="minimal-nav-list"
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            onMouseLeave={() => setHoveredId(null)}
+            transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : 0.28, ease: EASE_OUT }}
+          >
+            {items.map((item) => {
+              const active = hoveredId === item.id;
               return (
-                <Link className="bento-repo-item" href="/portfolio" key={repo.name}>
-                  <div className="bento-repo-top">
-                    <span className="bento-repo-name">
-                      <i style={{ background: dotColor }} aria-hidden="true" />
-                      <strong>{repo.name}</strong>
+                <Link
+                  className={`minimal-nav-row ${active ? "active" : ""}`}
+                  href={item.href}
+                  key={item.id}
+                  onBlur={() => setHoveredId((prev) => (prev === item.id ? null : prev))}
+                  onFocus={() => setHoveredId(item.id)}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                >
+                  {active ? (
+                    <motion.span
+                      aria-hidden="true"
+                      className="minimal-nav-glider"
+                      layoutId="minimal-nav-glider"
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", bounce: 0.12, duration: 0.38 }
+                      }
+                    />
+                  ) : null}
+
+                  <span className="minimal-nav-num">{item.num}</span>
+                  <strong className="minimal-nav-label">{item.label}</strong>
+
+                  <span className="minimal-nav-right">
+                    {item.liveDot ? (
+                      <i className={`minimal-dot ${relayReachable ? "online" : "offline"}`} aria-hidden="true" />
+                    ) : null}
+                    <span className="minimal-nav-meta">{item.meta}</span>
+                    <span className="minimal-arrow-slot" aria-hidden="true">
+                      <span className="minimal-arrow-a">↗</span>
+                      <span className="minimal-arrow-b">↗</span>
                     </span>
-                    <span className="bento-repo-stars">
-                      <IconStar />
-                      {repo.stars}
-                    </span>
-                  </div>
-                  <p>{english ? repo.summaryEn : repo.summaryZh}</p>
+                  </span>
                 </Link>
               );
             })}
-          </div>
-        </motion.article>
+          </motion.nav>
+        </div>
 
-        {/* Cell 5 (3 cols): 04 // Curriculum Vitae Timeline */}
-        <motion.article className="bento-card bento-cv-card" {...tileMotion(4)}>
-          <header className="bento-card-head">
-            <div className="bento-head-title">
-              <IconFileText />
-              <h2>{english ? "04 // RESUME" : "04 // 个人简历"}</h2>
-            </div>
-            <Link className="bento-head-link" href="/cv">
-              <span>A4 / PDF</span>
-              <IconArrowUpRight />
-            </Link>
-          </header>
-
-          <ol className="bento-timeline">
-            <li className="current">
-              <span className="bento-time">2025.09 – 2028.06</span>
-              <strong>{english ? "South China Normal Univ." : "华南师范大学"}</strong>
-              <small>{english ? "M.Eng. in AI · 211 / Double First-Class" : "人工智能硕士 · 211 / 双一流"}</small>
-            </li>
-            <li>
-              <span className="bento-time">2024.06 – 2024.10</span>
-              <strong>{english ? "China DataCom · Intern" : "中数通信息 · 后端实习"}</strong>
-              <small>{english ? "R&D Telemetry & Task Dashboard" : "研发效能与任务编排数据大屏"}</small>
-            </li>
-            <li>
-              <span className="bento-time">2021.09 – 2025.06</span>
-              <strong>{english ? "South China Agric. Univ." : "华南农业大学"}</strong>
-              <small>{english ? "B.Eng. Data Science · Double First-Class" : "数据科学本科 · 双一流"}</small>
-            </li>
-          </ol>
-
-          <Link className="bento-cv-footer" href="/cv">
-            <span>{english ? "Full CV & One-Page PDF" : "查阅完整简历与导出 PDF"}</span>
-            <IconArrowUpRight />
-          </Link>
-        </motion.article>
+        <motion.div
+          aria-hidden="true"
+          className="minimal-stage-wrap"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.14, ease: EASE_OUT }}
+        >
+          <KineticAstrolabe mode={hoveredId ?? "idle"} reduceMotion={Boolean(reduceMotion)} />
+        </motion.div>
       </div>
     </section>
   );
 }
 
-/* Crisp 1.75px stroke geometric inline SVG icons (ui-ux-pro-max: zero emoji icons) */
-function IconBook() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-    </svg>
-  );
-}
+function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const modeRef = useRef<Mode>(mode);
+  modeRef.current = mode;
 
-function IconTerminal() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="4 17 10 11 4 5" />
-      <line x1="12" y1="19" x2="20" y2="19" />
-    </svg>
-  );
-}
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-function IconGitBranch() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="6" y1="3" x2="6" y2="15" />
-      <circle cx="18" cy="6" r="3" />
-      <circle cx="6" cy="18" r="3" />
-      <path d="M18 9a9 9 0 0 1-9 9" />
-    </svg>
-  );
-}
+    const particles: Particle3D[] = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+      const [x, y, z] = targetPosition(i, PARTICLE_COUNT, modeRef.current, 0);
+      return {
+        x,
+        y,
+        z,
+        vx: 0,
+        vy: 0,
+        vz: 0,
+        accent: i % 9 === 0,
+        size: i % 9 === 0 ? 3.2 : i % 3 === 0 ? 2.2 : 1.55,
+      };
+    });
 
-function IconFileText() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-      <polyline points="14 2 14 8 20 8" />
-      <line x1="16" y1="13" x2="8" y2="13" />
-      <line x1="16" y1="17" x2="8" y2="17" />
-    </svg>
-  );
-}
+    const rot = {
+      x: 0.34,
+      y: -0.42,
+      vx: 0,
+      vy: 0.0042,
+    };
 
-function IconGithub() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+    };
 
-function IconMail() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    };
 
-function IconCopy() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </svg>
-  );
-}
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
 
-function IconCheck() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
+    let raf = 0;
+    const t0 = performance.now();
 
-function IconStar() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-    </svg>
-  );
-}
+    const draw = (now: number) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = Math.min(w, h) / 390;
+      const t = reduceMotion ? 0 : (now - t0) * 0.001;
+      const currentMode = modeRef.current;
 
-function IconArrowUpRight() {
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Outer precision astronomical dial & breathing rings
+      const outerR = Math.min(w, h) * 0.43;
+      ctx.strokeStyle = "rgba(22, 22, 21, 0.085)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.setLineDash([2, 6]);
+      ctx.strokeStyle = "rgba(22, 22, 21, 0.07)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR * 0.72, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 48 Rotating compass ticks around outer rim
+      const tickOffset = reduceMotion ? 0 : t * 0.06;
+      ctx.strokeStyle = "rgba(22, 22, 21, 0.16)";
+      ctx.beginPath();
+      for (let i = 0; i < 48; i += 1) {
+        const a = (i / 48) * Math.PI * 2 + tickOffset;
+        const inner = i % 6 === 0 ? outerR - 8 : outerR - 4;
+        ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+        ctx.lineTo(cx + Math.cos(a) * outerR, cy + Math.sin(a) * outerR);
+      }
+      ctx.stroke();
+
+      // Subtle center crosshair
+      ctx.strokeStyle = "rgba(22, 22, 21, 0.07)";
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy);
+      ctx.lineTo(cx + 12, cy);
+      ctx.moveTo(cx, cy - 12);
+      ctx.lineTo(cx, cy + 12);
+      ctx.stroke();
+
+      // Rotation momentum update (Apple-style continuous handoff)
+      if (!reduceMotion) {
+        if (!pointer.dragging) {
+          const baseSpin = currentMode === "cv" ? 0.0015 : 0.0042;
+          rot.vy += (baseSpin - rot.vy) * 0.04;
+          rot.vx *= 0.94;
+          rot.y += rot.vy;
+          rot.x += (0.32 + Math.sin(t * 0.45) * 0.14 - rot.x) * 0.03 + rot.vx;
+        }
+      }
+
+      const cosY = Math.cos(rot.y);
+      const sinY = Math.sin(rot.y);
+      const cosX = Math.cos(rot.x);
+      const sinX = Math.sin(rot.x);
+
+      // Update particle spring physics & project 3D -> 2D
+      const projected: Array<{ sx: number; sy: number; z: number; depth: number; p: Particle3D }> = [];
+
+      for (let i = 0; i < PARTICLE_COUNT; i += 1) {
+        const p = particles[i];
+        const [tx, ty, tz] = targetPosition(i, PARTICLE_COUNT, currentMode, t);
+
+        if (reduceMotion) {
+          p.x = tx;
+          p.y = ty;
+          p.z = tz;
+        } else {
+          // Critically-damped spring morphing
+          const stiffness = 0.075;
+          const damping = 0.78;
+          p.vx = (p.vx + (tx - p.x) * stiffness) * damping;
+          p.vy = (p.vy + (ty - p.y) * stiffness) * damping;
+          p.vz = (p.vz + (tz - p.z) * stiffness) * damping;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.z += p.vz;
+        }
+
+        // Rotate Y then X
+        const rx = p.x * cosY - p.z * sinY;
+        const rz1 = p.x * sinY + p.z * cosY;
+        const ry = p.y * cosX - rz1 * sinX;
+        const rz = p.y * sinX + rz1 * cosX;
+
+        const fov = 440;
+        const perspective = fov / (fov + rz * scale);
+        let sx = cx + rx * scale * perspective;
+        let sy = cy + ry * scale * perspective;
+
+        // Subtle cursor magnetic push
+        if (!pointer.dragging && pointer.x > 0) {
+          const dx = sx - pointer.x;
+          const dy = sy - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 96 && dist > 0.1) {
+            const push = ((96 - dist) / 96) * 16;
+            sx += (dx / dist) * push;
+            sy += (dy / dist) * push;
+          }
+        }
+
+        projected.push({ sx, sy, z: rz, depth: perspective, p });
+      }
+
+      // Draw fine structural filaments between nearby projected nodes
+      const maxDist = (currentMode === "portfolio" ? 76 : currentMode === "relay" ? 68 : 74) * scale;
+      const maxDistSq = maxDist * maxDist;
+
+      for (let i = 0; i < projected.length; i += 1) {
+        const a = projected[i];
+        let links = 0;
+        for (let j = i + 1; j < projected.length; j += 1) {
+          if (links >= 3) break;
+          const b = projected[j];
+          const dx = a.sx - b.sx;
+          const dy = a.sy - b.sy;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < maxDistSq) {
+            links += 1;
+            const alpha = (1 - Math.sqrt(dSq) / maxDist) * 0.24 * Math.min(1.15, (a.depth + b.depth) * 0.5);
+            const isVermilionEdge = a.p.accent && b.p.accent;
+            ctx.strokeStyle = isVermilionEdge
+              ? `rgba(201, 61, 30, ${(alpha * 1.8).toFixed(3)})`
+              : `rgba(22, 22, 21, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = isVermilionEdge ? 1.15 : 0.75;
+            ctx.beginPath();
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Sort back-to-front by z depth for crisp occlusion
+      projected.sort((a, b) => b.z - a.z);
+
+      for (const item of projected) {
+        const { sx, sy, depth, p } = item;
+        const r = Math.max(1.1, p.size * depth * scale);
+        const alpha = Math.max(0.22, Math.min(0.95, (depth - 0.62) * 1.65));
+
+        if (p.accent) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201, 61, 30, ${(alpha * 0.16).toFixed(3)})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201, 61, 30, ${Math.min(1, alpha + 0.15).toFixed(3)})`;
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(22, 22, 21, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+
+      if (!reduceMotion) {
+        raf = window.requestAnimationFrame(draw);
+      }
+    };
+
+    raf = window.requestAnimationFrame(draw);
+
+    const onPointerDown = (e: PointerEvent) => {
+      canvas.setPointerCapture(e.pointerId);
+      pointer.dragging = true;
+      pointer.lastX = e.clientX;
+      pointer.lastY = e.clientY;
+      canvas.style.cursor = "grabbing";
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+
+      if (pointer.dragging) {
+        const dx = e.clientX - pointer.lastX;
+        const dy = e.clientY - pointer.lastY;
+        pointer.lastX = e.clientX;
+        pointer.lastY = e.clientY;
+        rot.vy = dx * 0.008;
+        rot.vx = dy * 0.008;
+        rot.y += rot.vy;
+        rot.x = Math.max(-1.2, Math.min(1.2, rot.x + rot.vx));
+        if (reduceMotion) {
+          window.cancelAnimationFrame(raf);
+          raf = window.requestAnimationFrame(draw);
+        }
+      }
+    };
+
+    const onPointerUp = () => {
+      pointer.dragging = false;
+      canvas.style.cursor = "grab";
+    };
+
+    const onPointerLeave = () => {
+      pointer.dragging = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
+      canvas.style.cursor = "grab";
+    };
+
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("pointerleave", onPointerLeave);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      ro.disconnect();
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, [reduceMotion]);
+
   return (
-    <svg className="bento-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="7" y1="17" x2="17" y2="7" />
-      <polyline points="7 7 17 7 17 17" />
-    </svg>
+    <div className="kinetic-astrolabe" ref={wrapRef}>
+      <canvas ref={canvasRef} />
+    </div>
   );
 }
