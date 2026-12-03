@@ -17,10 +17,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const sectionKey = isBlog ? "/blog" : pathname;
 
   return (
-    <div className={`site-frame ${isBlog ? "site-frame-blog" : ""}`}>
+    <div className="site-frame">
       <header className="site-header">
         <Link className="brand-mark" href="/" aria-label={`Tonkic ${t("nav.home")}`}>
-          <span className="brand-dot" aria-hidden="true" />
+          <span className="brand-stamp" aria-hidden="true" />
           <span>{siteProfile.name}</span>
         </Link>
 
@@ -35,15 +35,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   key={item.href}
                 >
+                  <span className="nav-link-label">{t(item.labelKey)}</span>
                   {active ? (
                     <motion.span
                       aria-hidden="true"
-                      className="nav-active-bg"
-                      layoutId="nav-active-bg"
-                      transition={{ duration: reduceMotion ? 0 : 0.36, ease: EASE }}
+                      className="nav-active-rule"
+                      layoutId="nav-active-rule"
+                      transition={{ duration: reduceMotion ? 0 : 0.28, ease: EASE }}
                     />
                   ) : null}
-                  <span className="nav-link-label">{t(item.labelKey)}</span>
                 </Link>
               );
             })}
@@ -55,15 +55,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <motion.main
         id="main-content"
         key={sectionKey}
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.42, ease: EASE }}
+        initial={reduceMotion ? false : { opacity: 0, transform: "translateY(8px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)" }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, ease: EASE }}
       >
         {children}
       </motion.main>
 
       <footer className="site-footer">
-        <span>© {new Date().getFullYear()} {siteProfile.name}</span>
+        <span>© {new Date().getFullYear()} {siteProfile.name} · GUANGZHOU</span>
         <div>
           <Link href="/academic">{t("nav.academic")}</Link>
           <a href={siteProfile.github} target="_blank" rel="noreferrer">GitHub ↗</a>

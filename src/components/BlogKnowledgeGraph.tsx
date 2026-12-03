@@ -16,21 +16,16 @@ type PositionedNode = BlogGraphNode & {
 };
 
 const DOMAIN_COLORS: Record<GraphDomain, string> = {
-  ai: "#8be8ff",
-  exam: "#9cf2b6",
-  math: "#f7c873",
+  ai: "#e05a3a",
+  exam: "#5ec294",
+  math: "#e8b954",
 };
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 const computeLayout = (data: BlogGraphData) => {
-  const hubs = data.nodes.filter((n) => n.kind === "hub");
+  const hubs = [...data.nodes.filter((n) => n.kind === "hub")].sort((a, b) => b.weight - a.weight);
   const notes = data.nodes.filter((n) => n.kind === "note");
-
-  const domainOrder: GraphDomain[] = ["ai", "exam", "math"];
-  const sortedHubs = [...hubs].sort(
-    (a, b) => domainOrder.indexOf(a.domain) - domainOrder.indexOf(b.domain) || b.weight - a.weight,
-  );
 
   const positioned = new Map<string, PositionedNode>();
   const hubChildren = new Map<string, BlogGraphNode[]>();
@@ -44,14 +39,13 @@ const computeLayout = (data: BlogGraphData) => {
     }
   }
 
-  const hubTotal = Math.max(sortedHubs.length, 1);
-  sortedHubs.forEach((hub, index) => {
-    const angle = (index / hubTotal) * Math.PI * 2 - Math.PI / 2;
-    const ringRadius = hub.domain === "ai" ? 175 + (index % 2) * 58 : hub.domain === "exam" ? 235 : 210;
-    const x = Math.cos(angle) * ringRadius * 1.32;
-    const y = Math.sin(angle) * ringRadius * 0.88;
-    const r = Math.min(11, 5.5 + Math.sqrt(hub.weight) * 0.65);
+  // Concentric two-tier layout: top 4 largest hubs occupy the inner core (eliminating hollow center),
+  // remaining hubs distribute cleanly along an elliptical outer belt weighted by cluster size.
+  const coreHubs = hubs.slice(0, 4);
+  const outerHubs = hubs.slice(4);
 
+  const placeHubAndNotes = (hub: BlogGraphNode, x: number, y: number, index: number, spreadScale: number) => {
+    const r = Math.min(10, 5 + Math.sqrt(hub.weight) * 0.58);
     positioned.set(hub.id, {
       ...hub,
       x,
@@ -59,29 +53,53 @@ const computeLayout = (data: BlogGraphData) => {
       baseX: x,
       baseY: y,
       r,
-      phase: index * 0.9,
+      phase: index * 0.85,
     });
 
     const children = hubChildren.get(hub.id) ?? [];
     children.forEach((child, childIdx) => {
-      const a = childIdx * GOLDEN_ANGLE + angle;
-      const dist = 16 + Math.sqrt(childIdx + 1) * 11.5;
-      const nx = x + Math.cos(a) * dist;
-      const ny = y + Math.sin(a) * dist;
+      const a = childIdx * GOLDEN_ANGLE + index * 0.6;
+      const dist = (13 + Math.sqrt(childIdx + 1) * 9.2) * spreadScale;
+      const nx = x + Math.cos(a) * dist * 1.15;
+      const ny = y + Math.sin(a) * dist * 0.88;
       positioned.set(child.id, {
         ...child,
         x: nx,
         y: ny,
         baseX: nx,
         baseY: ny,
-        r: Math.min(6.2, 2.7 + (child.weight - 1) * 0.85),
+        r: Math.min(5.6, 2.5 + (child.weight - 1) * 0.8),
         phase: (index * 7 + childIdx) * 0.37,
       });
     });
+  };
+
+  coreHubs.forEach((hub, i) => {
+    const angle = (i / Math.max(coreHubs.length, 1)) * Math.PI * 2 - Math.PI * 0.72;
+    const rx = 152;
+    const ry = 46;
+    placeHubAndNotes(hub, Math.cos(angle) * rx, Math.sin(angle) * ry, i, 0.96);
   });
 
-  // Pull cross-referenced notes gently toward each other
-  for (let iter = 0; iter < 12; iter += 1) {
+  const domainOrder: GraphDomain[] = ["ai", "exam", "math"];
+  const sortedOuter = [...outerHubs].sort(
+    (a, b) => domainOrder.indexOf(a.domain) - domainOrder.indexOf(b.domain) || b.weight - a.weight,
+  );
+  const totalOuterWeight = sortedOuter.reduce((sum, h) => sum + Math.sqrt(h.weight) + 1.4, 0) || 1;
+  let accum = 0;
+
+  sortedOuter.forEach((hub, i) => {
+    const span = Math.sqrt(hub.weight) + 1.4;
+    const frac = (accum + span / 2) / totalOuterWeight;
+    accum += span;
+    const angle = frac * Math.PI * 2 - Math.PI / 2;
+    const stagger = i % 2 === 0 ? 1 : 0.84;
+    const rx = 385 * stagger;
+    const ry = 128 * stagger;
+    placeHubAndNotes(hub, Math.cos(angle) * rx, Math.sin(angle) * ry, i + 4, 0.9);
+  });
+
+  for (let iter = 0; iter < 10; iter += 1) {
     for (const edge of data.edges) {
       if (edge.kind !== "ref") continue;
       const a = positioned.get(edge.source);
@@ -89,10 +107,10 @@ const computeLayout = (data: BlogGraphData) => {
       if (!a || !b) continue;
       const dx = b.baseX - a.baseX;
       const dy = b.baseY - a.baseY;
-      a.baseX += dx * 0.035;
-      a.baseY += dy * 0.035;
-      b.baseX -= dx * 0.035;
-      b.baseY -= dy * 0.035;
+      a.baseX += dx * 0.03;
+      a.baseY += dy * 0.03;
+      b.baseX -= dx * 0.03;
+      b.baseY -= dy * 0.03;
       a.x = a.baseX;
       a.y = a.baseY;
       b.x = b.baseX;
@@ -118,6 +136,14 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
 
   const nodes = useMemo(() => computeLayout(data), [data]);
 
+  const primaryLabelIds = useMemo(() => {
+    const topHubs = [...data.nodes.filter((n) => n.kind === "hub")]
+      .sort((a, b) => b.weight - a.weight)
+      .slice(0, 9)
+      .map((n) => n.id);
+    return new Set(topHubs);
+  }, [data.nodes]);
+
   const counts = useMemo(() => {
     let ai = 0;
     let exam = 0;
@@ -128,7 +154,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
       else if (n.domain === "exam") exam += 1;
       else math += 1;
     }
-    return { all: ai + exam + math, ai, exam, math };
+    return { ai, exam, math };
   }, [data.nodes]);
 
   const adjacency = useMemo(() => {
@@ -203,21 +229,21 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
       const height = canvas.height / dpr;
       const cam = cameraRef.current;
 
-      const lerpFactor = reduceMotion ? 1 : 0.12;
+      const lerpFactor = reduceMotion ? 1 : 0.14;
       cam.x += (cam.targetX - cam.x) * lerpFactor;
       cam.y += (cam.targetY - cam.y) * lerpFactor;
       cam.zoom += (cam.targetZoom - cam.zoom) * lerpFactor;
 
       const elapsed = now - mountTime;
-      const introProgress = reduceMotion ? 1 : Math.min(1, elapsed / 900);
+      const introProgress = reduceMotion ? 1 : Math.min(1, elapsed / 750);
       const introEase = 1 - Math.pow(1 - introProgress, 4);
 
       const animateDrift = !reduceMotion && !paused;
       const tSec = now * 0.001;
 
       for (const node of nodes) {
-        const driftX = animateDrift ? Math.cos(tSec * 0.55 + node.phase) * (node.kind === "hub" ? 1.2 : 2.2) : 0;
-        const driftY = animateDrift ? Math.sin(tSec * 0.48 + node.phase) * (node.kind === "hub" ? 1.2 : 2.2) : 0;
+        const driftX = animateDrift ? Math.cos(tSec * 0.52 + node.phase) * (node.kind === "hub" ? 0.9 : 1.8) : 0;
+        const driftY = animateDrift ? Math.sin(tSec * 0.45 + node.phase) * (node.kind === "hub" ? 0.9 : 1.8) : 0;
         node.x = (node.baseX + driftX) * introEase;
         node.y = (node.baseY + driftY) * introEase;
       }
@@ -226,7 +252,24 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
-      const scale = Math.min(width / 760, height / 520) * cam.zoom;
+      // Subtle anodized instrument reticle & orbital guides
+      ctx.strokeStyle = "rgba(243, 239, 230, 0.045)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.moveTo(width / 2, 0);
+      ctx.lineTo(width / 2, height);
+      ctx.stroke();
+
+      ctx.font = "500 10px monospace";
+      ctx.fillStyle = "rgba(243, 239, 230, 0.34)";
+      ctx.textAlign = "left";
+      ctx.fillText(`ATLAS // ${counts.ai + counts.exam + counts.math} NODES`, 14, height - 11);
+      ctx.textAlign = "right";
+      ctx.fillText(`SCALE ${cam.zoom.toFixed(2)}x`, width - 14, height - 11);
+
+      const scale = Math.min(width / 920, height / 345) * cam.zoom;
       const centerX = width / 2 + cam.x * scale;
       const centerY = height / 2 + cam.y * scale;
 
@@ -239,7 +282,6 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
         return true;
       };
 
-      // Draw edges
       for (const edge of data.edges) {
         const a = nodeMap.get(edge.source);
         const b = nodeMap.get(edge.target);
@@ -253,19 +295,18 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
         ctx.lineTo(centerX + b.x * scale, centerY + b.y * scale);
 
         if (activePair) {
-          ctx.strokeStyle = edge.kind === "ref" ? "rgba(247, 200, 115, 0.85)" : "rgba(139, 232, 255, 0.65)";
+          ctx.strokeStyle = edge.kind === "ref" ? "rgba(232, 185, 84, 0.92)" : "rgba(224, 90, 58, 0.78)";
           ctx.lineWidth = edge.kind === "ref" ? 1.6 : 1.15;
         } else if (!visibleCluster || hoveredId) {
-          ctx.strokeStyle = "rgba(244, 240, 232, 0.025)";
+          ctx.strokeStyle = "rgba(243, 239, 230, 0.03)";
           ctx.lineWidth = 0.6;
         } else {
-          ctx.strokeStyle = edge.kind === "ref" ? "rgba(247, 200, 115, 0.24)" : "rgba(244, 240, 232, 0.075)";
+          ctx.strokeStyle = edge.kind === "ref" ? "rgba(232, 185, 84, 0.28)" : "rgba(243, 239, 230, 0.085)";
           ctx.lineWidth = edge.kind === "ref" ? 1 : 0.7;
         }
         ctx.stroke();
       }
 
-      // Draw nodes
       for (const node of nodes) {
         const sx = centerX + node.x * scale;
         const sy = centerY + node.y * scale;
@@ -281,12 +322,12 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
 
         if ((node.kind === "hub" || isHovered) && !dimmed) {
           ctx.beginPath();
-          ctx.arc(sx, sy, radius * 2.3, 0, Math.PI * 2);
+          ctx.arc(sx, sy, radius * 2.2, 0, Math.PI * 2);
           ctx.fillStyle = node.domain === "ai"
-            ? "rgba(139, 232, 255, 0.13)"
+            ? "rgba(224, 90, 58, 0.16)"
             : node.domain === "exam"
-              ? "rgba(156, 242, 182, 0.13)"
-              : "rgba(247, 200, 115, 0.14)";
+              ? "rgba(94, 194, 148, 0.15)"
+              : "rgba(232, 185, 84, 0.16)";
           ctx.fill();
         }
 
@@ -296,11 +337,16 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
         ctx.fillStyle = isHovered ? "#ffffff" : color;
         ctx.fill();
 
-        if (node.kind === "hub" && !dimmed) {
-          ctx.font = `600 ${Math.max(10, Math.min(12, 11 * Math.pow(cam.zoom, 0.2)))}px var(--font-sans), sans-serif`;
-          ctx.fillStyle = "rgba(244, 240, 232, 0.88)";
+        const showHubLabel =
+          node.kind === "hub" &&
+          !dimmed &&
+          (primaryLabelIds.has(node.id) || isHovered || cam.zoom > 1.25 || activeDomain !== "all" || Boolean(focusedTopic));
+
+        if (showHubLabel) {
+          ctx.font = `600 ${Math.max(10, Math.min(11.5, 10.5 * Math.pow(cam.zoom, 0.2)))}px var(--font-sans), sans-serif`;
+          ctx.fillStyle = "rgba(243, 239, 230, 0.92)";
           ctx.textAlign = "center";
-          ctx.fillText(node.label, sx, sy - radius - 6);
+          ctx.fillText(node.label, sx, sy - radius - 5);
         }
       }
 
@@ -324,7 +370,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
       const mx = clientX - rect.left;
       const my = clientY - rect.top;
       const cam = cameraRef.current;
-      const scale = Math.min(rect.width / 760, rect.height / 520) * cam.zoom;
+      const scale = Math.min(rect.width / 920, rect.height / 345) * cam.zoom;
       const centerX = rect.width / 2 + cam.x * scale;
       const centerY = rect.height / 2 + cam.y * scale;
 
@@ -362,7 +408,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
         const dy = event.clientY - dragRef.current.startY;
         if (Math.hypot(dx, dy) > 4) dragRef.current.moved = true;
         const rect = canvas.getBoundingClientRect();
-        const scale = Math.min(rect.width / 760, rect.height / 520) * cameraRef.current.zoom;
+        const scale = Math.min(rect.width / 920, rect.height / 345) * cameraRef.current.zoom;
         cameraRef.current.targetX = dragRef.current.camStartX + dx / scale;
         cameraRef.current.targetY = dragRef.current.camStartY + dy / scale;
         canvas.style.cursor = "grabbing";
@@ -430,7 +476,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
       canvas.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("wheel", onWheel);
     };
-  }, [activeDomain, adjacency, data.edges, focusedTopic, nodes, paused, reduceMotion, router]);
+  }, [activeDomain, adjacency, counts.ai, counts.exam, counts.math, data.edges, focusedTopic, nodes, paused, primaryLabelIds, reduceMotion, router]);
 
   const selectDomain = (domain: "all" | GraphDomain) => {
     setFocusedTopic(null);
@@ -451,7 +497,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
         <div className="vault-graph-tabs" role="tablist" aria-label="Knowledge domains">
           {(
             [
-              { id: "all", label: t("blog.graphAll"), count: counts.all },
+              { id: "all", label: t("blog.graphAll") },
               { id: "ai", label: t("blog.graphAi"), count: counts.ai, dot: DOMAIN_COLORS.ai },
               { id: "exam", label: t("blog.graphExam"), count: counts.exam, dot: DOMAIN_COLORS.exam },
               { id: "math", label: t("blog.graphMath"), count: counts.math, dot: DOMAIN_COLORS.math },
@@ -469,7 +515,7 @@ export function BlogKnowledgeGraph({ data }: { data: BlogGraphData }) {
               >
                 {"dot" in item ? <i style={{ background: item.dot }} aria-hidden="true" /> : null}
                 <span>{item.label}</span>
-                <small>{item.count}</small>
+                {"count" in item ? <small>{item.count}</small> : null}
               </button>
             );
           })}

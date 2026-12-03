@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import relaySnapshotData from "@/data/relay-snapshot.json";
 import { siteProfile } from "@/data/site-config";
+import { PageHero } from "@/components/PageHero";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { Locale } from "@/i18n/config";
 import type { MessagePath } from "@/i18n/messages";
@@ -26,8 +26,7 @@ type RelayHealth = {
 const relaySnapshot = relaySnapshotData as RelaySnapshot;
 const relayOrigin = siteProfile.publicRelayUrl.replace(/\/$/, "");
 const liveHealthUrl = `${relayOrigin}${siteProfile.relayHealthPath}`;
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+const sampleCurl = `curl -i ${liveHealthUrl}`;
 
 const formatCheckedAt = (value: string | null, locale: Locale, fallback: string) => {
   if (!value) return fallback;
@@ -60,10 +59,10 @@ const buildSnapshotHealth = (locale: Locale, t: (path: MessagePath) => string): 
 };
 
 export function ApiRelayDashboard() {
-  const reduceMotion = useReducedMotion();
   const { locale, t } = useLanguage();
+  const english = locale === "en";
   const [liveHealth, setLiveHealth] = useState<RelayHealth | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<"url" | "curl" | null>(null);
 
   useEffect(() => {
     if (!siteProfile.relayBrowserProbeEnabled) {
@@ -121,26 +120,39 @@ export function ApiRelayDashboard() {
 
   const health = liveHealth ?? buildSnapshotHealth(locale, t);
 
-  const copyOrigin = async () => {
+  const copyValue = async (value: string, key: "url" | "curl") => {
     try {
-      await navigator.clipboard.writeText(relayOrigin);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey(null), 1400);
     } catch {
       // Ignore clipboard failure
     }
   };
 
+  const protocols = [
+    { name: "OpenAI Chat Completions", route: "POST /v1/chat/completions", mode: "JSON / SSE" },
+    { name: "OpenAI Responses & Codex", route: "POST /v1/responses", mode: "SSE / Tool Call" },
+    { name: "Anthropic Messages Relay", route: "POST /v1/messages", mode: "Protocol Adapter" },
+    { name: "Realtime & Stream Multiplex", route: "WSS / SSE", mode: "Chunked Relay" },
+  ];
+
   return (
-    <div className="dashboard-shell">
-      <motion.section
-        className="relay-gateway-frame"
-        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.52, ease: EASE }}
-      >
-        <header className="relay-gateway-topline">
-          <p className="eyebrow">03 — Gateway</p>
+    <div className="page-stack">
+      <PageHero
+        eyebrow="03 — Gateway Telemetry"
+        title={
+          <>
+            <span data-lang="zh">API 中转</span>
+            <span data-lang="en">API Relay</span>
+          </>
+        }
+        outline="GATEWAY"
+      />
+
+      <section className="relay-instrument-plate" aria-label="Gateway instrument console">
+        <header className="relay-console-bar">
+          <span className="relay-console-id">NODE // GO-GATEWAY-01 · GET {siteProfile.relayHealthPath}</span>
           <div aria-live="polite" className={`relay-health ${health.tone}`} role="status">
             <span className="relay-health-dot" aria-hidden="true" />
             <strong>{health.label}</strong>
@@ -148,33 +160,76 @@ export function ApiRelayDashboard() {
           </div>
         </header>
 
-        <div className="relay-gateway-body">
-          <h1 className="relay-gateway-title" aria-label="Model API Relay">
-            <span>MODEL API</span>
-            <span>RELAY</span>
-          </h1>
-          <div className="relay-landing-meta">
-            <span>OPENAI / RESPONSES</span>
-            <span>SSE & WEBSOCKET</span>
-            <span>MULTI-PROVIDER</span>
+        <div className="relay-metrics-deck">
+          <div className="relay-metric-cell">
+            <span>{english ? "30D REQUESTS" : "近 30 日请求量"}</span>
+            <strong>136,034</strong>
+          </div>
+          <div className="relay-metric-cell">
+            <span>{english ? "30D TOKEN VOLUME" : "近 30 日 Token 吞吐"}</span>
+            <strong>11.82B</strong>
+          </div>
+          <div className="relay-metric-cell">
+            <span>{english ? "STATUS PROBE" : "探针状态"}</span>
+            <strong className={health.tone === "online" ? "probe-ok" : "probe-warn"}>
+              {health.tone === "online" ? "200 OK" : "OFFLINE"}
+            </strong>
           </div>
         </div>
 
-        <footer className="relay-gateway-footer">
-          <a className="relay-launch" href={siteProfile.publicRelayUrl} target="_blank" rel="noreferrer">
-            <span className="relay-launch-copy">
-              <small>TONKICAPI.XYZ</small>
-              <strong>{t("relay.open")}</strong>
-            </span>
-            <span className="relay-launch-arrow" aria-hidden="true">↗</span>
-          </a>
+        <div className="relay-console-grid">
+          <div className="relay-protocol-panel">
+            <div className="relay-subhead">{english ? "PROTOCOL MATRIX" : "兼容协议矩阵"}</div>
+            <div className="relay-protocol-list">
+              {protocols.map((item) => (
+                <div className="relay-protocol-row" key={item.name}>
+                  <span className="relay-proto-name">
+                    <i aria-hidden="true" />
+                    {item.name}
+                  </span>
+                  <code>{item.route}</code>
+                  <small>{item.mode}</small>
+                </div>
+              ))}
+            </div>
+          </div>
 
-          <button className="relay-endpoint-surface" onClick={copyOrigin} type="button">
-            <span>{copied ? t("relay.copiedUrl") : t("relay.address")}</span>
-            <code>{relayOrigin}</code>
-          </button>
-        </footer>
-      </motion.section>
+          <div className="relay-access-panel">
+            <div className="relay-subhead">{english ? "QUICK ACCESS" : "接入端点"}</div>
+
+            <button
+              className="relay-copy-box"
+              onClick={() => copyValue(`${relayOrigin}/v1`, "url")}
+              type="button"
+            >
+              <div>
+                <span>BASE URL</span>
+                <code>{relayOrigin}/v1</code>
+              </div>
+              <em>{copiedKey === "url" ? t("relay.copiedUrl") : t("blog.copy")}</em>
+            </button>
+
+            <button
+              className="relay-copy-box"
+              onClick={() => copyValue(sampleCurl, "curl")}
+              type="button"
+            >
+              <div>
+                <span>CURL PROBE</span>
+                <code>{sampleCurl}</code>
+              </div>
+              <em>{copiedKey === "curl" ? t("relay.copiedUrl") : t("blog.copy")}</em>
+            </button>
+
+            <a className="relay-launch" href={siteProfile.publicRelayUrl} target="_blank" rel="noreferrer">
+              <span className="relay-launch-copy">
+                <strong>{t("relay.open")}</strong>
+              </span>
+              <span className="relay-launch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

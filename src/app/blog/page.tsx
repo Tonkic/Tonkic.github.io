@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BlogKnowledgeGraph } from "@/components/BlogKnowledgeGraph";
 import { LocalizedText } from "@/components/LocalizedText";
 import { messages } from "@/i18n/messages";
-import { blogGraphData, blogListEntries } from "@/lib/blog-source";
+import { blogGraphData, blogListEntries, curatedBlogEntries } from "@/lib/blog-source";
 
 export const metadata = {
   title: "Blog",
@@ -11,35 +11,40 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  const featuredNotes = blogListEntries
-    .filter((entry) => entry.summary && entry.summary.length > 20)
-    .slice(0, 8);
-
   return (
     <div className="blog-workspace-home">
-      <header className="blog-workspace-header">
-        <h1>
-          <span data-lang="zh">知识库</span>
-          <span data-lang="en">Knowledge Base</span>
-        </h1>
-        <span className="blog-workspace-count">{blogListEntries.length}</span>
+      <header className="editorial-masthead blog-masthead">
+        <div className="editorial-masthead-meta">
+          <span className="eyebrow">01 — Knowledge Archive</span>
+          <span className="editorial-masthead-sub">{blogListEntries.length} NOTES</span>
+        </div>
+        <div className="editorial-masthead-main">
+          <h1 className="editorial-title">
+            <span data-lang="zh">知识库</span>
+            <span data-lang="en">Knowledge Base</span>
+          </h1>
+        </div>
       </header>
 
       <BlogKnowledgeGraph data={blogGraphData} />
 
-      {featuredNotes.length > 0 ? (
+      {curatedBlogEntries.length > 0 ? (
         <section className="blog-index-section">
           <h2 className="blog-index-section-title">
             <LocalizedText text={{ zh: messages.zh.blog.featured, en: messages.en.blog.featured }} />
           </h2>
           <div className="blog-note-index">
-            {featuredNotes.map((entry) => (
+            {curatedBlogEntries.map((entry, idx) => (
               <Link className="blog-note-row" href={entry.href} key={entry.slug}>
+                <span className="blog-note-num">{String(idx + 1).padStart(2, "0")}</span>
                 <div className="blog-note-row-main">
-                  <strong>{entry.title}</strong>
-                  <span>{entry.tags?.slice(0, 2).join(" / ") || "Note"}</span>
+                  <div className="blog-note-row-head">
+                    <strong>{entry.title}</strong>
+                    <span>{entry.tags?.slice(0, 3).join(" / ") || "Note"}</span>
+                  </div>
+                  {entry.summary ? <p>{entry.summary.slice(0, 76)}</p> : null}
                 </div>
-                <i aria-hidden="true">→</i>
+                <i aria-hidden="true">↗</i>
               </Link>
             ))}
           </div>

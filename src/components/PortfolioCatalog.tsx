@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { LocalizedText } from "@/components/LocalizedText";
 import { useLanguage } from "@/components/LanguageProvider";
 import { enrichGitHubRepo, type GitHubRepoSnapshotItem } from "@/data/site";
@@ -26,11 +25,13 @@ const CACHE_KEY = "tonkic-github-repos-v1";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const LANG_COLORS: Record<string, string> = {
-  Go: "#00ADD8",
-  Python: "#4B8BBE",
-  TypeScript: "#3178C6",
-  JavaScript: "#F1E05A",
-  Java: "#E07A5F",
+  Go: "#007d9c",
+  Python: "#3572A5",
+  TypeScript: "#2b6cb0",
+  JavaScript: "#b7791f",
+  Java: "#b04b2f",
+  Rust: "#a34828",
+  Markdown: "#524e48",
 };
 
 const sortAndNormalizeRepos = (rawRepos: GitHubApiRepo[]): GitHubRepoSnapshotItem[] =>
@@ -63,7 +64,6 @@ export function PortfolioCatalog({
   initialRepos: GitHubRepoSnapshotItem[];
 }) {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
   const [repos, setRepos] = useState<GitHubRepoSnapshotItem[]>(initialRepos);
   const [includeForks, setIncludeForks] = useState(false);
 
@@ -154,73 +154,64 @@ export function PortfolioCatalog({
         <span className="portfolio-star-summary">★ {totalStars}</span>
       </div>
 
-      <div className="portfolio-grid">
+      <div className="repo-ledger">
         {visibleItems.map(({ repo, entry }, index) => {
           const stars = entry.stars ?? 0;
           const forks = entry.forks ?? 0;
-          const langColor = repo.language ? LANG_COLORS[repo.language] ?? "#948c82" : null;
+          const primaryLang = repo.language || "Markdown";
+          const langColor = LANG_COLORS[primaryLang] ?? "#6b655c";
 
           return (
-            <motion.article
-              className="portfolio-card"
-              key={entry.slug}
-              layout={!reduceMotion}
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.32, delay: reduceMotion ? 0 : Math.min(index * 0.035, 0.25) }}
-            >
-              <div className="portfolio-card-top">
-                <div className="portfolio-card-badges">
-                  <span className="portfolio-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span className={`portfolio-star-badge ${stars > 0 ? "has-stars" : ""}`} aria-label={`${stars} stars`}>
-                    ★ {stars}
-                  </span>
-                  {forks > 0 ? (
-                    <span className="portfolio-fork-count" aria-label={`${forks} forks`}>
-                      ⑂ {forks}
-                    </span>
-                  ) : null}
-                  {entry.isFork ? <span className="portfolio-fork-pill">{t("portfolio.forkBadge")}</span> : null}
-                </div>
-                <span className="portfolio-card-corner" aria-hidden="true">↗</span>
-              </div>
+            <article className="repo-ledger-row" key={entry.slug}>
+              <span className="repo-rank">{String(index + 1).padStart(2, "0")}</span>
 
-              <div className="portfolio-card-main">
-                <h3>
-                  <a
-                    className="portfolio-card-title-link"
-                    href={entry.sourceUrl ?? entry.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {entry.title}
-                  </a>
-                </h3>
+              <div className="repo-main">
+                <div className="repo-heading">
+                  <h3>
+                    <a
+                      className="repo-title-link"
+                      href={entry.sourceUrl ?? entry.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {entry.title}
+                    </a>
+                  </h3>
+                  {entry.isFork ? <span className="repo-fork-tag">{t("portfolio.forkBadge")}</span> : null}
+                </div>
                 <p>
                   <LocalizedText text={{ zh: entry.summary, en: entry.summaryEn ?? entry.summary }} />
                 </p>
               </div>
 
-              <div className="portfolio-card-footer">
-                <div className="portfolio-meta-tags">
-                  {repo.language ? (
-                    <span className="portfolio-lang">
-                      <i style={{ background: langColor ?? undefined }} aria-hidden="true" />
-                      {repo.language}
+              <div className="repo-tags">
+                <span className="repo-lang">
+                  <i style={{ background: langColor }} aria-hidden="true" />
+                  {primaryLang}
+                </span>
+                {entry.tags
+                  ?.filter((tag) => tag.toLowerCase() !== primaryLang.toLowerCase())
+                  .slice(0, 2)
+                  .map((tag) => (
+                    <span className="repo-topic" key={tag}>
+                      {tag}
                     </span>
-                  ) : null}
-                  {entry.tags
-                    ?.filter((tag) => tag.toLowerCase() !== repo.language.toLowerCase())
-                    .slice(0, 3)
-                    .map((tag) => (
-                      <span className="portfolio-topic" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                </div>
-                {entry.date ? <time className="portfolio-date" dateTime={entry.date}>{entry.date}</time> : null}
+                  ))}
               </div>
-            </motion.article>
+
+              <div className="repo-stats">
+                <span className={`repo-star ${stars > 0 ? "active" : ""}`} aria-label={`${stars} stars`}>
+                  ★ {stars}
+                </span>
+                {forks > 0 ? (
+                  <span className="repo-fork" aria-label={`${forks} forks`}>
+                    ⑂ {forks}
+                  </span>
+                ) : null}
+                {entry.date ? <time dateTime={entry.date}>{entry.date.slice(0, 7)}</time> : null}
+                <span className="repo-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
           );
         })}
       </div>

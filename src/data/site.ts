@@ -77,6 +77,26 @@ export const repoCuratedOverrides: Record<string, RepoCuratedCopy> = {
     summaryEn: "Repository-level agent governance workbench for task lifecycle, architecture views, and progressive context across coding agents.",
     tags: ["JavaScript", "MCP", "Agent Tooling"],
   },
+  "pi-desktop": {
+    summary: "基于 Electron 与 Rust 核心的本地优先 AI 编程 Agent 桌面端与插件宿主分支。",
+    summaryEn: "Local-first AI coding agent desktop fork combining an Electron UI, Rust host core, and installable plugins.",
+    tags: ["Rust", "Electron", "Agent Harness"],
+  },
+  rustdeskmcp: {
+    summary: "内嵌 MCP Server 的远程桌面分支，支持 AI 驱动的桌面与终端自动化操作。",
+    summaryEn: "RustDesk fork embedding an MCP server for AI-driven remote desktop and terminal automation.",
+    tags: ["Rust", "MCP", "Desktop"],
+  },
+  yomori: {
+    summary: "轻量多任务自动化脚本一站式管理与调度工具分支。",
+    summaryEn: "Lightweight desktop manager fork for scheduling and running multiple automation scripts.",
+    tags: ["TypeScript", "Automation"],
+  },
+  "bps-local-public": {
+    summary: "本地工具链与配置实验公开备份仓库。",
+    summaryEn: "Public backup repository for local tooling and workflow experiments.",
+    tags: ["Config", "Tooling"],
+  },
   "tonkic-api": {
     summary: "基于 New API 维护的统一多模型聚合与协议转换网关，支持 OpenAI、Claude 与 Gemini 兼容格式。",
     summaryEn: "Unified multi-model API gateway fork supporting cross-protocol conversion across OpenAI, Claude, and Gemini formats.",

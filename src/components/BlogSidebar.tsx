@@ -53,6 +53,13 @@ function TreeNodeView({ node, activeUrl, depth, unnamed }: { node: TreeNode; act
 
 function TreeFolder({ node, activeUrl, depth, unnamed }: { node: FolderNode; activeUrl: string; depth: number; unnamed: string }) {
   const [open, setOpen] = useState(depth < 1 || containsActivePage(node, activeUrl));
+  const folderLabel = nodeText(node.name, unnamed);
+  const indexLabel = node.index ? nodeText(node.index.name, unnamed) : "";
+  const showIndexItem = Boolean(
+    node.index &&
+      (normalizeUrl(node.index.url) === activeUrl ||
+        (indexLabel !== folderLabel && indexLabel !== `${folderLabel}笔记`)),
+  );
   const pageCount = countPages(node.children) + (node.index ? 1 : 0);
 
   useEffect(() => {
@@ -63,12 +70,12 @@ function TreeFolder({ node, activeUrl, depth, unnamed }: { node: FolderNode; act
     <div className="blog-tree-folder" style={{ "--tree-depth": depth } as CSSProperties}>
       <button className="blog-tree-folder-button" onClick={() => setOpen((value) => !value)} type="button" aria-expanded={open}>
         <span className="blog-tree-chevron" aria-hidden="true">{open ? "−" : "+"}</span>
-        <span>{nodeText(node.name, unnamed)}</span>
+        <span>{folderLabel}</span>
         <small>{pageCount}</small>
       </button>
       {open ? (
         <div className="blog-tree-children">
-          {node.index ? <TreePage node={node.index} activeUrl={activeUrl} depth={depth + 1} unnamed={unnamed} /> : null}
+          {showIndexItem && node.index ? <TreePage node={node.index} activeUrl={activeUrl} depth={depth + 1} unnamed={unnamed} /> : null}
           {node.children.map((child) => (
             <TreeNodeView
               key={child.$id ?? `${child.type}-${nodeText(child.name, unnamed)}`}
@@ -172,9 +179,8 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
         {!mobile ? (
           <div className="blog-sidebar-head">
             <Link className="blog-sidebar-root-link" href="/blog">
-              {locale === "zh" ? "知识图谱" : "Constellation"}
+              {locale === "zh" ? "目录索引" : "INDEX"}
             </Link>
-            <span>{totalNotes} {t("blog.noteCount")}</span>
           </div>
         ) : null}
         <div className="blog-sidebar-search">

@@ -11,7 +11,16 @@ export const metadata = {
 export default function PortfolioPage() {
   return (
     <div className="page-stack">
-      <PageHero eyebrow="02 — Repositories" title="Portfolio" outline="github" />
+      <PageHero
+        eyebrow="02 — Repositories"
+        title={
+          <>
+            <span data-lang="zh">开源项目</span>
+            <span data-lang="en">Open Source</span>
+          </>
+        }
+        outline="GITHUB"
+      />
       <PortfolioCatalog owner={githubRepoSnapshot.owner} initialRepos={githubRepoSnapshot.projects} />
     </div>
   );

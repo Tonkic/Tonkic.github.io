@@ -19,32 +19,41 @@ export function ResumeDocument() {
   const websiteLabel = profile.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <div className="resume-export-page">
-      <div className="resume-toolbar">
-        <PrintResumeButton />
-      </div>
+    <div className="page-stack resume-export-page">
+      <header className="editorial-masthead resume-screen-masthead">
+        <div className="editorial-masthead-meta">
+          <span className="eyebrow">04 — Curriculum Vitae</span>
+          <span className="editorial-masthead-sub">A4 / PDF</span>
+        </div>
+        <div className="editorial-masthead-main">
+          <h1 className="editorial-title">{english ? "Curriculum Vitae" : "个人简历"}</h1>
+          <PrintResumeButton />
+        </div>
+      </header>
 
       <article className="resume-a4" aria-label={english ? "Tonkic resume" : "Tonkic 的个人简历"}>
         <header className="resume-a4-header">
           <div className="resume-identity">
-            <h1>{profile.name}</h1>
-            <p className="resume-target-line">
-              {english ? "Target Role: " : "求职意向："}
-              <strong>{profile.target}</strong>
-            </p>
+            <div className="resume-name-line">
+              <h2>{profile.name}</h2>
+              <p className="resume-target-line">
+                {english ? "Target: " : "求职方向："}
+                <strong>{profile.target}</strong>
+              </p>
+            </div>
             <p className="resume-meta-row">
               <span>{profile.location}</span>
-              <span aria-hidden>·</span>
+              <span aria-hidden="true">·</span>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <span aria-hidden>·</span>
+              <span aria-hidden="true">·</span>
               <Link href={profile.github} target="_blank" rel="noreferrer">{githubLabel}</Link>
-              <span aria-hidden>·</span>
+              <span aria-hidden="true">·</span>
               <Link href={profile.website} target="_blank" rel="noreferrer">{websiteLabel}</Link>
             </p>
           </div>
         </header>
 
-        <ResumeSection title={english ? "Education" : "教育背景"}>
+        <ResumeSection index="01" title={english ? "Education" : "教育背景"}>
           {education.map((item) => (
             <div className="resume-line-item" key={`${item.school}-${item.degree}`}>
               <div>
@@ -62,7 +71,7 @@ export function ResumeDocument() {
           ))}
         </ResumeSection>
 
-        <ResumeSection title={english ? "Internship Experience" : "实习经历"}>
+        <ResumeSection index="02" title={english ? "Internship" : "实习经历"}>
           {experiences.map((item) => (
             <div className="resume-internship" key={`${item.company}-${item.role}`}>
               <div className="resume-line-item compact">
@@ -83,7 +92,7 @@ export function ResumeDocument() {
           ))}
         </ResumeSection>
 
-        <ResumeSection title={english ? "Projects" : "项目经历"}>
+        <ResumeSection index="03" title={english ? "Projects" : "项目经历"}>
           {projects.map((project) => (
             <div className="resume-block-item" key={project.name}>
               <div className="resume-project-heading">
@@ -100,7 +109,7 @@ export function ResumeDocument() {
           ))}
         </ResumeSection>
 
-        <ResumeSection title={english ? "Technical Skills" : "专业技能"}>
+        <ResumeSection index="04" title={english ? "Skills" : "专业技能"}>
           <ul className="resume-bullets resume-skills-list">
             {skills.map((skill) => (
               <li key={skill.category}>
@@ -115,10 +124,13 @@ export function ResumeDocument() {
   );
 }
 
-function ResumeSection({ children, title }: { children: ReactNode; title: string }) {
+function ResumeSection({ children, index, title }: { children: ReactNode; index: string; title: string }) {
   return (
     <section className="resume-a4-section">
-      <h2>{title}</h2>
+      <div className="resume-section-label">
+        <span className="resume-section-idx">{index}</span>
+        <h3>{title}</h3>
+      </div>
       <div className="resume-section-body">{children}</div>
     </section>
   );

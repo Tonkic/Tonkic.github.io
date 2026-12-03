@@ -15,14 +15,40 @@ export type BlogSearchItem = {
   tags?: string[];
 };
 
+const SEGMENT_DISPLAY_MAP: Record<string, string> = {
+  ai编程工具: "AI 编程工具",
+  java: "Java",
+  python: "Python",
+  "awesome-architecture": "系统架构",
+  "408汇总": "408 汇总",
+  metric: "评估指标",
+  loss: "损失函数",
+  norm: "归一化",
+  attention: "Attention",
+};
+
+export const formatTopicLabel = (segment: string) => {
+  const stripped = segment.replace(/^\d+[_-]/, "").trim();
+  const mapped = SEGMENT_DISPLAY_MAP[stripped.toLowerCase()];
+  return mapped ?? stripped;
+};
+
 const cleanSummary = (summary: string) =>
   summary.replace(/^aliases:\s*/i, "").trim();
 
-const toVirtualPath = (entry: ContentEntry) =>
-  (entry.sourcePath?.replace(/\\/g, "/") ?? `${entry.slug}.md`)
-    .split("/")
-    .map((segment) => (segment.toLowerCase() === "index" ? "index_" : segment))
+const toVirtualPath = (entry: ContentEntry) => {
+  const raw = entry.sourcePath?.replace(/\\/g, "/") ?? `${entry.slug}.md`;
+  const parts = raw.split("/");
+  return parts
+    .map((segment, index) => {
+      if (index === parts.length - 1) {
+        return segment.toLowerCase() === "index.md" ? "index_.md" : segment;
+      }
+      if (segment.toLowerCase() === "index") return "index_";
+      return formatTopicLabel(segment);
+    })
     .join("/");
+};
 
 const stripNumericPrefixes = (filePath: string) =>
   filePath
@@ -41,6 +67,7 @@ const normalizeVaultPath = (value: string) =>
 
 const blogFiles = blogEntries.map((entry) => {
   const summary = cleanSummary(entry.summary);
+  const formattedTags = entry.tags?.map(formatTopicLabel);
   return {
     type: "page" as const,
     path: toVirtualPath(entry),
@@ -48,6 +75,7 @@ const blogFiles = blogEntries.map((entry) => {
     slugs: [entry.slug],
     data: {
       ...entry,
+      tags: formattedTags,
       summary,
       title: entry.title,
       description: summary,
@@ -77,6 +105,55 @@ export const blogListEntries = blogPages.map(({ data }) => {
   const { content, ...entry } = data;
   return entry;
 });
+
+const FEATURED_TITLE_PRIORITY = [
+  "transformer",
+  "attention mask",
+  "rmsnorm",
+  "actor-critic",
+];
+
+export const curatedBlogEntries = (() => {
+  const valid = blogListEntries.filter(
+    (entry) =>
+      entry.summary &&
+      entry.summary.length > 28 &&
+      !/待整理|测试|todo|草稿|期刊含金量|国际学术期刊/i.test(entry.title),
+  );
+
+  const picked: typeof blogListEntries = [];
+  const used = new Set<string>();
+  const topicQuota = new Map<string, number>();
+
+  const tryPick = (item: (typeof blogListEntries)[number], maxPerTopic = 2) => {
+    if (used.has(item.slug)) return false;
+    const topicKey = item.tags?.slice(0, 3).join("/") ?? "misc";
+    const count = topicQuota.get(topicKey) ?? 0;
+    if (count >= maxPerTopic) return false;
+    picked.push(item);
+    used.add(item.slug);
+    topicQuota.set(topicKey, count + 1);
+    return true;
+  };
+
+  for (const target of FEATURED_TITLE_PRIORITY) {
+    const match = valid.find((item) => item.title.toLowerCase() === target);
+    if (match) tryPick(match, 2);
+  }
+
+  // Spread across distinct knowledge domains (exam / math / engineering / algorithms)
+  for (const item of valid) {
+    if (picked.length >= 8) break;
+    tryPick(item, 1);
+  }
+
+  for (const item of valid) {
+    if (picked.length >= 8) break;
+    tryPick(item, 2);
+  }
+
+  return picked;
+})();
 
 export const blogSearchEntries: BlogSearchItem[] = blogListEntries.map((entry) => ({
   slug: entry.slug,
@@ -218,8 +295,6 @@ const classifyDomain = (root?: string): GraphDomain => {
   return "ai";
 };
 
-const cleanTopicSegment = (segment: string) => segment.replace(/^\d+[_-]/, "").trim();
-
 const buildBlogGraph = (): BlogGraphData => {
   const nodes: BlogGraphNode[] = [];
   const edges: BlogGraphEdge[] = [];
@@ -228,17 +303,29 @@ const buildBlogGraph = (): BlogGraphData => {
 
   for (const page of blogPages) {
     const entry = page.data;
-    const tags = entry.tags ?? [];
-    const domain = classifyDomain(tags[0]);
-    const rawSub = tags[1] === "人工智能" && tags[2] ? cleanTopicSegment(tags[2]) : cleanTopicSegment(tags[1] ?? tags[0] ?? "笔记");
-    const hubKey = `${domain}:${rawSub}`;
+    const rawParts = (entry.sourcePath?.replace(/\\/g, "/").split("/") ?? []).slice(0, -1);
+    const domain = classifyDomain(rawParts[0]);
+    let subLabel =
+      rawParts[1] === "人工智能" && rawParts[2]
+        ? formatTopicLabel(rawParts[2])
+        : formatTopicLabel(rawParts[1] ?? rawParts[0] ?? "综合");
+
+    // Group tiny single-note miscellaneous folders into clean topic buckets
+    if (["前端", "硬件", "技术博客", "开源项目", "索引与参考", "项目实战", "英语"].includes(subLabel)) {
+      subLabel = domain === "exam" ? "公共课" : "工程实践";
+    }
+    if (domain === "exam" && subLabel === "线性代数") {
+      subLabel = "考研线代";
+    }
+
+    const hubKey = `${domain}:${subLabel}`;
     const hubId = `hub:${hubKey}`;
 
     const existingHub = hubCounts.get(hubKey);
     if (existingHub) {
       existingHub.count += 1;
     } else {
-      hubCounts.set(hubKey, { id: hubId, label: rawSub, domain, count: 1 });
+      hubCounts.set(hubKey, { id: hubId, label: subLabel, domain, count: 1 });
     }
 
     const normalizedHref = entry.href.endsWith("/") ? entry.href : `${entry.href}/`;
@@ -249,7 +336,7 @@ const buildBlogGraph = (): BlogGraphData => {
       label: entry.title,
       href: entry.href,
       domain,
-      topic: rawSub,
+      topic: subLabel,
       kind: "note",
       weight: 1,
     });

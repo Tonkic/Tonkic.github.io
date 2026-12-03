@@ -3,7 +3,7 @@ import type { Locale } from "./config";
 export const messages = {
   zh: {
     language: { label: "语言", switchTo: "切换到英文", short: "中" },
-    nav: { home: "首页", main: "主导航", blog: "Blog", relay: "API 中转", portfolio: "Portfolio", cv: "CV", academic: "学术" },
+    nav: { home: "首页", main: "主导航", blog: "知识库", relay: "API 中转", portfolio: "开源项目", cv: "个人简历", academic: "学术" },
     home: {
       landing: "Tonkic 首页",
       knowledge: "知识库",
@@ -41,7 +41,7 @@ export const messages = {
   },
   en: {
     language: { label: "Language", switchTo: "Switch to Chinese", short: "EN" },
-    nav: { home: "Home", main: "Main navigation", blog: "Blog", relay: "API Relay", portfolio: "Portfolio", cv: "CV", academic: "Academic" },
+    nav: { home: "Home", main: "Main navigation", blog: "Archive", relay: "API Relay", portfolio: "Projects", cv: "CV", academic: "Academic" },
     home: {
       landing: "Tonkic landing page",
       knowledge: "Knowledge Base",

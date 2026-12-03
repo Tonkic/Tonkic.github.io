@@ -1,5 +1,3 @@
-import { Reveal } from "@/components/Reveal";
-
 export function PageHero({
   eyebrow,
   title,
@@ -7,18 +5,20 @@ export function PageHero({
   children,
 }: {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   outline: string;
   children?: React.ReactNode;
 }) {
   return (
-    <Reveal className={`hero-panel ${children ? "" : "hero-panel-compact"}`}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="hero-title">
-        {title}
-        <span>{outline}</span>
-      </h1>
-      {children ? <p className="hero-copy">{children}</p> : null}
-    </Reveal>
+    <header className="editorial-masthead">
+      <div className="editorial-masthead-meta">
+        <span className="eyebrow">{eyebrow}</span>
+        <span className="editorial-masthead-sub">{outline}</span>
+      </div>
+      <div className="editorial-masthead-main">
+        <h1 className="editorial-title">{title}</h1>
+        {children ? <p className="editorial-copy">{children}</p> : null}
+      </div>
+    </header>
   );
 }

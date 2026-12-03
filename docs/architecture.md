@@ -20,8 +20,8 @@
 
 ## 页面结构
 
-- 首页是独立的设计型 landing page，链接知识库、API 中转、项目和 CV。
-- Blog layout 使用 `BlogSidebar` 渲染目录树和搜索；`/blog/[slug]` 使用 `BlogArticle` 渲染独立文章、目录和上下篇导航。
+- 首页是独立的设计型 landing page，结合纸本编号台账与深色遥测面板链接知识库、开源项目、API 中转和个人简历。
+- Blog layout 使用 `BlogSidebar` 渲染目录树和搜索；`/blog` 首页包含基于 Canvas 的交互知识图谱（`BlogKnowledgeGraph`）与跨领域精选导读；`/blog/[slug]` 使用 `BlogArticle` 渲染独立文章、目录和上下篇导航。
 - Portfolio 基于 GitHub 公开仓库快照与浏览器端实时拉取展示仓库，按 Star 数降序排列（默认原创仓库，可切换显示含 Fork），卡片直接跳转 GitHub。
 - CV 使用独立 A4 样式和打印媒体规则。
 - Academic 展示研究兴趣；Publications / Talks 当前使用空列表，没有动态详情路由。

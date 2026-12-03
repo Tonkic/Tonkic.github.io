@@ -1,6 +1,6 @@
 {
   "owner": "Tonkic",
-  "syncedAt": "2026-11-23T19:23:15.950Z",
+  "syncedAt": "2026-12-03T20:38:23.278Z",
   "projects": [
     {
       "name": "cpa-codex-turn-state-plugin",
@@ -8,7 +8,7 @@
       "description": "Native CPA plugin for per-account/model Codex turn-state caching and proactive refresh.",
       "language": "Go",
       "topics": [],
-      "stars": 31,
+      "stars": 30,
       "forks": 9,
       "isFork": false,
       "pushedAt": "2026-09-21",
@@ -23,7 +23,7 @@
       "stars": 2,
       "forks": 0,
       "isFork": false,
-      "pushedAt": "2026-11-18",
+      "pushedAt": "2026-12-03",
       "homepage": ""
     },
     {
@@ -35,7 +35,7 @@
       "stars": 1,
       "forks": 0,
       "isFork": false,
-      "pushedAt": "2026-11-18",
+      "pushedAt": "2026-12-03",
       "homepage": ""
     },
     {
@@ -51,18 +51,6 @@
       "homepage": ""
     },
     {
-      "name": "playsage",
-      "htmlUrl": "https://github.com/Tonkic/playsage",
-      "description": "PlaySage: evidence-backed game knowledge, memory and guarded execution",
-      "language": "Python",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "pushedAt": "2026-11-23",
-      "homepage": ""
-    },
-    {
       "name": "Tonkic.github.io",
       "htmlUrl": "https://github.com/Tonkic/Tonkic.github.io",
       "description": "Github Pages template based upon HTML and Markdown for personal, portfolio-based websites.",
@@ -71,8 +59,56 @@
       "stars": 0,
       "forks": 0,
       "isFork": false,
-      "pushedAt": "2026-11-23",
+      "pushedAt": "2026-12-03",
       "homepage": "https://academicpages.github.io"
+    },
+    {
+      "name": "PI-Desktop",
+      "htmlUrl": "https://github.com/Tonkic/PI-Desktop",
+      "description": "Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "pushedAt": "2026-12-01",
+      "homepage": "https://www.aiuo.net"
+    },
+    {
+      "name": "RustdeskMCP",
+      "htmlUrl": "https://github.com/Tonkic/RustdeskMCP",
+      "description": "RustDesk fork with an embedded MCP server for AI-driven desktop and terminal automation.",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "pushedAt": "2026-11-29",
+      "homepage": ""
+    },
+    {
+      "name": "playsage",
+      "htmlUrl": "https://github.com/Tonkic/playsage",
+      "description": "PlaySage: evidence-backed game knowledge, memory and guarded execution",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "pushedAt": "2026-11-28",
+      "homepage": ""
+    },
+    {
+      "name": "Yomori",
+      "htmlUrl": "https://github.com/Tonkic/Yomori",
+      "description": "YukinoChan/二游脚本助手 / AniTask Manager   一个便于管理二游脚本的小助手A lightweight automation tool for managing and running multiple game scripts with one click.",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "pushedAt": "2026-11-27",
+      "homepage": ""
     },
     {
       "name": "pi-agent-governance",

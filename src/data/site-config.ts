@@ -18,7 +18,7 @@ export const siteProfile = {
 
 export const navItems: NavItem[] = [
   { href: "/blog", labelKey: "nav.blog", tone: "primary" },
-  { href: "/api-relay", labelKey: "nav.relay", tone: "primary" },
-  { href: "/portfolio", labelKey: "nav.portfolio", tone: "secondary" },
+  { href: "/portfolio", labelKey: "nav.portfolio", tone: "primary" },
+  { href: "/api-relay", labelKey: "nav.relay", tone: "secondary" },
   { href: "/cv", labelKey: "nav.cv", tone: "secondary" },
 ];
