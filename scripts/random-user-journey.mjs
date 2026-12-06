@@ -122,7 +122,24 @@ const run = async () => {
     assert.ok(renderedMathBlocks.includes('class="katex'), "Sigmoid formulas are not rendered by KaTeX");
     assert.ok(renderedMathBlocks.includes("<mfrac>"), "Fraction structure is missing from sigmoid formulas");
     assert.ok(!sigmoidHtml.includes('class="blog-article-summary"'), "Generated summary still duplicates the article body");
-    assert.ok(Buffer.byteLength(sigmoidHtml, "utf8") < 1_000_000, "Blog article HTML still contains the full knowledge base payload");
+    assert.ok(Buffer.byteLength(sigmoidHtml, "utf8") < 120_000, `Blog article HTML is bloated (${Buffer.byteLength(sigmoidHtml, "utf8")} bytes)`);
+
+    const sigmoidRsc = await fetchPage(baseUrl, `${mathRegressionRoute}index.txt`);
+    assert.ok(Buffer.byteLength(sigmoidRsc, "utf8") < 60_000, `Blog article RSC payload is bloated (${Buffer.byteLength(sigmoidRsc, "utf8")} bytes)`);
+
+    const searchIndexRaw = await fetchPage(baseUrl, "/blog-search.json");
+    const searchIndex = JSON.parse(searchIndexRaw);
+    assert.ok(Array.isArray(searchIndex) && searchIndex.length > 0, "Lazy blog search index is missing or empty");
+
+    const scriptPaths = [
+      ...new Set(
+        [...sigmoidHtml.matchAll(/<script[^>]+src="(\/_next\/static\/chunks\/[^"]+\.js)"/g)].map((m) => m[1]),
+      ),
+    ];
+    for (const scriptPath of scriptPaths) {
+      const jsBody = await fetchPage(baseUrl, scriptPath);
+      assert.ok(!jsBody.includes("katex-error") && !jsBody.includes("KaTeX parse error"), `KaTeX leaked into client bundle: ${scriptPath}`);
+    }
 
     const attentionHtml = await fetchPage(baseUrl, attentionMaskRoute);
     const attentionMathBlocks = [...attentionHtml.matchAll(/class="math-block-content"[\s\S]*?<\/figure>/g)]

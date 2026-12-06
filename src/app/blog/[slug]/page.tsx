@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BlogArticle } from "@/components/BlogArticle";
-import { blogPages, blogSource, buildEntryLinkMap } from "@/lib/blog-source";
+import { blogPageIndexBySlug, blogPages, blogSource, buildEntryLinkMap } from "@/lib/blog-source";
 
 export function generateStaticParams() {
   return blogPages.map((page) => ({ slug: page.slugs[0] }));
@@ -34,8 +34,8 @@ export default async function BlogEntryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const pageIndex = blogPages.findIndex((page) => page.slugs[0] === slug);
-  const entry = blogSource.getPage([slug])?.data;
+  const pageIndex = blogPageIndexBySlug.get(slug) ?? -1;
+  const entry = pageIndex >= 0 ? blogPages[pageIndex]?.data : blogSource.getPage([slug])?.data;
   const previous = pageIndex > 0 ? blogPages[pageIndex - 1]?.data : undefined;
   const next = pageIndex >= 0 ? blogPages[pageIndex + 1]?.data : undefined;
   const linkMap = buildEntryLinkMap(entry?.content, entry?.sourcePath);

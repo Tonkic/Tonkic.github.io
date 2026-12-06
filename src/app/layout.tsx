@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteChrome } from "@/components/SiteChrome";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { siteProfile } from "@/data/site-config";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -63,7 +61,6 @@ export default function RootLayout({
       </head>
       <body>
         <LanguageProvider>
-          <SmoothScroll />
           <SiteChrome>{children}</SiteChrome>
         </LanguageProvider>
       </body>

@@ -1,53 +1,14 @@
 import { loader } from "fumadocs-core/source";
 import type { MetaData, Source } from "fumadocs-core/source";
 import { blogEntries, type ContentEntry } from "@/data/site";
+import { cleanBlogSummary, formatTopicLabel, toVirtualBlogPath } from "@/lib/topic-labels";
+import type { CompactBlogGraphData, GraphDomain } from "@/lib/blog-types";
+
+export { formatTopicLabel };
+export type { CompactBlogGraphData, GraphDomain };
 
 export type BlogPageData = ContentEntry & {
   description: string;
-};
-
-export type BlogSearchItem = {
-  slug: string;
-  title: string;
-  href: string;
-  summary: string;
-  sourcePath?: string;
-  tags?: string[];
-};
-
-const SEGMENT_DISPLAY_MAP: Record<string, string> = {
-  ai编程工具: "AI 编程工具",
-  java: "Java",
-  python: "Python",
-  "awesome-architecture": "系统架构",
-  "408汇总": "408 汇总",
-  metric: "评估指标",
-  loss: "损失函数",
-  norm: "归一化",
-  attention: "Attention",
-};
-
-export const formatTopicLabel = (segment: string) => {
-  const stripped = segment.replace(/^\d+[_-]/, "").trim();
-  const mapped = SEGMENT_DISPLAY_MAP[stripped.toLowerCase()];
-  return mapped ?? stripped;
-};
-
-const cleanSummary = (summary: string) =>
-  summary.replace(/^aliases:\s*/i, "").trim();
-
-const toVirtualPath = (entry: ContentEntry) => {
-  const raw = entry.sourcePath?.replace(/\\/g, "/") ?? `${entry.slug}.md`;
-  const parts = raw.split("/");
-  return parts
-    .map((segment, index) => {
-      if (index === parts.length - 1) {
-        return segment.toLowerCase() === "index.md" ? "index_.md" : segment;
-      }
-      if (segment.toLowerCase() === "index") return "index_";
-      return formatTopicLabel(segment);
-    })
-    .join("/");
 };
 
 const stripNumericPrefixes = (filePath: string) =>
@@ -66,12 +27,13 @@ const normalizeVaultPath = (value: string) =>
     .replace(/(?:\.md)+$/i, ".md");
 
 const blogFiles = blogEntries.map((entry) => {
-  const summary = cleanSummary(entry.summary);
+  const summary = cleanBlogSummary(entry.summary);
   const formattedTags = entry.tags?.map(formatTopicLabel);
+  const virtualPath = toVirtualBlogPath(entry.slug, entry.sourcePath);
   return {
     type: "page" as const,
-    path: toVirtualPath(entry),
-    absolutePath: toVirtualPath(entry),
+    path: virtualPath,
+    absolutePath: virtualPath,
     slugs: [entry.slug],
     data: {
       ...entry,
@@ -99,10 +61,13 @@ export const blogSource = loader<{
 });
 
 export const blogPages = blogSource.getPages();
-export const blogPageTree = blogSource.getPageTree();
+
+export const blogPageIndexBySlug = new Map<string, number>(
+  blogPages.map((page, index) => [page.slugs[0], index]),
+);
 
 export const blogListEntries = blogPages.map(({ data }) => {
-  const { content, ...entry } = data;
+  const { content: _content, ...entry } = data;
   return entry;
 });
 
@@ -141,7 +106,6 @@ export const curatedBlogEntries = (() => {
     if (match) tryPick(match, 2);
   }
 
-  // Spread across distinct knowledge domains (exam / math / engineering / algorithms)
   for (const item of valid) {
     if (picked.length >= 8) break;
     tryPick(item, 1);
@@ -154,15 +118,6 @@ export const curatedBlogEntries = (() => {
 
   return picked;
 })();
-
-export const blogSearchEntries: BlogSearchItem[] = blogListEntries.map((entry) => ({
-  slug: entry.slug,
-  title: entry.title,
-  href: entry.href,
-  summary: entry.summary.slice(0, 96),
-  sourcePath: entry.sourcePath,
-  tags: entry.tags,
-}));
 
 const buildBlogLinkIndex = () => {
   const map: Record<string, string> = {};
@@ -266,123 +221,74 @@ export const buildEntryLinkMap = (content?: string, sourcePath?: string): Record
   return count > 0 ? result : undefined;
 };
 
-export type GraphDomain = "ai" | "exam" | "math";
-
-export type BlogGraphNode = {
-  id: string;
-  label: string;
-  href?: string;
-  domain: GraphDomain;
-  topic: string;
-  kind: "hub" | "note";
-  weight: number;
+const classifyDomainIndex = (root?: string): 0 | 1 | 2 => {
+  if (root === "考研") return 1;
+  if (root === "数学") return 2;
+  return 0;
 };
 
-export type BlogGraphEdge = {
-  source: string;
-  target: string;
-  kind: "topic" | "ref";
-};
-
-export type BlogGraphData = {
-  nodes: BlogGraphNode[];
-  edges: BlogGraphEdge[];
-};
-
-const classifyDomain = (root?: string): GraphDomain => {
-  if (root === "考研") return "exam";
-  if (root === "数学") return "math";
-  return "ai";
-};
-
-const buildBlogGraph = (): BlogGraphData => {
-  const nodes: BlogGraphNode[] = [];
-  const edges: BlogGraphEdge[] = [];
-  const hubCounts = new Map<string, { id: string; label: string; domain: GraphDomain; count: number }>();
-  const hrefToNodeId = new Map<string, string>();
+const buildCompactBlogGraph = (): CompactBlogGraphData => {
+  const hubs: CompactBlogGraphData["hubs"] = [];
+  const hubIndexByKey = new Map<string, number>();
+  const notes: CompactBlogGraphData["notes"] = [];
+  const noteIndexByHref = new Map<string, number>();
 
   for (const page of blogPages) {
     const entry = page.data;
     const rawParts = (entry.sourcePath?.replace(/\\/g, "/").split("/") ?? []).slice(0, -1);
-    const domain = classifyDomain(rawParts[0]);
+    const domainIndex = classifyDomainIndex(rawParts[0]);
     let subLabel =
       rawParts[1] === "人工智能" && rawParts[2]
         ? formatTopicLabel(rawParts[2])
         : formatTopicLabel(rawParts[1] ?? rawParts[0] ?? "综合");
 
-    // Group tiny single-note miscellaneous folders into clean topic buckets
     if (["前端", "硬件", "技术博客", "开源项目", "索引与参考", "项目实战", "英语"].includes(subLabel)) {
-      subLabel = domain === "exam" ? "公共课" : "工程实践";
+      subLabel = domainIndex === 1 ? "公共课" : "工程实践";
     }
-    if (domain === "exam" && subLabel === "线性代数") {
+    if (domainIndex === 1 && subLabel === "线性代数") {
       subLabel = "考研线代";
     }
 
-    const hubKey = `${domain}:${subLabel}`;
-    const hubId = `hub:${hubKey}`;
-
-    const existingHub = hubCounts.get(hubKey);
-    if (existingHub) {
-      existingHub.count += 1;
+    const hubKey = `${domainIndex}:${subLabel}`;
+    let hubIdx = hubIndexByKey.get(hubKey);
+    if (hubIdx === undefined) {
+      hubIdx = hubs.length;
+      hubIndexByKey.set(hubKey, hubIdx);
+      hubs.push([subLabel, domainIndex, 1]);
     } else {
-      hubCounts.set(hubKey, { id: hubId, label: subLabel, domain, count: 1 });
+      hubs[hubIdx][2] += 1;
     }
 
+    const noteIdx = notes.length;
     const normalizedHref = entry.href.endsWith("/") ? entry.href : `${entry.href}/`;
-    hrefToNodeId.set(normalizedHref, entry.slug);
-
-    nodes.push({
-      id: entry.slug,
-      label: entry.title,
-      href: entry.href,
-      domain,
-      topic: subLabel,
-      kind: "note",
-      weight: 1,
-    });
-
-    edges.push({ source: hubId, target: entry.slug, kind: "topic" });
-  }
-
-  for (const hub of hubCounts.values()) {
-    nodes.unshift({
-      id: hub.id,
-      label: hub.label,
-      domain: hub.domain,
-      topic: hub.label,
-      kind: "hub",
-      weight: hub.count,
-    });
+    noteIndexByHref.set(normalizedHref, noteIdx);
+    notes.push([entry.slug, entry.title, hubIdx, 1]);
   }
 
   const seenRefs = new Set<string>();
-  const degreeBoost = new Map<string, number>();
+  const refs: CompactBlogGraphData["refs"] = [];
 
-  for (const page of blogPages) {
-    const entry = page.data;
+  for (let i = 0; i < blogPages.length; i += 1) {
+    const entry = blogPages[i].data;
     if (!entry.content) continue;
     for (const match of entry.content.matchAll(/(?<!!)\[[^\]]*]\(((?:[^()\n]|\([^()\n]*\))+)\)/g)) {
       const resolved = resolveSingleVaultHref(match[1], entry.sourcePath);
       if (!resolved) continue;
       const baseHref = resolved.split("#")[0];
-      const targetId = hrefToNodeId.get(baseHref);
-      if (!targetId || targetId === entry.slug) continue;
-      const edgeKey = [entry.slug, targetId].sort().join("::");
-      if (seenRefs.has(edgeKey)) continue;
-      seenRefs.add(edgeKey);
-      edges.push({ source: entry.slug, target: targetId, kind: "ref" });
-      degreeBoost.set(entry.slug, (degreeBoost.get(entry.slug) ?? 0) + 1);
-      degreeBoost.set(targetId, (degreeBoost.get(targetId) ?? 0) + 1);
+      const targetIdx = noteIndexByHref.get(baseHref);
+      if (targetIdx === undefined || targetIdx === i) continue;
+      const a = i < targetIdx ? i : targetIdx;
+      const b = i < targetIdx ? targetIdx : i;
+      const key = `${a}:${b}`;
+      if (seenRefs.has(key)) continue;
+      seenRefs.add(key);
+      refs.push([a, b]);
+      notes[i][3] += 1;
+      notes[targetIdx][3] += 1;
     }
   }
 
-  for (const node of nodes) {
-    if (node.kind === "note") {
-      node.weight = 1 + (degreeBoost.get(node.id) ?? 0);
-    }
-  }
-
-  return { nodes, edges };
+  return { hubs, notes, refs };
 };
 
-export const blogGraphData = buildBlogGraph();
+export const compactBlogGraphData = buildCompactBlogGraph();

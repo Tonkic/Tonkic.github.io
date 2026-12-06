@@ -3,150 +3,307 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import type { PageTree } from "fumadocs-core/server";
-import type { BlogSearchItem } from "@/lib/blog-source";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import rawBlogTree from "@/data/blog-tree.generated.json";
+import type { CompactSearchTuple, CompactTreeNode } from "@/lib/blog-types";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type TreeNode = PageTree.Node;
-type FolderNode = PageTree.Folder;
-
-const normalizeUrl = (url?: string) => {
-  if (!url) return "";
-  return url.endsWith("/") ? url : `${url}/`;
+type ParsedPage = {
+  kind: "page";
+  name: string;
+  slug: string;
+  href: string;
 };
 
-const nodeText = (value: PageTree.Node["name"], fallback: string) =>
-  typeof value === "string" || typeof value === "number" ? String(value).replace(/_$/, "") : fallback;
-
-const countPages = (nodes: TreeNode[]): number =>
-  nodes.reduce((total, node) => {
-    if (node.type === "page") return total + 1;
-    if (node.type === "folder") return total + countPages(node.children) + (node.index ? 1 : 0);
-    return total;
-  }, 0);
-
-const containsActivePage = (node: FolderNode, activeUrl: string): boolean => {
-  if (node.index && normalizeUrl(node.index.url) === activeUrl) return true;
-  return node.children.some((child) => {
-    if (child.type === "page") return normalizeUrl(child.url) === activeUrl;
-    return child.type === "folder" ? containsActivePage(child, activeUrl) : false;
-  });
+type ParsedFolder = {
+  kind: "folder";
+  id: string;
+  name: string;
+  count: number;
+  index?: ParsedPage;
+  children: ParsedNode[];
 };
 
-function TreePage({ node, activeUrl, depth, unnamed }: { node: PageTree.Item; activeUrl: string; depth: number; unnamed: string }) {
-  const href = normalizeUrl(node.url);
-  const active = activeUrl === href;
+type ParsedNode = ParsedPage | ParsedFolder;
+
+type IndexedSearchItem = {
+  slug: string;
+  href: string;
+  title: string;
+  tags: string;
+  titleLower: string;
+  haystack: string;
+};
+
+const EMPTY_SET = new Set<string>();
+
+const extractActiveSlug = (pathname: string) => {
+  const trimmed = pathname.replace(/^\/blog\/?/, "").replace(/\/+$/, "");
+  return trimmed || "";
+};
+
+const parseTreeOnce = (rawNodes: CompactTreeNode[]) => {
+  const slugToAncestors = new Map<string, Set<string>>();
+  const fallbackSearch: IndexedSearchItem[] = [];
+
+  const registerSlug = (slug: string, name: string, ancestorIds: string[], ancestorNames: string[]) => {
+    slugToAncestors.set(slug, new Set(ancestorIds));
+    const tags = ancestorNames.join(" / ");
+    fallbackSearch.push({
+      slug,
+      href: `/blog/${slug}/`,
+      title: name,
+      tags,
+      titleLower: `${name} ${slug}`.toLocaleLowerCase(),
+      haystack: `${name} ${slug} ${tags}`.toLocaleLowerCase(),
+    });
+  };
+
+  const build = (nodes: CompactTreeNode[], ancestorIds: string[], ancestorNames: string[]): { items: ParsedNode[]; total: number } => {
+    const items: ParsedNode[] = [];
+    let total = 0;
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const tuple = nodes[i];
+      if (!Array.isArray(tuple[1])) {
+        const [name, slug] = tuple as [string, string];
+        items.push({ kind: "page", name, slug, href: `/blog/${slug}/` });
+        registerSlug(slug, name, ancestorIds, ancestorNames);
+        total += 1;
+      } else {
+        const [name, rawChildren, indexSlug, indexName] = tuple as [string, CompactTreeNode[], string?, string?];
+        const id = ancestorIds.length ? `${ancestorIds[ancestorIds.length - 1]}/${name}` : name;
+        const nextIds = [...ancestorIds, id];
+        const nextNames = [...ancestorNames, name];
+        const childResult = build(rawChildren, nextIds, nextNames);
+        let indexPage: ParsedPage | undefined;
+        let folderCount = childResult.total;
+        if (indexSlug) {
+          const resolvedName = indexName || name;
+          indexPage = { kind: "page", name: resolvedName, slug: indexSlug, href: `/blog/${indexSlug}/` };
+          registerSlug(indexSlug, resolvedName, nextIds, nextNames);
+          folderCount += 1;
+        }
+        items.push({
+          kind: "folder",
+          id,
+          name,
+          count: folderCount,
+          index: indexPage,
+          children: childResult.items,
+        });
+        total += folderCount;
+      }
+    }
+
+    return { items, total };
+  };
+
+  const { items, total } = build(rawNodes, [], []);
+  return { rootNodes: items, totalNotes: total, slugToAncestors, fallbackSearch };
+};
+
+const { rootNodes: PARSED_TREE, totalNotes: TOTAL_NOTES, slugToAncestors: SLUG_TO_ANCESTORS, fallbackSearch: FALLBACK_SEARCH } =
+  parseTreeOnce(rawBlogTree as CompactTreeNode[]);
+
+let cachedSearchIndex: IndexedSearchItem[] | null = null;
+let searchIndexPromise: Promise<IndexedSearchItem[]> | null = null;
+
+function loadSearchIndex(): Promise<IndexedSearchItem[]> {
+  if (cachedSearchIndex) return Promise.resolve(cachedSearchIndex);
+  if (searchIndexPromise) return searchIndexPromise;
+
+  searchIndexPromise = fetch("/blog-search.json")
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json() as Promise<CompactSearchTuple[]>;
+    })
+    .then((tuples) => {
+      const indexed = tuples.map(([slug, title, summary, tags, fileStem]) => ({
+        slug,
+        href: `/blog/${slug}/`,
+        title,
+        tags,
+        titleLower: `${title} ${fileStem ?? ""} ${slug}`.toLocaleLowerCase(),
+        haystack: `${title} ${fileStem ?? ""} ${slug} ${summary} ${tags}`.toLocaleLowerCase(),
+      }));
+      cachedSearchIndex = indexed;
+      return indexed;
+    })
+    .catch(() => {
+      searchIndexPromise = null;
+      return FALLBACK_SEARCH;
+    });
+
+  return searchIndexPromise;
+}
+
+const TreePage = memo(function TreePage({
+  node,
+  active,
+  depth,
+  unnamed,
+}: {
+  node: ParsedPage;
+  active: boolean;
+  depth: number;
+  unnamed: string;
+}) {
   return (
-    <Link className={`blog-tree-link ${active ? "active" : ""}`} href={href} aria-current={active ? "page" : undefined}>
+    <Link
+      aria-current={active ? "page" : undefined}
+      className={`blog-tree-link ${active ? "active" : ""}`}
+      href={node.href}
+      prefetch={false}
+    >
       <span className="blog-tree-marker" aria-hidden="true">{active ? "●" : "·"}</span>
-      <span style={{ paddingInlineStart: `${depth * 10}px` }}>{nodeText(node.name, unnamed)}</span>
+      <span style={{ paddingInlineStart: `${depth * 10}px` }}>{node.name || unnamed}</span>
     </Link>
   );
-}
+});
 
-function TreeNodeView({ node, activeUrl, depth, unnamed }: { node: TreeNode; activeUrl: string; depth: number; unnamed: string }) {
-  if (node.type === "page") return <TreePage node={node} activeUrl={activeUrl} depth={depth} unnamed={unnamed} />;
-  if (node.type !== "folder") return null;
-  return <TreeFolder node={node} activeUrl={activeUrl} depth={depth} unnamed={unnamed} />;
-}
-
-function TreeFolder({ node, activeUrl, depth, unnamed }: { node: FolderNode; activeUrl: string; depth: number; unnamed: string }) {
-  const [open, setOpen] = useState(depth < 1 || containsActivePage(node, activeUrl));
-  const folderLabel = nodeText(node.name, unnamed);
-  const indexLabel = node.index ? nodeText(node.index.name, unnamed) : "";
-  const showIndexItem = Boolean(
-    node.index &&
-      (normalizeUrl(node.index.url) === activeUrl ||
-        (indexLabel !== folderLabel && indexLabel !== `${folderLabel}笔记`)),
-  );
-  const pageCount = countPages(node.children) + (node.index ? 1 : 0);
+const TreeFolder = memo(function TreeFolder({
+  node,
+  activeSlug,
+  activeAncestors,
+  depth,
+  unnamed,
+}: {
+  node: ParsedFolder;
+  activeSlug: string;
+  activeAncestors: Set<string>;
+  depth: number;
+  unnamed: string;
+}) {
+  const hasActiveDescendant = activeAncestors.has(node.id);
+  const [open, setOpen] = useState(depth < 1 || hasActiveDescendant);
 
   useEffect(() => {
-    if (containsActivePage(node, activeUrl)) setOpen(true);
-  }, [activeUrl, node]);
+    if (hasActiveDescendant) setOpen(true);
+  }, [hasActiveDescendant]);
+
+  const folderLabel = node.name || unnamed;
+  const indexLabel = node.index?.name || "";
+  const showIndexItem = Boolean(
+    node.index &&
+      (node.index.slug === activeSlug ||
+        (indexLabel !== folderLabel && indexLabel !== `${folderLabel}笔记`)),
+  );
 
   return (
     <div className="blog-tree-folder" style={{ "--tree-depth": depth } as CSSProperties}>
-      <button className="blog-tree-folder-button" onClick={() => setOpen((value) => !value)} type="button" aria-expanded={open}>
+      <button
+        aria-expanded={open}
+        className="blog-tree-folder-button"
+        onClick={() => setOpen((value) => !value)}
+        type="button"
+      >
         <span className="blog-tree-chevron" aria-hidden="true">{open ? "−" : "+"}</span>
         <span>{folderLabel}</span>
-        <small>{pageCount}</small>
+        <small>{node.count}</small>
       </button>
       {open ? (
         <div className="blog-tree-children">
-          {showIndexItem && node.index ? <TreePage node={node.index} activeUrl={activeUrl} depth={depth + 1} unnamed={unnamed} /> : null}
-          {node.children.map((child) => (
-            <TreeNodeView
-              key={child.$id ?? `${child.type}-${nodeText(child.name, unnamed)}`}
-              node={child}
-              activeUrl={activeUrl}
-              depth={depth + 1}
-              unnamed={unnamed}
-            />
-          ))}
+          {showIndexItem && node.index ? (
+            <TreePage active={node.index.slug === activeSlug} depth={depth + 1} node={node.index} unnamed={unnamed} />
+          ) : null}
+          {node.children.map((child) =>
+            child.kind === "page" ? (
+              <TreePage
+                active={child.slug === activeSlug}
+                depth={depth + 1}
+                key={child.slug}
+                node={child}
+                unnamed={unnamed}
+              />
+            ) : (
+              <TreeFolder
+                activeAncestors={activeAncestors.has(child.id) ? activeAncestors : EMPTY_SET}
+                activeSlug={activeAncestors.has(child.id) ? activeSlug : ""}
+                depth={depth + 1}
+                key={child.id}
+                node={child}
+                unnamed={unnamed}
+              />
+            ),
+          )}
         </div>
       ) : null}
     </div>
   );
-}
+});
 
-function TreeContent({ pageTree, activeUrl, searchResults, query }: {
-  pageTree: PageTree.Root;
-  activeUrl: string;
-  searchResults: BlogSearchItem[];
-  query: string;
+const TreeList = memo(function TreeList({
+  activeSlug,
+  activeAncestors,
+  unnamed,
+}: {
+  activeSlug: string;
+  activeAncestors: Set<string>;
+  unnamed: string;
 }) {
-  const { t } = useLanguage();
-  const unnamed = t("blog.unnamed");
-
-  if (query) {
-    return searchResults.length ? (
-      <div className="blog-search-results">
-        {searchResults.map((entry) => (
-          <Link className={`blog-search-result ${activeUrl === normalizeUrl(entry.href) ? "active" : ""}`} href={entry.href} key={entry.slug}>
-            <strong>{entry.title}</strong>
-            <small>{entry.tags?.join(" / ") || "Blog"}</small>
-          </Link>
-        ))}
-      </div>
-    ) : (
-      <p className="blog-sidebar-empty">{t("blog.noResults")}</p>
-    );
-  }
-
   return (
     <div className="blog-tree">
-      {pageTree.children.map((node) => (
-        <TreeNodeView key={node.$id ?? `${node.type}-${nodeText(node.name, unnamed)}`} node={node} activeUrl={activeUrl} depth={0} unnamed={unnamed} />
-      ))}
+      {PARSED_TREE.map((node) =>
+        node.kind === "page" ? (
+          <TreePage
+            active={node.slug === activeSlug}
+            depth={0}
+            key={node.slug}
+            node={node}
+            unnamed={unnamed}
+          />
+        ) : (
+          <TreeFolder
+            activeAncestors={activeAncestors.has(node.id) ? activeAncestors : EMPTY_SET}
+            activeSlug={activeAncestors.has(node.id) ? activeSlug : ""}
+            depth={0}
+            key={node.id}
+            node={node}
+            unnamed={unnamed}
+          />
+        ),
+      )}
     </div>
   );
-}
+});
 
-export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; entries: BlogSearchItem[] }) {
+export function BlogSidebar() {
   const pathname = usePathname() ?? "/blog/";
   const { locale, t } = useLanguage();
-  const activeUrl = normalizeUrl(pathname);
+  const activeSlug = extractActiveSlug(pathname);
+  const activeAncestors = SLUG_TO_ANCESTORS.get(activeSlug) ?? EMPTY_SET;
+
   const [query, setQuery] = useState("");
+  const [searchIndex, setSearchIndex] = useState<IndexedSearchItem[]>(() => cachedSearchIndex ?? FALLBACK_SEARCH);
   const [mobileOpen, setMobileOpen] = useState(false);
   const desktopInputRef = useRef<HTMLInputElement>(null);
   const mobileInputRef = useRef<HTMLInputElement>(null);
   const mobileDetailsRef = useRef<HTMLDetailsElement>(null);
 
+  const ensureSearchIndex = useCallback(() => {
+    if (cachedSearchIndex) return;
+    void loadSearchIndex().then((items) => {
+      setSearchIndex(items);
+    });
+  }, []);
+
   const deferredQuery = useDeferredValue(query.trim().toLocaleLowerCase());
-  const totalNotes = useMemo(() => countPages(pageTree.children), [pageTree.children]);
-  const searchResults = useMemo(
-    () =>
-      entries
-        .filter((entry) =>
-          [entry.title, entry.summary, entry.sourcePath]
-            .filter(Boolean)
-            .some((value) => value!.toLocaleLowerCase().includes(deferredQuery)),
-        )
-        .slice(0, 50),
-    [deferredQuery, entries],
-  );
+  const searchResults = useMemo(() => {
+    if (!deferredQuery) return [];
+    const titleMatches: IndexedSearchItem[] = [];
+    const bodyMatches: IndexedSearchItem[] = [];
+    for (let i = 0; i < searchIndex.length; i += 1) {
+      const item = searchIndex[i];
+      if (item.titleLower.includes(deferredQuery)) {
+        titleMatches.push(item);
+        if (titleMatches.length >= 50) break;
+      } else if (titleMatches.length + bodyMatches.length < 50 && item.haystack.includes(deferredQuery)) {
+        bodyMatches.push(item);
+      }
+    }
+    return titleMatches.length >= 50 ? titleMatches : [...titleMatches, ...bodyMatches].slice(0, 50);
+  }, [deferredQuery, searchIndex]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -159,6 +316,7 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        ensureSearchIndex();
         if (window.matchMedia("(max-width: 860px)").matches) {
           setMobileOpen(true);
           if (mobileDetailsRef.current) mobileDetailsRef.current.open = true;
@@ -170,7 +328,9 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [ensureSearchIndex]);
+
+  const unnamed = t("blog.unnamed");
 
   const renderContent = (mobile = false): ReactNode => {
     const inputId = mobile ? "blog-search-mobile" : "blog-search-desktop";
@@ -178,7 +338,7 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
       <>
         {!mobile ? (
           <div className="blog-sidebar-head">
-            <Link className="blog-sidebar-root-link" href="/blog">
+            <Link className="blog-sidebar-root-link" href="/blog/" prefetch={false}>
               {locale === "zh" ? "目录索引" : "INDEX"}
             </Link>
           </div>
@@ -189,7 +349,11 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
             id={inputId}
             ref={mobile ? mobileInputRef : desktopInputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onFocus={ensureSearchIndex}
+            onChange={(event) => {
+              ensureSearchIndex();
+              setQuery(event.target.value);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
                 if (query) setQuery("");
@@ -212,8 +376,28 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
             <kbd aria-hidden="true">⌘K</kbd>
           )}
         </div>
-        <div className="blog-sidebar-tree" data-lenis-prevent>
-          <TreeContent pageTree={pageTree} activeUrl={activeUrl} searchResults={searchResults} query={deferredQuery} />
+        <div className="blog-sidebar-tree">
+          {deferredQuery ? (
+            searchResults.length ? (
+              <div className="blog-search-results">
+                {searchResults.map((entry) => (
+                  <Link
+                    className={`blog-search-result ${activeSlug === entry.slug ? "active" : ""}`}
+                    href={entry.href}
+                    key={entry.slug}
+                    prefetch={false}
+                  >
+                    <strong>{entry.title}</strong>
+                    <small>{entry.tags || "Blog"}</small>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="blog-sidebar-empty">{t("blog.noResults")}</p>
+            )
+          ) : (
+            <TreeList activeAncestors={activeAncestors} activeSlug={activeSlug} unnamed={unnamed} />
+          )}
         </div>
       </>
     );
@@ -232,7 +416,7 @@ export function BlogSidebar({ pageTree, entries }: { pageTree: PageTree.Root; en
         <summary>
           <span aria-hidden="true">☰</span>
           <strong>{t("blog.mobileTitle")}</strong>
-          <small>{totalNotes} {t("blog.noteCount")}</small>
+          <small>{TOTAL_NOTES} {t("blog.noteCount")}</small>
         </summary>
         {mobileOpen ? <div className="blog-sidebar-mobile-content">{renderContent(true)}</div> : null}
       </details>

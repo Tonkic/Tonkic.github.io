@@ -83,7 +83,6 @@ p {
   color: var(--muted);
   line-height: 1.72;
   overflow-wrap: break-word;
-  text-wrap: pretty;
 }
 
 a {
@@ -151,8 +150,11 @@ i[data-lang] {
   gap: 20px;
   padding: 13px 0 12px;
   border-bottom: 1px solid var(--rule-strong);
-  background: color-mix(in oklab, var(--paper) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: rgba(243, 239, 230, 0.97);
+}
+
+#main-content {
+  min-block-size: calc(100svh - 156px);
 }
 
 .brand-mark {
@@ -212,13 +214,21 @@ i[data-lang] {
   font-weight: 600;
 }
 
-.nav-active-rule {
+.nav-link::after {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -13px;
   height: 2px;
   background: var(--vermilion);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .language-toggle {
@@ -296,6 +306,20 @@ i[data-lang] {
   gap: 22px;
   padding-top: 22px;
   padding-bottom: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-stack,
+  .reveal-block {
+    animation: page-enter 220ms var(--ease-out) both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
 .editorial-masthead {
@@ -449,7 +473,6 @@ html:not([data-locale="en"]) .blog-article-header h1 {
 
 .minimal-char {
   display: inline-block;
-  will-change: transform, color;
 }
 
 .minimal-nav-list {
@@ -1251,6 +1274,7 @@ html:not([data-locale="en"]) .blog-article-header h1 {
   min-block-size: 460px;
   padding-inline-end: 16px;
   border-inline-end: 1px solid var(--rule);
+  contain: layout style;
 }
 
 .blog-sidebar-head {
@@ -1342,6 +1366,7 @@ html:not([data-locale="en"]) .blog-article-header h1 {
   padding-inline-end: 8px;
   overflow: auto;
   overscroll-behavior: contain;
+  contain: layout style paint;
   scrollbar-width: thin;
   scrollbar-color: rgba(22, 22, 21, 0.16) transparent;
 }
@@ -1803,6 +1828,12 @@ html:not([data-locale="en"]) .blog-article-header h1 {
 .markdown-content {
   display: grid;
   gap: 16px;
+}
+
+/* Defer layout/paint strictly for off-screen trailing blocks in long articles */
+.markdown-content > :nth-child(n + 16) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 4lh;
 }
 
 .markdown-content > p {
@@ -2435,7 +2466,6 @@ html:not([data-locale="en"]) .blog-article-header h1 {
 
 .resume-bullets li {
   padding-inline-start: 2px;
-  text-wrap: pretty;
 }
 
 .resume-skills-list {
@@ -2593,7 +2623,7 @@ html:not([data-locale="en"]) .blog-article-header h1 {
     font-size: 0.83rem;
   }
 
-  .nav-active-rule {
+  .nav-link::after {
     bottom: -10px;
   }
 

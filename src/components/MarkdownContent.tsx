@@ -1,8 +1,7 @@
-"use client";
-
-import { useMemo, useState } from "react";
-import { useLanguage } from "@/components/LanguageProvider";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import katex from "katex";
+import { CopyButton } from "@/components/CopyButton";
 import { createHeadingId, stripMarkdownFrontmatter } from "@/lib/markdown";
 
 const inlinePattern =
@@ -36,10 +35,17 @@ const isHorizontalRule = (line: string) =>
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
 
+const latexCache = new Map<string, string>();
+
 const renderLatex = (value: string, displayMode = false) => {
   const source = value.replace(/\u00a0/g, " ").replace(/%5C/gi, "\\").replace(/%20/g, " ").trim();
   if (!source) return "";
 
+  const cacheKey = `${displayMode ? "D" : "I"}:${source}`;
+  const cached = latexCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
+  let output: string;
   try {
     const rendered = katex.renderToString(source, {
       displayMode,
@@ -49,12 +55,15 @@ const renderLatex = (value: string, displayMode = false) => {
       throwOnError: false,
       trust: false,
     });
-    return rendered.includes("katex-error")
+    output = rendered.includes("katex-error")
       ? `<span class="math-fallback">${escapeHtml(source)}</span>`
       : rendered;
   } catch {
-    return `<span class="math-fallback">${escapeHtml(source)}</span>`;
+    output = `<span class="math-fallback">${escapeHtml(source)}</span>`;
   }
+
+  if (latexCache.size < 4000) latexCache.set(cacheKey, output);
+  return output;
 };
 
 const sanitizeBrokenMathSvg = (input: string) =>
@@ -112,14 +121,14 @@ const parseVaultLabel = (href: string) => {
 
 const resolveInternalLink = (href: string, linkMap?: Record<string, string>) => {
   if (/^(https?:|mailto:|tel:|#)/.test(href)) {
-    return { href, external: /^https?:/.test(href), resolved: true, fallbackLabel: href };
+    return { href, external: /^https?:/.test(href), isRoute: false, resolved: true, fallbackLabel: href };
   }
   const target = linkMap?.[href];
   const fallbackLabel = parseVaultLabel(href);
   if (!target) {
-    return { href, external: false, resolved: false, fallbackLabel };
+    return { href, external: false, isRoute: false, resolved: false, fallbackLabel };
   }
-  return { href: target, external: false, resolved: true, fallbackLabel };
+  return { href: target, external: false, isRoute: target.startsWith("/"), resolved: true, fallbackLabel };
 };
 
 const readDisplayMathBlock = (lines: string[], start: number, delimiter: "$$" | "\\[", firstContent: string) => {
@@ -298,8 +307,8 @@ const parseBlocks = (content: string, skipLeadingTitle?: string): Block[] => {
   return blocks;
 };
 
-const renderInline = (text: string, sourcePath?: string, linkMap?: Record<string, string>) => {
-  const nodes: React.ReactNode[] = [];
+const renderInline = (text: string, sourcePath?: string, linkMap?: Record<string, string>): ReactNode => {
+  const nodes: ReactNode[] = [];
   let cursor = 0;
 
   for (const match of text.matchAll(inlinePattern)) {
@@ -333,6 +342,12 @@ const renderInline = (text: string, sourcePath?: string, linkMap?: Record<string
             ) : (
               token
             ),
+          );
+        } else if (target.isRoute) {
+          nodes.push(
+            <Link href={target.href} key={match.index} prefetch={false}>
+              {label}
+            </Link>,
           );
         } else {
           nodes.push(
@@ -372,60 +387,107 @@ const renderInline = (text: string, sourcePath?: string, linkMap?: Record<string
   return nodes.length ? nodes : text;
 };
 
-const copyToClipboard = async (value: string, onSuccess: () => void) => {
-  try {
-    await navigator.clipboard.writeText(value);
-    onSuccess();
-  } catch {
-    // Ignore clipboard failure in restricted contexts
-  }
-};
+function renderBlocks(content: string, sourcePath?: string, linkMap?: Record<string, string>, title?: string) {
+  const blocks = parseBlocks(content, title);
+  const headingIds = new Map<string, number>();
 
-function CodeBlock({ content, language }: { content: string; language: string }) {
-  const [copied, setCopied] = useState(false);
-  const { t } = useLanguage();
+  return blocks.map((block, index) => {
+    if (block.type === "code") {
+      return (
+        <div className="code-block" key={index}>
+          <div className="code-block-bar">
+            <span className="code-lang">{block.language || "code"}</span>
+            <CopyButton labelKey="blog.copy" value={block.content} />
+          </div>
+          <pre>
+            <code>{block.content}</code>
+          </pre>
+        </div>
+      );
+    }
 
-  const copy = () =>
-    copyToClipboard(content, () => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    });
+    if (block.type === "math") {
+      return (
+        <figure className="math-block" key={index}>
+          <CopyButton labelKey="blog.copyFormula" value={`$$\n${block.content}\n$$`} />
+          <div aria-label="Formula" className="math-block-content" role="math">
+            <span dangerouslySetInnerHTML={{ __html: renderLatex(block.content, true) }} />
+          </div>
+        </figure>
+      );
+    }
 
-  return (
-    <div className="code-block">
-      <div className="code-block-bar">
-        <span className="code-lang">{language || "code"}</span>
-        <button onClick={copy} type="button">
-          {copied ? t("blog.copied") : t("blog.copy")}
-        </button>
-      </div>
-      <pre>
-        <code>{content}</code>
-      </pre>
-    </div>
-  );
-}
+    if (block.type === "hr") {
+      return <hr className="markdown-hr" key={index} />;
+    }
 
-function MathBlock({ content }: { content: string }) {
-  const [copied, setCopied] = useState(false);
-  const { t } = useLanguage();
+    if (block.type === "blockquote") {
+      return (
+        <blockquote className="markdown-quote" key={index}>
+          <p>{renderInline(block.content, sourcePath, linkMap)}</p>
+        </blockquote>
+      );
+    }
 
-  const copy = () =>
-    copyToClipboard(`$$\n${content}\n$$`, () => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    });
+    if (block.type === "image") {
+      const caption = block.alt && !/^pasted image\b/i.test(block.alt.trim()) ? block.alt : "";
+      return (
+        <figure className="markdown-image" key={index}>
+          <img
+            alt={caption || ""}
+            decoding="async"
+            loading="lazy"
+            src={resolveImageSource(block.src, sourcePath)}
+          />
+          {caption ? <figcaption>{caption}</figcaption> : null}
+        </figure>
+      );
+    }
 
-  return (
-    <figure className="math-block">
-      <button onClick={copy} type="button">
-        {copied ? t("blog.copied") : t("blog.copyFormula")}
-      </button>
-      <div aria-label={t("blog.formula")} className="math-block-content" role="math">
-        <span dangerouslySetInnerHTML={{ __html: renderLatex(content, true) }} />
-      </div>
-    </figure>
-  );
+    if (block.type === "table") {
+      const [head, ...body] = block.rows;
+      return (
+        <div className="markdown-table-wrap" key={index}>
+          <table>
+            <thead>
+              <tr>
+                {head.map((cell, cellIndex) => (
+                  <th key={cellIndex} scope="col">{renderInline(cell, sourcePath, linkMap)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex}>{renderInline(cell, sourcePath, linkMap)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+
+    if (block.type === "list") {
+      const List = block.ordered ? "ol" : "ul";
+      return (
+        <List key={index}>
+          {block.items.map((item, itemIndex) => (
+            <li key={itemIndex}>{renderInline(item, sourcePath, linkMap)}</li>
+          ))}
+        </List>
+      );
+    }
+
+    if (block.type === "heading") {
+      const Heading = `h${Math.min(block.depth + 1, 6)}` as "h2" | "h3" | "h4" | "h5" | "h6";
+      return <Heading id={createHeadingId(block.content, headingIds)} key={index}>{renderInline(block.content, sourcePath, linkMap)}</Heading>;
+    }
+
+    return <p key={index}>{renderInline(block.content, sourcePath, linkMap)}</p>;
+  });
 }
 
 export function MarkdownContent({
@@ -441,93 +503,22 @@ export function MarkdownContent({
   sourcePath?: string;
   title?: string;
 }) {
-  const { locale } = useLanguage();
-  const localizedContent = locale === "en" && contentEn ? contentEn : content;
-  const blocks = useMemo(() => parseBlocks(localizedContent, title), [localizedContent, title]);
-  const headingIds = new Map<string, number>();
+  if (contentEn && contentEn !== content) {
+    return (
+      <>
+        <div className="markdown-content" data-lang="zh">
+          {renderBlocks(content, sourcePath, linkMap, title)}
+        </div>
+        <div className="markdown-content" data-lang="en">
+          {renderBlocks(contentEn, sourcePath, linkMap, title)}
+        </div>
+      </>
+    );
+  }
 
   return (
     <div className="markdown-content">
-      {blocks.map((block, index) => {
-        if (block.type === "code") {
-          return <CodeBlock content={block.content} key={index} language={block.language} />;
-        }
-
-        if (block.type === "math") {
-          return <MathBlock content={block.content} key={index} />;
-        }
-
-        if (block.type === "hr") {
-          return <hr className="markdown-hr" key={index} />;
-        }
-
-        if (block.type === "blockquote") {
-          return (
-            <blockquote className="markdown-quote" key={index}>
-              <p>{renderInline(block.content, sourcePath, linkMap)}</p>
-            </blockquote>
-          );
-        }
-
-        if (block.type === "image") {
-          const caption = block.alt && !/^pasted image\b/i.test(block.alt.trim()) ? block.alt : "";
-          return (
-            <figure className="markdown-image" key={index}>
-              <img
-                alt={caption || ""}
-                decoding="async"
-                loading="lazy"
-                src={resolveImageSource(block.src, sourcePath)}
-              />
-              {caption ? <figcaption>{caption}</figcaption> : null}
-            </figure>
-          );
-        }
-
-        if (block.type === "table") {
-          const [head, ...body] = block.rows;
-          return (
-            <div className="markdown-table-wrap" key={index}>
-              <table>
-                <thead>
-                  <tr>
-                    {head.map((cell, cellIndex) => (
-                      <th key={cellIndex} scope="col">{renderInline(cell, sourcePath, linkMap)}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {body.map((row, rowIndex) => (
-                    <tr key={rowIndex}>
-                      {row.map((cell, cellIndex) => (
-                        <td key={cellIndex}>{renderInline(cell, sourcePath, linkMap)}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
-        }
-
-        if (block.type === "list") {
-          const List = block.ordered ? "ol" : "ul";
-          return (
-            <List key={index}>
-              {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>{renderInline(item, sourcePath, linkMap)}</li>
-              ))}
-            </List>
-          );
-        }
-
-        if (block.type === "heading") {
-          const Heading = `h${Math.min(block.depth + 1, 6)}` as "h2" | "h3" | "h4" | "h5" | "h6";
-          return <Heading id={createHeadingId(block.content, headingIds)} key={index}>{renderInline(block.content, sourcePath, linkMap)}</Heading>;
-        }
-
-        return <p key={index}>{renderInline(block.content, sourcePath, linkMap)}</p>;
-      })}
+      {renderBlocks(content, sourcePath, linkMap, title)}
     </div>
   );
 }

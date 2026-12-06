@@ -5,13 +5,13 @@
   "type": "module",
   "description": "Tonkic personal website rebuilt with Next.js and TypeScript.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "check": "tsc --noEmit",
+    "dev": "node scripts/generate-blog-assets.mjs && next dev",
+    "build": "node scripts/generate-blog-assets.mjs && next build",
+    "check": "node scripts/generate-blog-assets.mjs && tsc --noEmit",
     "test": "npm run check && npm run test:unit && npm run build && npm run test:static",
     "test:unit": "node --test scripts/*.test.mjs",
     "test:static": "node scripts/random-user-journey.mjs",
-    "sync:blog": "node scripts/sync-obsidian-blog.mjs",
+    "sync:blog": "node scripts/sync-obsidian-blog.mjs && node scripts/generate-blog-assets.mjs",
     "sync:projects": "node scripts/sync-github-projects.mjs",
     "sync:relay": "node scripts/sync-relay-snapshot.mjs"
   },

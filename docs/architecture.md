@@ -33,12 +33,15 @@
 Obsidian repository
   -> scripts/sync-obsidian-blog.mjs
   -> src/data/obsidian-blog.ts
+  -> scripts/generate-blog-assets.mjs
+     -> src/data/blog-tree.generated.json (immutable layout chunk)
+     -> public/blog-search.json (lazy-fetched on search)
   -> src/data/site.ts
   -> src/lib/blog-source.ts
-  -> BlogSidebar / BlogArticle / MarkdownContent
+  -> BlogSidebar / BlogArticle / MarkdownContent (Server Component + KaTeX)
 ```
 
-`sourcePath` 用于目录树和内部链接解析。`blogSearchEntries` 仅保留轻量检索字段，`buildEntryLinkMap` 按单篇文章实际引用的内部链接生成最小映射，避免每篇文章把完整链接索引和知识库正文序列化到页面 HTML。KaTeX 在构建时生成公式 HTML，长公式只在公式容器内滚动。
+`sourcePath` 用于目录树和内部链接解析。`scripts/generate-blog-assets.mjs` 在 `dev`/`check`/`build` 前生成精简目录树 `src/data/blog-tree.generated.json`（打入共享的 `blog/layout` 静态 chunk）与按需拉取的 `public/blog-search.json`（仅首次聚焦/输入搜索框时请求一次），避免在 300+ 篇文章的 HTML 与 RSC `index.txt` 中重复序列化完整索引。`MarkdownContent` 为纯 Server Component，Markdown 与 KaTeX 公式在构建期完成渲染，客户端仅保留轻量 `CopyButton` 交互岛，正文内链通过 `next/link`（`prefetch={false}`）做无刷新软跳转。
 
 ## Relay 数据流
 

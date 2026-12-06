@@ -295,24 +295,49 @@ function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: bo
       lastY: 0,
     };
 
-    const resize = () => {
-      const rect = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    let cssWidth = 1;
+    let cssHeight = 1;
+    let dpr = 1;
+    let raf = 0;
+    let inViewport = true;
+    let tabVisible = !document.hidden;
+    let lastNow = performance.now();
+    const t0 = lastNow;
+
+    const stopLoop = () => {
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(wrap);
+    const startLoop = () => {
+      if (raf || !inViewport || !tabVisible) return;
+      lastNow = performance.now();
+      raf = window.requestAnimationFrame(draw);
+    };
 
-    let raf = 0;
-    const t0 = performance.now();
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssWidth = Math.max(1, rect.width);
+      cssHeight = Math.max(1, rect.height);
+      canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+      if (reduceMotion) {
+        stopLoop();
+        raf = window.requestAnimationFrame(draw);
+      }
+    };
 
     const draw = (now: number) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = canvas.width / dpr;
-      const h = canvas.height / dpr;
+      raf = 0;
+      if (!inViewport || !tabVisible) return;
+
+      const dtFactor = Math.min(2.5, Math.max(0.25, (now - lastNow) / 16.67));
+      lastNow = now;
+      const w = cssWidth;
+      const h = cssHeight;
       const cx = w / 2;
       const cy = h / 2;
       const scale = Math.min(w, h) / 390;
@@ -320,7 +345,7 @@ function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: bo
       const currentMode = modeRef.current;
 
       ctx.save();
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
       // Outer precision astronomical dial & breathing rings
@@ -359,14 +384,14 @@ function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: bo
       ctx.lineTo(cx, cy + 12);
       ctx.stroke();
 
-      // Rotation momentum update (Apple-style continuous handoff)
+      // Rotation momentum update (Apple-style continuous handoff, frame-rate independent)
       if (!reduceMotion) {
         if (!pointer.dragging) {
           const baseSpin = currentMode === "cv" ? 0.0015 : 0.0042;
-          rot.vy += (baseSpin - rot.vy) * 0.04;
-          rot.vx *= 0.94;
-          rot.y += rot.vy;
-          rot.x += (0.32 + Math.sin(t * 0.45) * 0.14 - rot.x) * 0.03 + rot.vx;
+          rot.vy += (baseSpin - rot.vy) * Math.min(1, 0.04 * dtFactor);
+          rot.vx *= Math.pow(0.94, dtFactor);
+          rot.y += rot.vy * dtFactor;
+          rot.x += (0.32 + Math.sin(t * 0.45) * 0.14 - rot.x) * Math.min(1, 0.03 * dtFactor) + rot.vx * dtFactor;
         }
       }
 
@@ -481,12 +506,36 @@ function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: bo
 
       ctx.restore();
 
-      if (!reduceMotion) {
+      if (!reduceMotion && inViewport && tabVisible) {
         raf = window.requestAnimationFrame(draw);
       }
     };
 
-    raf = window.requestAnimationFrame(draw);
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (inViewport !== visible) {
+          inViewport = visible;
+          if (visible && !reduceMotion) startLoop();
+          else stopLoop();
+        }
+      },
+      { rootMargin: "120px" },
+    );
+    io.observe(wrap);
+
+    const onVisibility = () => {
+      tabVisible = !document.hidden;
+      if (tabVisible && !reduceMotion) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    startLoop();
 
     const onPointerDown = (e: PointerEvent) => {
       canvas.setPointerCapture(e.pointerId);
@@ -535,8 +584,10 @@ function KineticAstrolabe({ mode, reduceMotion }: { mode: Mode; reduceMotion: bo
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
-      window.cancelAnimationFrame(raf);
+      stopLoop();
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);

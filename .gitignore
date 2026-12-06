@@ -7,6 +7,10 @@ out/
 dist/
 next-env.d.ts.bak
 
+# Generated build-time blog index assets (rebuilt automatically from src/data/obsidian-blog.ts)
+src/data/blog-tree.generated.json
+public/blog-search.json
+
 # TypeScript & logs
 tsconfig.tsbuildinfo
 *.log

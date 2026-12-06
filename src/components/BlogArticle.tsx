@@ -20,7 +20,7 @@ export function BlogArticle({ entry, linkMap, previous, next }: {
       <article className="blog-article">
         <header className="blog-article-header">
           <nav className="blog-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/blog/">Blog</Link>
+            <Link href="/blog/" prefetch={false}>Blog</Link>
             {entry.tags?.length ? (
               entry.tags.map((tag) => (
                 <span className="blog-breadcrumb-item" key={tag}>
@@ -70,13 +70,13 @@ export function BlogArticle({ entry, linkMap, previous, next }: {
 
         <nav className="blog-article-pagination" aria-label="Article pagination">
           {previous ? (
-            <Link href={previous.href}>
+            <Link href={previous.href} prefetch={false}>
               <small><LocalizedText text={{ zh: messages.zh.blog.previous, en: messages.en.blog.previous }} /></small>
               <strong>{previous.title}</strong>
             </Link>
           ) : <span />}
           {next ? (
-            <Link href={next.href} className="next">
+            <Link href={next.href} className="next" prefetch={false}>
               <small><LocalizedText text={{ zh: messages.zh.blog.next, en: messages.en.blog.next }} /></small>
               <strong>{next.title}</strong>
             </Link>

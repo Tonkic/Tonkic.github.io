@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BlogKnowledgeGraph } from "@/components/BlogKnowledgeGraph";
 import { LocalizedText } from "@/components/LocalizedText";
 import { messages } from "@/i18n/messages";
-import { blogGraphData, blogListEntries, curatedBlogEntries } from "@/lib/blog-source";
+import { blogListEntries, compactBlogGraphData, curatedBlogEntries } from "@/lib/blog-source";
 
 export const metadata = {
   title: "Blog",
@@ -26,7 +26,7 @@ export default function BlogPage() {
         </div>
       </header>
 
-      <BlogKnowledgeGraph data={blogGraphData} />
+      <BlogKnowledgeGraph data={compactBlogGraphData} />
 
       {curatedBlogEntries.length > 0 ? (
         <section className="blog-index-section">
@@ -35,7 +35,7 @@ export default function BlogPage() {
           </h2>
           <div className="blog-note-index">
             {curatedBlogEntries.map((entry, idx) => (
-              <Link className="blog-note-row" href={entry.href} key={entry.slug}>
+              <Link className="blog-note-row" href={entry.href} key={entry.slug} prefetch={false}>
                 <span className="blog-note-num">{String(idx + 1).padStart(2, "0")}</span>
                 <div className="blog-note-row-main">
                   <div className="blog-note-row-head">
