@@ -5058,6 +5058,21 @@ export const obsidianBlogEntries: ContentEntry[] = [
     "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3.md"
   },
   {
+    "slug": "8af85baa95",
+    "title": "施密特正交化",
+    "date": "",
+    "type": "Blog",
+    "summary": "把一组线性无关的向量，一步步“掰直”成两两互相垂直（正交）向量的算法 如果再把每个向量的长度缩成 1，就得到了 标准正交基 。",
+    "href": "/blog/8af85baa95",
+    "tags": [
+      "数学",
+      "线性代数"
+    ],
+    "content": "把一组线性无关的向量，一步步“掰直”成两两互相垂直（正交）向量的算法\n如果再把每个向量的长度缩成 1，就得到了**标准正交基**。",
+    "sourcePath": "数学/线性代数/施密特正交化.md",
+    "sourceUrl": "https://github.com/Tonkic/tonkic-obsidian-vault/blob/main/%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/%E6%96%BD%E5%AF%86%E7%89%B9%E6%AD%A3%E4%BA%A4%E5%8C%96.md"
+  },
+  {
     "slug": "d8fae0110b",
     "title": "雅可比矩阵",
     "date": "",
